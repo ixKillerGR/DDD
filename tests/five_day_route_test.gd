@@ -23,6 +23,10 @@ func frames(n: int) -> void:
 	for i in n:
 		await physics_frame
 
+func check_dialogue_layout(ui: InteractionChoiceUI) -> void:
+	check(ui.get_parent() is CanvasLayer and ui.get_canvas() != player.get_canvas(), "dialogue uses a screen-space canvas")
+	check(ui.position.is_equal_approx(Vector2.ZERO) and ui.size.is_equal_approx(ui.get_viewport_rect().size), "dialogue fills the logical viewport")
+
 func press(id: String) -> void:
 	for down: bool in [true,false]:
 		var e := InputEventAction.new()
@@ -97,6 +101,7 @@ func run() -> void:
 				if not is_instance_valid(service.dialogue):
 					check(false,"door dialogue via E")
 					break
+				check_dialogue_layout(service.dialogue)
 				var is_human: bool = service.Registry.PEOPLE[encounter.id].classification=="Human"
 				service.dialogue.choice_selected.emit(1 if is_human else 2,"")
 				service.dialogue.close_dialogue()
@@ -113,6 +118,7 @@ func run() -> void:
 		if not is_instance_valid(cycle.dialogue):
 			check(false,"bed via E")
 			break
+		check_dialogue_layout(cycle.dialogue)
 		cycle.dialogue.choice_selected.emit(0,"Sleep")
 		cycle.dialogue.close_dialogue()
 		await frames(60)

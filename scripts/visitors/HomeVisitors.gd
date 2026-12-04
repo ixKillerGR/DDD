@@ -1,4 +1,6 @@
-extends Node
+extends CanvasLayer
+
+# Keep dialogue controls in viewport space, independent of the gameplay camera.
 
 const Registry := preload("res://scripts/visitors/VisitorRegistry.gd")
 const Dialogue := preload("res://scenes/ui/interaction/InteractionChoiceUI.tscn")
