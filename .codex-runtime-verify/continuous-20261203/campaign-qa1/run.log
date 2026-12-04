@@ -1,0 +1,58 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Trying to assign an array of type "Array" to a variable of type "Array[String]".
+   at: _conversation (res://scripts/visitors/HomeVisitors.gd:82)
+   GDScript backtrace (most recent call first):
+       [0] _conversation (res://scripts/visitors/HomeVisitors.gd:82)
+       [1] _answer (res://scripts/visitors/HomeVisitors.gd:75)
+       [2] run (res://tests/home_campaign_test.gd:135)
+       [3] frames (res://tests/home_campaign_test.gd:24)
+ERROR: door offers decision
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:137)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: five actual visitors
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:147)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: distinct human history and imposter occupancy
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:157)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: entry failure precedes imposter
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:161)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: imposter distinct sleep death
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:166)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: departure preserves history
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:170)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: actual morning transition
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:171)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+ERROR: wake clock
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/home_campaign_test.gd:20)
+       [1] run (res://tests/home_campaign_test.gd:172)
+       [2] frames (res://tests/home_campaign_test.gd:24)
+RESULT house campaign 84 checks 8 failures

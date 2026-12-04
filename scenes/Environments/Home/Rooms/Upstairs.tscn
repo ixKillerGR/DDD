@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/UpstairsHallway/Upstairs_Hallway_Background.png" id="Background"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/UpstairsHallway/Hallway_Console.png" id="Console"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/UpstairsHallway/Hallway_Stairs.png" id="StairsDown"]
+
+[sub_resource type="RectangleShape2D" id="Rect_528x18"]
+size = Vector2(528, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_528x20"]
+size = Vector2(528, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x311"]
+size = Vector2(28, 311)
+
+[sub_resource type="RectangleShape2D" id="Rect_82x27"]
+size = Vector2(82, 27)
+
+[sub_resource type="RectangleShape2D" id="Rect_6x47"]
+size = Vector2(6, 47)
+
+[node name="Upstairs" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Background")
+centered = false
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 201)
+shape = SubResource("Rect_528x18")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 490)
+shape = SubResource("Rect_528x20")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-2, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(502, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="Console" type="StaticBody2D" parent="."]
+position = Vector2(245, 183)
+
+[node name="Artwork" type="Sprite2D" parent="Console"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Console")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Console"]
+position = Vector2(42, 39.5)
+shape = SubResource("Rect_82x27")
+
+[node name="StairsDown" type="Node2D" parent="."]
+position = Vector2(6, 432)
+
+[node name="Artwork" type="Sprite2D" parent="StairsDown"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("StairsDown")
+centered = false
+
+[node name="LeftStairRail" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(9, 456.5)
+shape = SubResource("Rect_6x47")
+
+[node name="RightStairRail" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(109, 456.5)
+shape = SubResource("Rect_6x47")

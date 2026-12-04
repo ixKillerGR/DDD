@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ynx8b1n07p6j"]
+
+[ext_resource type="Script" uid="uid://mw1xpgfikumn" path="res://scripts/game/game_root.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://jgq87je2r3s" path="res://scenes/Characters/Alex/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dkxtd67bp85ug" path="res://scenes/ui/Screens/PauseMenu/pause_menu.tscn" id="3_pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_clock/WorldClockHud.tscn" id="4_world_clock_hud"]
+
+[node name="GameRoot" type="Node2D" unique_id=2013184920]
+script = ExtResource("1_script")
+
+[node name="WorldContainer" type="Node2D" parent="." unique_id=743912807]
+
+[node name="player" parent="." unique_id=473627511 instance=ExtResource("2_player")]
+light_mask = 3
+position = Vector2(597, 582)
+scale = Vector2(1, 1)
+motion_mode = 1
+
+[node name="PauseMenu" parent="." unique_id=1724958811 instance=ExtResource("3_pause_menu")]
+visible = false
+
+

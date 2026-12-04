@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/visitors/VisitorProfile.gd" id="profile"]
+[resource]
+script = ExtResource("profile")
+id = "tess_hale"
+full_name = "Tess Hale"
+classification = "Human"
+background = "A night cleaner on her way back from work."
+temperament = "She speaks directly and shifts her weight toward the door."
+likes = "Hot tea"
+dislikes = "Damp shoes"
+greeting = "I was walking home from work. Can I stop here a minute?"
+answer = "I've been on my feet since the shops shut."
+speed = 49
+pause_seconds = 2.2

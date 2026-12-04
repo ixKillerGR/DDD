@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dkxtd67bp85ug"]
+
+[ext_resource type="Script" uid="uid://b8utpiv13pmtv" path="res://scripts/UI/Screens/PauseMenu/pause_menu.gd" id="1_pause"]
+[ext_resource type="Script" uid="uid://cywvv5o65743j" path="res://scripts/UI/Screens/PauseMenu/pause_menu_button.gd" id="2_button"]
+[ext_resource type="FontFile" uid="uid://ctxh0tnf82tp7" path="res://Assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_nk8qf"]
+[ext_resource type="PackedScene" uid="uid://dihs4pdg7pdrm" path="res://scenes/ui/settings/SettingsPanel.tscn" id="4_settings"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1946434259]
+script = ExtResource("1_pause")
+
+[node name="BackgroundDim" type="ColorRect" parent="." unique_id=1621524864]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="PauseMenuUI" type="Control" parent="." unique_id=2125936453]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContentRoot" type="Control" parent="PauseMenuUI" unique_id=1181737601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="PauseMenuUI/ContentRoot" unique_id=2122632542]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PauseMenuUI/ContentRoot/Layout" unique_id=1524701975]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = ExtResource("2_nk8qf")
+theme_override_font_sizes/font_size = 42
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ListRow" type="HBoxContainer" parent="PauseMenuUI/ContentRoot/Layout" unique_id=1637253608]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="List" type="VBoxContainer" parent="PauseMenuUI/ContentRoot/Layout/ListRow" unique_id=480397593]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ResumeButton" type="Button" parent="PauseMenuUI/ContentRoot/Layout/ListRow/List" unique_id=1562985981]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_nk8qf")
+theme_override_font_sizes/font_size = 24
+text = "RESUME"
+flat = true
+script = ExtResource("2_button")
+
+[node name="OptionsButton" type="Button" parent="PauseMenuUI/ContentRoot/Layout/ListRow/List" unique_id=1699587309]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_nk8qf")
+theme_override_font_sizes/font_size = 24
+text = "OPTIONS"
+flat = true
+script = ExtResource("2_button")
+
+[node name="ExitButton" type="Button" parent="PauseMenuUI/ContentRoot/Layout/ListRow/List" unique_id=1459920920]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_nk8qf")
+theme_override_font_sizes/font_size = 24
+text = "EXIT"
+flat = true
+script = ExtResource("2_button")
+
+[node name="SettingsPanel" parent="PauseMenuUI" unique_id=1555777404 instance=ExtResource("4_settings")]
+layout_mode = 1
+
+[connection signal="pressed" from="PauseMenuUI/ContentRoot/Layout/ListRow/List/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseMenuUI/ContentRoot/Layout/ListRow/List/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="PauseMenuUI/ContentRoot/Layout/ListRow/List/ExitButton" to="." method="_on_exit_button_pressed"]

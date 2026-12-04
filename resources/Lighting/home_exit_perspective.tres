@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/home_exit_perspective.gdshader" id="1_projection"]
+
+[resource]
+shader = ExtResource("1_projection")
+shader_parameter/corner_image = Vector2(47, 809.5)
+shader_parameter/corner_room = Vector2(468, 479.5)
+shader_parameter/wall_units_per_pixel = 0.0744
+shader_parameter/floor_front = Vector2(940.5, 423)
+shader_parameter/vanishing_x = 836.0
+shader_parameter/return_slope = 0.99
+shader_parameter/baseboard_height_px = 38.0

@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://wr6cf6xsr08r"]
+
+[ext_resource type="Script" uid="uid://cv3hw8fa7lu3h" path="res://scripts/Interaction/InteractionIndicator.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://csmrtjcbb0y6f" path="res://Assets/Textures/UI/Interaction/InteractButtonBox.png" id="2_texture"]
+[ext_resource type="Theme" uid="uid://4p8eivj1ocif" path="res://resources/Theme/InteractionTheme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://4gu1oons16n4" path="res://scripts/Interaction/IndicatorStyleData.gd" id="4_style_script"]
+[ext_resource type="Texture2D" uid="uid://cmdsvgmjm0tbg" path="res://Assets/Textures/UI/Interaction/Indicator_Door.png" id="5_door"]
+[ext_resource type="Texture2D" uid="uid://du4vh60yr1cdg" path="res://Assets/Textures/UI/Interaction/Indicator_NPC.png" id="6_npc"]
+[ext_resource type="Texture2D" uid="uid://da7jnqg2njcud" path="res://Assets/Textures/UI/Interaction/Indicator_Item.png" id="7_item"]
+[ext_resource type="Texture2D" uid="uid://d1r26a0vnqsn4" path="res://Assets/Textures/UI/Interaction/Indicator_Environment.png" id="8_env"]
+[ext_resource type="FontFile" uid="uid://dvip103ipnmxj" path="res://Assets/fonts/PixeloidMono.otf" id="9_pixel_font"]
+
+[sub_resource type="Resource" id="StyleData_default"]
+script = ExtResource("4_style_script")
+texture = ExtResource("2_texture")
+display_size = Vector2(80, 80)
+
+[sub_resource type="Resource" id="StyleData_door"]
+script = ExtResource("4_style_script")
+indicator_type = 1
+texture = ExtResource("5_door")
+display_size = Vector2(64, 80)
+key_font_size = 30
+bob_distance_ratio = 0.06
+bob_leg_duration = 0.32
+expand_duration = 0.16
+
+[sub_resource type="Resource" id="StyleData_npc"]
+script = ExtResource("4_style_script")
+indicator_type = 2
+texture = ExtResource("6_npc")
+display_size = Vector2(72, 60)
+label_offset = Vector2(2, -2)
+bob_axis = Vector2(0.5, 0.866)
+bob_distance_ratio = 0.14
+bob_leg_duration = 0.26
+expand_duration = 0.14
+
+[sub_resource type="Resource" id="StyleData_item"]
+script = ExtResource("4_style_script")
+indicator_type = 3
+texture = ExtResource("7_item")
+display_size = Vector2(64, 64)
+bob_distance_ratio = 0.08
+bob_leg_duration = 0.24
+expand_duration = 0.12
+
+[sub_resource type="Resource" id="StyleData_environment"]
+script = ExtResource("4_style_script")
+indicator_type = 4
+texture = ExtResource("8_env")
+display_size = Vector2(80, 66)
+key_font_size = 24
+bob_distance_ratio = 0.05
+bob_leg_duration = 0.38
+expand_duration = 0.2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_passage_backing"]
+bg_color = Color(0.129412, 0.121569, 0.109804, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.721569, 0.698039, 0.647059, 0.45)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Resource" id="StyleData_passage"]
+script = ExtResource("4_style_script")
+indicator_type = 5
+use_texture = false
+display_size = Vector2(28, 32)
+label_offset = Vector2(0, -3)
+key_font_size = 14
+key_font_color = Color(0.945098, 0.929412, 0.890196, 1)
+key_backing = true
+threshold_marker = true
+bob_distance_ratio = 0.06
+bob_leg_duration = 0.5
+expand_duration = 0.15
+
+[node name="InteractionIndicator" type="Node2D" unique_id=526534190]
+script = ExtResource("1_script")
+style_library = Array[ExtResource("4_style_script")]([SubResource("StyleData_default"), SubResource("StyleData_door"), SubResource("StyleData_npc"), SubResource("StyleData_item"), SubResource("StyleData_environment"), SubResource("StyleData_passage")])
+
+[node name="Visual" type="Control" parent="." unique_id=447662682]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+pivot_offset = Vector2(24, 24)
+mouse_filter = 2
+
+[node name="KeyBacking" type="Panel" parent="Visual"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_passage_backing")
+
+[node name="IndicatorTexture" type="TextureRect" parent="Visual" unique_id=671385698]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_texture")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="Visual" unique_id=254177953]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+theme_override_fonts/font = ExtResource("9_pixel_font")
+theme_override_font_sizes/font_size = 24
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ThresholdMarker" type="Polygon2D" parent="Visual"]
+visible = false
+color = Color(0.721569, 0.698039, 0.647059, 1)
+polygon = PackedVector2Array(-3.5, 0, 3.5, 0, 0, 4)

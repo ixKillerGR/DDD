@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Kitchen/Kitchen_Background.png" id="Background"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Kitchen/Kitchen_Counter.png" id="Counter"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Kitchen/Kitchen_Refrigerator.png" id="Refrigerator"]
+
+[sub_resource type="RectangleShape2D" id="Rect_528x18"]
+size = Vector2(528, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_528x20"]
+size = Vector2(528, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x311"]
+size = Vector2(28, 311)
+
+[sub_resource type="RectangleShape2D" id="Rect_219x37"]
+size = Vector2(219, 37)
+
+[sub_resource type="RectangleShape2D" id="Rect_50x37"]
+size = Vector2(50, 37)
+
+[node name="Kitchen" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Background")
+centered = false
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 201)
+shape = SubResource("Rect_528x18")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 490)
+shape = SubResource("Rect_528x20")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-2, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(502, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="Counter" type="StaticBody2D" parent="."]
+position = Vector2(81, 163)
+
+[node name="Artwork" type="Sprite2D" parent="Counter"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Counter")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Counter"]
+position = Vector2(110.5, 64.5)
+shape = SubResource("Rect_219x37")
+
+[node name="Refrigerator" type="StaticBody2D" parent="."]
+position = Vector2(319, 127)
+
+[node name="Artwork" type="Sprite2D" parent="Refrigerator"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Refrigerator")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Refrigerator"]
+position = Vector2(27, 100.5)
+shape = SubResource("Rect_50x37")

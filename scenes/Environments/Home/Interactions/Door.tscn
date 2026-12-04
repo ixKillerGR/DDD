@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dmni85r7xpxkl"]
+
+[ext_resource type="Script" uid="uid://c6h5dxm7ufvfp" path="res://scripts/Environments/Daniel House/Interactions/Door.gd" id="1_axmfg"]
+[ext_resource type="PackedScene" uid="uid://bqq4ic4j2bs2n" path="res://scenes/Interaction/InteractingComponents.tscn" id="2_interact"]
+
+[node name="Door" type="Node2D" unique_id=1389372182]
+script = ExtResource("1_axmfg")
+
+[node name="InteractingComponents" parent="." unique_id=2034182247 instance=ExtResource("2_interact")]
+position = Vector2(0, 234)
+indicator_offset = Vector2(0, -166)
+indicator_type = 1

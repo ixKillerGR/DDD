@@ -1,0 +1,38 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+WARNING: Home lighting needs Room, profile, mask and shader.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:127)
+       [1] _run (res://tests/home_lighting_test.gd:135)
+WARNING: Home lighting mask or floor line does not match Room.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:142)
+       [1] _run (res://tests/home_lighting_test.gd:138)
+WARNING: Home lighting aperture or occluder geometry is invalid.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:152)
+       [1] _run (res://tests/home_lighting_test.gd:141)
+WARNING: Home lighting aperture or occluder geometry is invalid.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:152)
+       [1] _run (res://tests/home_lighting_test.gd:143)
+WARNING: Home lighting aperture or occluder geometry is invalid.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:152)
+       [1] _run (res://tests/home_lighting_test.gd:145)
+WARNING: Home lighting pane overlaps opaque art or the floor-light mask.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:165)
+       [1] _run (res://tests/home_lighting_test.gd:147)
+WARNING: Home lighting cannot invert the Room transform.
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] initialize (res://scripts/Environments/Home/HomeWindowLightRenderer.gd:149)
+       [1] _run (res://tests/home_lighting_test.gd:150)
+HOME LIGHTING 68 checks, 0 failures

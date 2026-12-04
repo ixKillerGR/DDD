@@ -1,0 +1,457 @@
+[gd_scene format=3 uid="uid://dsofbgqkb5qnm"]
+
+[ext_resource type="Script" uid="uid://dix5jonopauy5" path="res://scripts/UI/NameEntry/NameEntry.gd" id="1_l6el1"]
+[ext_resource type="FontFile" uid="uid://clyf6xrlm3iep" path="res://Assets/fonts/RobotoCondensed-Italic-VariableFont_wght.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://ppwtmptv44t1" path="res://scripts/UI/Settings/settings_button.gd" id="4_button"]
+
+[sub_resource type="FontVariation" id="Font_title"]
+base_font = ExtResource("3_font")
+variation_opentype = {
+2003265652: 700.0
+}
+spacing_glyph = 3
+
+[sub_resource type="FontVariation" id="Font_medium"]
+base_font = ExtResource("3_font")
+variation_opentype = {
+2003265652: 500.0
+}
+
+[sub_resource type="FontVariation" id="Font_regular"]
+base_font = ExtResource("3_font")
+variation_opentype = {
+2003265652: 400.0
+}
+
+[sub_resource type="Gradient" id="Grad_divider"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.13, 1, 1, 1, 0.13, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_divider"]
+gradient = SubResource("Grad_divider")
+width = 256
+height = 2
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxEmpty" id="SB_pad_center"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.03, 0.03, 0.035, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_input_normal"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03, 0.03, 0.035, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_input_focus"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03, 0.03, 0.035, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="NameEntry" type="Control" unique_id=316236367]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_l6el1")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1536388564]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PanelBox" type="Panel" parent="." unique_id=968779530]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -235.0
+offset_right = 400.0
+offset_bottom = 235.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(400, 235)
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="TitleLabel" type="Label" parent="PanelBox" unique_id=2127810101]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_top = 32.0
+offset_right = -50.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 42
+text = "WHO ARE YOU?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLine" type="TextureRect" parent="PanelBox" unique_id=450591919]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_top = 112.0
+offset_right = -50.0
+offset_bottom = 113.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("Tex_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="FlavorLabel" type="Label" parent="PanelBox" unique_id=474238523]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_top = 126.0
+offset_right = -50.0
+offset_bottom = 164.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.68, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 17
+text = "Name Your Character"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="PanelBox" unique_id=594176581]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_top = 198.0
+offset_right = -50.0
+offset_bottom = 278.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_selected_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_placeholder_color = Color(0.42, 0.42, 0.4, 0.8)
+theme_override_colors/caret_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/selection_color = Color(0.45, 0.45, 0.47, 0.3)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBox_input_normal")
+theme_override_styles/focus = SubResource("StyleBox_input_focus")
+placeholder_text = "Enter Your Name"
+alignment = 1
+max_length = 16
+context_menu_enabled = false
+caret_blink = true
+
+[node name="CharCount" type="Label" parent="PanelBox" unique_id=1674822875]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 480.0
+offset_top = 288.0
+offset_right = -50.0
+offset_bottom = 314.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 15
+text = "0 / 16"
+horizontal_alignment = 2
+
+[node name="ConfirmButton" type="Button" parent="PanelBox" unique_id=774883991]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 138.0
+offset_right = 60.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "CONFIRM"
+script = ExtResource("4_button")
+border_style = 1
+
+[node name="HintLabel" type="Label" parent="." unique_id=1355506300]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = 268.0
+offset_right = 500.0
+offset_bottom = 298.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 15
+text = "PRESS ENTER TO CONFIRM - ESC TO GO BACK"
+horizontal_alignment = 1
+
+[node name="GameReset" type="Control" parent="." unique_id=1267494805]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResetBox" type="Panel" parent="GameReset" unique_id=2104807605]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(400, 200)
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="CollapseLine" type="ColorRect" parent="GameReset" unique_id=1100110011]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -1.0
+offset_right = 360.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+color = Color(0.78, 0.2, 0.17, 1)
+
+[node name="Margin" type="MarginContainer" parent="GameReset/ResetBox" unique_id=859950832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="GameReset/ResetBox/Margin" unique_id=2033131417]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResetTitle" type="Label" parent="GameReset/ResetBox/Margin/VBox" unique_id=1692442297]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 42
+text = "RESET GAME"
+horizontal_alignment = 1
+
+[node name="ResetLine" type="TextureRect" parent="GameReset/ResetBox/Margin/VBox" unique_id=312868273]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Tex_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="ResetMessage" type="Label" parent="GameReset/ResetBox/Margin/VBox" unique_id=754314396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.68, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 17
+text = "This will permanently erase your save — every room, every note, every ending."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResetWarning" type="Label" parent="GameReset/ResetBox/Margin/VBox" unique_id=1960841471]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 15
+text = "THERE IS NO WAY BACK."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="GameReset/ResetBox/Margin/VBox" unique_id=1666577465]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="GameReset/ResetBox/Margin/VBox" unique_id=364600070]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Cancel" type="Button" parent="GameReset/ResetBox/Margin/VBox/ButtonsRow" unique_id=2099067410]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "CANCEL"
+script = ExtResource("4_button")
+border_style = 1
+
+[node name="Apply" type="Button" parent="GameReset/ResetBox/Margin/VBox/ButtonsRow" unique_id=1333077755]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "APPLY"
+script = ExtResource("4_button")
+border_style = 1
+
+[node name="SFX" type="Node" parent="." unique_id=1654869415]
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="SFX" unique_id=408606732]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="CloseSound" type="AudioStreamPlayer" parent="SFX" unique_id=1373867870]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="TypeSound" type="AudioStreamPlayer" parent="SFX" unique_id=2031730952]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="ConfirmSound" type="AudioStreamPlayer" parent="SFX" unique_id=206216802]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="ErrorSound" type="AudioStreamPlayer" parent="SFX" unique_id=523233748]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="ResetOpenSound" type="AudioStreamPlayer" parent="SFX" unique_id=329261630]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="ResetConfirmSound" type="AudioStreamPlayer" parent="SFX" unique_id=844950300]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="SFX" unique_id=135929615]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="SFX" unique_id=650437650]
+unique_name_in_owner = true
+bus = &"SFX"

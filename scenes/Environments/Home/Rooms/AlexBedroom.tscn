@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bedroom/Alex_Bedroom_Background.png" id="Background"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bedroom/Bedroom_Bookcase.png" id="Bookcase"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bedroom/Bedroom_Nightstand.png" id="Nightstand"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bedroom/Bedroom_Bed.png" id="Bed"]
+[ext_resource type="PackedScene" path="res://scenes/Interaction/InteractingComponents.tscn" id="Interact"]
+
+[sub_resource type="RectangleShape2D" id="Rect_528x18"]
+size = Vector2(528, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_528x20"]
+size = Vector2(528, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x311"]
+size = Vector2(28, 311)
+
+[sub_resource type="RectangleShape2D" id="Rect_55x31"]
+size = Vector2(55, 31)
+
+[sub_resource type="RectangleShape2D" id="Rect_37x32"]
+size = Vector2(37, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_117x46"]
+size = Vector2(117, 46)
+
+[node name="AlexBedroom" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Background")
+centered = false
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 201)
+shape = SubResource("Rect_528x18")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 490)
+shape = SubResource("Rect_528x20")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-2, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(502, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="Bookcase" type="StaticBody2D" parent="."]
+position = Vector2(40, 148)
+
+[node name="Artwork" type="Sprite2D" parent="Bookcase"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Bookcase")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Bookcase"]
+position = Vector2(28.5, 76.5)
+shape = SubResource("Rect_55x31")
+
+[node name="Nightstand" type="StaticBody2D" parent="."]
+position = Vector2(309, 192)
+
+[node name="Artwork" type="Sprite2D" parent="Nightstand"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Nightstand")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Nightstand"]
+position = Vector2(21.5, 32)
+shape = SubResource("Rect_37x32")
+
+[node name="Bed" type="StaticBody2D" parent="."]
+position = Vector2(367, 178)
+
+[node name="Artwork" type="Sprite2D" parent="Bed"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Bed")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Bed"]
+position = Vector2(60.5, 54)
+shape = SubResource("Rect_117x46")
+
+[node name="BedInteraction" parent="." instance=ExtResource("Interact")]
+position = Vector2(438, 236)
+interact_range_world_radius = 46
+indicator_offset = Vector2(0, -57)
+
+[node name="Approach" type="Marker2D" parent="BedInteraction"]
+position = Vector2(0, 34)

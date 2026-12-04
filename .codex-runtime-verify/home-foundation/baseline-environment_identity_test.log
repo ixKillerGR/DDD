@@ -1,0 +1,265 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+===== environment_identity_test (Stage B / Phase P1) 2026-12-03T17:18:39 =====
+isolated user://: C:/horror/.codex-runtime-verify/home-foundation/profile/Godot/app_userdata/HorrorEnvIdentityTest/
+  ok   | GameState autoload present
+  ok   | bootstrap isolation: GameState boot-loaded fresh defaults from the isolated profile
+T1 fresh profile defaults
+  ok   | T1 position not saved
+  ok   | T1 position defaults to ZERO
+  ok   | T1 name empty
+  ok   | T1 camera zone empty
+  ok   | T1 environment identity empty
+  ok   | T1 gameplay time defaults to 0.0
+  ok   | T1 world time defaults to Day 1 18:00
+  ok   | T1 has_progress() false
+  ok   | T1 load with no file wrote nothing
+T2 v6 flat save migration
+GameState: Migrating save from version 6 to 13.
+  ok   | T2 name preserved
+  ok   | T2 position preserved
+  ok   | T2 saved-position flag preserved
+  ok   | T2 camera zone preserved
+  ok   | T2 objective preserved
+  ok   | T2 pre-v7 announcement backfill preserved
+  ok   | T2 intro milestone defaults false for v6
+  ok   | T2 door milestone defaults false for v6
+  ok   | T2 environment identity backfilled to home
+  ok   | T2 rewritten as grouped v13
+  ok   | T2 identity persisted in file
+T3 v7 flat save migration
+GameState: Migrating save from version 7 to 13.
+  ok   | T3 name preserved
+  ok   | T3 objective preserved
+  ok   | T3 v7+ marker NOT backfilled
+  ok   | T3 power preserved
+  ok   | T3 environment identity backfilled to home
+  ok   | T3 rewritten as grouped v13
+T4 v8 grouped save migration
+GameState: Migrating save from version 8 to 13.
+  ok   | T4 name preserved
+  ok   | T4 position preserved
+  ok   | T4 camera zone preserved
+  ok   | T4 secret route preserved
+  ok   | T4 power preserved
+  ok   | T4 objective preserved
+  ok   | T4 intro milestone defaults false for v8
+  ok   | T4 door milestone defaults false for v8
+  ok   | T4 conversation-finished fact defaults false for v8
+  ok   | T4 knock schedule defaults to unscheduled for v8
+  ok   | T4 environment identity backfilled to home
+  ok   | T4 rewritten as grouped v13
+T5 v9 grouped save migration
+GameState: Migrating save from version 9 to 13.
+  ok   | T5 name preserved
+  ok   | T5 position preserved
+  ok   | T5 camera zone preserved
+  ok   | T5 objective preserved
+  ok   | T5 announcement marker preserved
+  ok   | T5 intro milestone preserved (v9)
+  ok   | T5 door milestone defaults false for v9
+  ok   | T5 power preserved
+  ok   | T5 environment identity backfilled to home
+  ok   | T5 rewritten as grouped v13
+  ok   | T5 intro milestone persisted in file
+  ok   | T5 door milestone persisted false in file
+  ok   | T5 conversation-finished fact persisted false in file
+  ok   | T5 knock-triggered fact persisted false in file
+T6 v10 save migrates to v13 + explicit save round-trip
+GameState: Migrating save from version 10 to 13.
+  ok   | T6 identity preserved verbatim through the migration
+  ok   | T6 name loaded
+  ok   | T6 position loaded
+  ok   | T6 camera zone loaded
+  ok   | T6 intro milestone loaded
+  ok   | T6 door milestone defaults false for v10
+  ok   | T6 conversation-finished fact defaults false for v10
+  ok   | T6 knock schedule defaults to unscheduled for v10
+  ok   | T6 knock triggered defaults false for v10
+  ok   | T6 gameplay time defaults to 0.0 for v10
+  ok   | T6 v10 rewritten as grouped v13
+  ok   | T6 explicit save succeeds
+  ok   | T6 identity survives round-trip
+  ok   | T6 name survives round-trip
+  ok   | T6 position survives round-trip
+  ok   | T6 camera zone survives round-trip
+  ok   | T6 intro milestone survives round-trip
+  ok   | T6 door milestone survives round-trip (false)
+T7 backup recovery during migration
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _parse_save_document (res://scripts/Global/GameState.gd:1151)
+       [1] _load_from_path (res://scripts/Global/GameState.gd:1134)
+       [2] load_game (res://scripts/Global/GameState.gd:1069)
+       [3] _t7_backup_recovery_during_migration (res://tests/environment_identity_test.gd:302)
+       [4] run_all (res://tests/environment_identity_test.gd:98)
+       [5] _main_loop_entry (res://tests/environment_identity_test.gd:67)
+ERROR: GameState: 'user://game_progress.save' is not valid JSON / not a Dictionary.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _parse_save_document (res://scripts/Global/GameState.gd:1154)
+       [1] _load_from_path (res://scripts/Global/GameState.gd:1134)
+       [2] load_game (res://scripts/Global/GameState.gd:1069)
+       [3] _t7_backup_recovery_during_migration (res://tests/environment_identity_test.gd:302)
+       [4] run_all (res://tests/environment_identity_test.gd:98)
+       [5] _main_loop_entry (res://tests/environment_identity_test.gd:67)
+ERROR: GameState: Primary save failed to load (invalid contents); attempting backup.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/Global/GameState.gd:1085)
+       [1] _t7_backup_recovery_during_migration (res://tests/environment_identity_test.gd:302)
+       [2] run_all (res://tests/environment_identity_test.gd:98)
+       [3] _main_loop_entry (res://tests/environment_identity_test.gd:67)
+GameState: Migrating save from version 9 to 13.
+  ok   | T7 loaded_from_backup emitted
+  ok   | T7 data restored from backup
+  ok   | T7 recovered v9 backup acquires home
+  ok   | T7 door milestone defaults false from the v9 backup
+  ok   | T7 recovered primary rewritten as v13
+  ok   | T7 valid backup left byte-identical
+  ok   | T7 corrupt primary was replaced
+T8 future-version lockout
+ERROR: GameState: Save version 99 is newer than supported version 13; refusing to load.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _parse_save_document (res://scripts/Global/GameState.gd:1181)
+       [1] _load_from_path (res://scripts/Global/GameState.gd:1134)
+       [2] load_game (res://scripts/Global/GameState.gd:1069)
+       [3] _t8_future_version_lockout (res://tests/environment_identity_test.gd:321)
+       [4] run_all (res://tests/environment_identity_test.gd:99)
+       [5] _t7_backup_recovery_during_migration (res://tests/environment_identity_test.gd:310)
+       [6] _frames (res://tests/environment_identity_test.gd:603)
+ERROR: GameState: Primary save uses unsupported future version 99; refusing fallback/downgrade, writes are blocked.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail_load_future (res://scripts/Global/GameState.gd:1239)
+       [1] load_game (res://scripts/Global/GameState.gd:1079)
+       [2] _t8_future_version_lockout (res://tests/environment_identity_test.gd:321)
+       [3] run_all (res://tests/environment_identity_test.gd:99)
+       [4] _t7_backup_recovery_during_migration (res://tests/environment_identity_test.gd:310)
+       [5] _frames (res://tests/environment_identity_test.gd:603)
+ERROR: GameState: Saving is blocked because the existing save belongs to a newer game version.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _emit_save_failed (res://scripts/Global/GameState.gd:627)
+       [1] save_game (res://scripts/Global/GameState.gd:941)
+       [2] _t8_future_version_lockout (res://tests/environment_identity_test.gd:322)
+       [3] run_all (res://tests/environment_identity_test.gd:99)
+       [4] _t7_backup_recovery_during_migration (res://tests/environment_identity_test.gd:310)
+       [5] _frames (res://tests/environment_identity_test.gd:603)
+  ok   | T8 save blocked for future-version save
+  ok   | T8 future primary byte-unchanged
+  ok   | T8 identity stays default (no migration write)
+T9 malformed module data defaults safely
+GameState: Migrating save from version 9 to 13.
+  ok   | T9 malformed player section defaults
+  ok   | T9 malformed story section defaults
+  ok   | T9 malformed world section defaults
+  ok   | T9 malformed v9 module still maps to home
+  ok   | T9 malformed story module defaults the door milestone
+  ok   | T9 rewritten as grouped v13
+T10 unchanged current-version (v13) load performs no write
+  ok   | T10 door milestone loads from a v13 save
+  ok   | T10 load leaves the snapshot clean
+  ok   | T10 clean quit flush skips backup rotation
+  ok   | T10 mtime unchanged
+  ok   | T10 bytes unchanged (content-level proof)
+T11 location APIs + signal consistency
+  ok   | T11 set_active_environment reports change
+  ok   | T11 identity updated in memory
+  ok   | T11 set_active_environment did not force a disk write
+  ok   | T11 set_active_environment marked the snapshot dirty
+  ok   | T11 combined location update saves
+  ok   | T11 position listener observed NEW zone+env (no mixed state)
+  ok   | T11 zone listener observed NEW position+env (no mixed state)
+  ok   | T11 committed state correct after combined update
+  ok   | T11 identity persisted by the same save
+ERROR: GameState: set_player_location_in_environment called with an empty environment id; refusing to record an unidentified location.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] set_player_location_in_environment (res://scripts/Global/GameState.gd:785)
+       [1] _t11_location_apis_and_signal_consistency (res://tests/environment_identity_test.gd:423)
+       [2] run_all (res://tests/environment_identity_test.gd:102)
+       [3] _t10_no_write_on_unchanged_current_load (res://tests/environment_identity_test.gd:366)
+  ok   | T11 empty environment id is refused
+  ok   | T11 refused call left state untouched
+ERROR: GameState: set_active_environment called with an empty environment id.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] set_active_environment (res://scripts/Global/GameState.gd:810)
+       [1] _t11_location_apis_and_signal_consistency (res://tests/environment_identity_test.gd:431)
+       [2] run_all (res://tests/environment_identity_test.gd:102)
+       [3] _t10_no_write_on_unchanged_current_load (res://tests/environment_identity_test.gd:366)
+  ok   | T11 set_active_environment rejects empty id
+  ok   | T11 legacy set_player_location still saves
+  ok   | T11 legacy location save preserves the stored identity
+T12 reset clears environment identity
+GameState: Migrating save from version 10 to 13.
+  ok   | T12 pre-reset identity loaded
+  ok   | T12 reset clears identity
+  ok   | T12 reset clears the door milestone
+  ok   | T12 reset clears the v12 gameplay-time and knock facts
+  ok   | T12 reset clears progress
+  ok   | T12 has_progress() false after reset
+  ok   | T12 reset file is v13 with an empty identity
+  ok   | T12 empty identity persists for a new profile
+T13 GameRoot new profile boots Home and commits identity
+  ok   | T13 fresh profile loads with no saved position
+  ok   | T13 exactly one environment loaded
+  ok   | T13 runtime identity is home
+  ok   | T13 GameState identity committed to home
+T14 GameRoot restores Home at the saved position
+GameState: Migrating save from version 10 to 13.
+  ok   | T14 exactly one environment loaded
+  ok   | T14 runtime identity is home
+  ok   | T14 GameState identity still home (no-op commit)
+  ok   | T14 persistent player present
+  ok   | T14 player restored at the saved position
+T15 GameRoot fails loudly on anomalous identities (save must stay untouched)
+ERROR: GameRoot: the save has a player location but no environment identity; refusing to guess an environment. Nothing was loaded or saved.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_session_environment (res://scripts/game/game_root.gd:164)
+       [1] _ready (res://scripts/game/game_root.gd:95)
+       [2] _t15_game_root_anomalies (res://tests/environment_identity_test.gd:536)
+       [3] run_all (res://tests/environment_identity_test.gd:106)
+       [4] _t14_game_root_home_restore (res://tests/environment_identity_test.gd:516)
+       [5] _free_game_root (res://tests/environment_identity_test.gd:678)
+       [6] _frames (res://tests/environment_identity_test.gd:603)
+  ok   | T15 no environment loaded
+  ok   | T15 rejected session stays inactive
+  ok   | T15 location unchanged
+  ok   | T15 primary byte-unchanged
+  ok   | T15 backup byte-unchanged
+  ok   | T15 returned to menu
+ERROR: GameRoot: saved environment 'street1' is not registered in this build; refusing to load it. Nothing was loaded or saved, so existing progress is untouched.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_session_environment (res://scripts/game/game_root.gd:172)
+       [1] _ready (res://scripts/game/game_root.gd:95)
+       [2] _t15_game_root_anomalies (res://tests/environment_identity_test.gd:536)
+       [3] _free_game_root (res://tests/environment_identity_test.gd:678)
+       [4] _frames (res://tests/environment_identity_test.gd:603)
+  ok   | T15 no environment loaded
+  ok   | T15 rejected session stays inactive
+  ok   | T15 location unchanged
+  ok   | T15 primary byte-unchanged
+  ok   | T15 backup byte-unchanged
+  ok   | T15 returned to menu
+T16 door milestone accessors + persistence
+  ok   | T16 milestone starts false
+  ok   | T16 mark commits through save_game
+  ok   | T16 milestone set in memory
+  ok   | T16 milestone persisted in the v13 file
+  ok   | T16 duplicate mark is a safe no-op success
+  ok   | T16 milestone survives reload
+  ok   | T16 reset clears the milestone
+T17 cleanup
+  ok   | T17 fixture files removed from the isolated profile
+== checks: 144  failures: 0 ==
+== environment_identity_test: PASS (0 failures / 144 checks) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

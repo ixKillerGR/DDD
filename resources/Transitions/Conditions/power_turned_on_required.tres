@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GameStateBoolCondition" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://ckgr4qduuxuoc" path="res://scripts/transitions/Conditions/GameStateBoolCondition.gd" id="2_condition"]
+
+[resource]
+script = ExtResource("2_condition")
+rejection_message = "The door will not open without power."
+property_name = &"power_turned_on"
+expected_value = true

@@ -1,0 +1,536 @@
+[gd_scene format=3 uid="uid://btev55jldadci"]
+
+[ext_resource type="Script" uid="uid://tmcqqguum5ro" path="res://scripts/UI/Objective/ObjectiveUI.gd" id="1_4fu1i"]
+[ext_resource type="FontFile" uid="uid://dvip103ipnmxj" path="res://Assets/fonts/PixeloidMono.otf" id="2_tou7v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_backing"]
+bg_color = Color(0, 0, 0, 0.28)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Gradient" id="Gradient_backdrop"]
+colors = PackedColorArray(0.05, 0.02, 0.02, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_backdrop"]
+gradient = SubResource("Gradient_backdrop")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Shader" id="Shader_vignette"]
+code = "shader_type canvas_item;
+
+// Soft radial vignette used by the cinematic objective announcement.
+// Dims the play area so the big title card reads like a cutscene.
+uniform float intensity : hint_range(0.0, 1.0) = 0.0;
+uniform float grain : hint_range(0.0, 1.0) = 0.0;
+
+float rand(vec2 co) {
+    return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    vec2 uv = UV - vec2(0.5);
+    float d = length(uv) * 1.4142;
+    float v = smoothstep(0.2, 1.05, d);
+    float n = (rand(UV * 512.0) - 0.5) * grain * 0.05;
+    COLOR = vec4(0.0, 0.0, 0.0, clamp(v * intensity + n * intensity, 0.0, 1.0));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = SubResource("Shader_vignette")
+shader_parameter/intensity = 0.0
+shader_parameter/grain = 0.0
+
+[sub_resource type="Shader" id="Shader_scanflash"]
+code = "shader_type canvas_item;
+
+// A single bright scanline streak that sweeps down the screen once when the
+// announcement card slams in — sells the \"cutscene starting\" beat.
+uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform float band : hint_range(0.0, 1.0) = 0.06;
+
+void fragment() {
+    float d = abs(UV.y - progress);
+    float line = smoothstep(band, 0.0, d);
+    COLOR = vec4(1.0, 1.0, 1.0, line * 0.35);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scanflash"]
+shader = SubResource("Shader_scanflash")
+shader_parameter/progress = -1.0
+shader_parameter/band = 0.06
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_card"]
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 18
+
+[sub_resource type="Shader" id="Shader_static"]
+code = "shader_type canvas_item;
+
+// Cheap procedural static/scanline overlay so the panel reads like an
+// old CRT / security-monitor readout. No texture asset required.
+uniform float alpha : hint_range(0.0, 1.0) = 0.05;
+uniform float time_offset = 0.0;
+
+float rand(vec2 co) {
+    return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    vec2 uv = UV;
+
+    // Rolling horizontal scanlines
+    float scanline = sin((uv.y * 220.0) + time_offset * 6.0) * 0.5 + 0.5;
+    scanline = pow(scanline, 3.0) * 0.15;
+
+    // Fine grain noise, re-seeded slightly over time
+    float noise = rand(uv * vec2(400.0, 400.0) + time_offset * 37.0);
+
+    float combined = clamp(scanline + noise * 0.12, 0.0, 1.0);
+    COLOR = vec4(1.0, 1.0, 1.0, combined * alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pause_static"]
+shader = SubResource("Shader_static")
+shader_parameter/alpha = 0.04
+shader_parameter/time_offset = 0.0
+
+[node name="ObjectiveUI" type="CanvasLayer" unique_id=153408626]
+script = ExtResource("1_4fu1i")
+
+[node name="Root" type="Control" parent="." unique_id=832796816]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hud" type="VBoxContainer" parent="Root" unique_id=397561994]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 24.0
+offset_right = 450.0
+offset_bottom = 140.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderBacking" type="PanelContainer" parent="Root/Hud" unique_id=397561995]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_backing")
+
+[node name="HeaderLabel" type="Label" parent="Root/Hud/HeaderBacking" unique_id=1806969297]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 13
+text = "OBJECTIVE"
+horizontal_alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="Root/Hud" unique_id=1837522161]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.84313726)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TypeCursor" type="ColorRect" parent="Root/Hud" unique_id=1837522162]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.9, 0.85, 0.85, 1)
+
+[node name="Announcement" type="Control" parent="." unique_id=1041718858]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Announcement" unique_id=790888887]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_backdrop")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Vignette" type="ColorRect" parent="Announcement" unique_id=790888888]
+material = SubResource("ShaderMaterial_vignette")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ScanFlash" type="ColorRect" parent="Announcement" unique_id=790888889]
+material = SubResource("ShaderMaterial_scanflash")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EchoScanFlash" type="ColorRect" parent="Announcement" unique_id=790888890]
+material = SubResource("ShaderMaterial_scanflash")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LetterboxTop" type="ColorRect" parent="Announcement" unique_id=290888890]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LetterboxBottom" type="ColorRect" parent="Announcement" unique_id=290888891]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ShakeRoot" type="Control" parent="Announcement" unique_id=1041718859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GlowBurst" type="ColorRect" parent="Announcement/ShakeRoot" unique_id=2126714375]
+modulate = Color(0.9, 0.08, 0.08, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -110.0
+offset_right = 500.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.6, 0.03, 0.03, 1)
+
+[node name="Kicker" type="Label" parent="Announcement/ShakeRoot" unique_id=2126714376]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -152.0
+offset_right = 320.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9, 0.32, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 6
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 16
+text = "N E W   O B J E C T I V E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Announcement/ShakeRoot" unique_id=1748375397]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -94.0
+offset_right = 430.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 42
+text = "OBJECTIVE TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TitleGhost" type="Label" parent="Announcement/ShakeRoot" unique_id=1748375398]
+self_modulate = Color(0.9, 0.25, 0.25, 0)
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -94.0
+offset_right = 430.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 42
+text = "OBJECTIVE TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LineLeft" type="ColorRect" parent="Announcement/ShakeRoot" unique_id=1055799910]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = 118.0
+offset_right = -56.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="LineRight" type="ColorRect" parent="Announcement/ShakeRoot" unique_id=401078748]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 56.0
+offset_top = 118.0
+offset_right = 440.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="Subtitle" type="Label" parent="Announcement/ShakeRoot" unique_id=401078749]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = 136.0
+offset_right = 320.0
+offset_bottom = 162.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.75, 0.55, 0.55, 1)
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseLayout" type="Control" parent="." unique_id=467256810]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="Panel" parent="PauseLayout" unique_id=1345283095]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -214.0
+offset_right = 280.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause_card")
+
+[node name="StaticOverlay" type="ColorRect" parent="PauseLayout/Card" unique_id=48370509]
+material = SubResource("ShaderMaterial_pause_static")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Corners" type="Control" parent="PauseLayout/Card" unique_id=1581567193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="Line2D" parent="PauseLayout/Card/Corners" unique_id=1892080992]
+points = PackedVector2Array(0, 16, 0, 0, 16, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.9)
+
+[node name="TopRight" type="Line2D" parent="PauseLayout/Card/Corners" unique_id=1368383971]
+points = PackedVector2Array(544, 0, 560, 0, 560, 16)
+width = 2.0
+default_color = Color(1, 1, 1, 0.9)
+
+[node name="BottomLeft" type="Line2D" parent="PauseLayout/Card/Corners" unique_id=417538138]
+points = PackedVector2Array(0, 134, 0, 150, 16, 150)
+width = 2.0
+default_color = Color(1, 1, 1, 0.9)
+
+[node name="BottomRight" type="Line2D" parent="PauseLayout/Card/Corners" unique_id=1380729027]
+points = PackedVector2Array(560, 134, 560, 150, 544, 150)
+width = 2.0
+default_color = Color(1, 1, 1, 0.9)
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseLayout/Card" unique_id=639692059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseLayout/Card/MarginContainer" unique_id=962567355]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderLabel" type="Label" parent="PauseLayout/Card/MarginContainer/VBoxContainer" unique_id=290926449]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.34, 0.34, 1)
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 14
+text = "CURRENT OBJECTIVE"
+horizontal_alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="PauseLayout/Card/MarginContainer/VBoxContainer" unique_id=1894431236]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.84313726)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_tou7v")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Sfx" type="Node" parent="." unique_id=-2094967295]
+
+[node name="SfxTyping" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967294]
+volume_db = -12.0
+bus = &"SFX"
+
+[node name="SfxGlitch" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967293]
+volume_db = -14.0
+bus = &"SFX"
+
+[node name="SfxAnnounceWhoosh" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967292]
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="SfxAnnounceStinger" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967291]
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SfxCardIn" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967290]
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="SfxCardOut" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967289]
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="SfxComplete" type="AudioStreamPlayer" parent="Sfx" unique_id=-2094967288]
+volume_db = -3.0
+bus = &"SFX"

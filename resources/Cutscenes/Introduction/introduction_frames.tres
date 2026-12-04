@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cutscenes/Introduction/Images/01_the_world_outside.png" id="1_ln8jn"]
+[ext_resource type="Texture2D" path="res://Assets/Cutscenes/Introduction/Images/02_the_people_outside.png" id="2_2wf77"]
+[ext_resource type="Texture2D" path="res://Assets/Cutscenes/Introduction/Images/03_the_faces_on_the_page.png" id="3_1jyms"]
+[ext_resource type="Texture2D" path="res://Assets/Cutscenes/Introduction/Images/04_the_two_brothers.png" id="4_t468w"]
+[ext_resource type="Texture2D" path="res://Assets/Cutscenes/Introduction/Images/05_someone_is_home.png" id="5_b67fv"]
+[ext_resource type="Texture2D" path="res://Assets/Cutscenes/Introduction/Images/06_the_doors.png" id="6_skru8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ln8jn")
+}],
+"loop": 1,
+"name": &"01_the_world_outside",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2wf77")
+}],
+"loop": 1,
+"name": &"02_the_people_outside",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1jyms")
+}],
+"loop": 1,
+"name": &"03_the_faces_on_the_page",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_t468w")
+}],
+"loop": 1,
+"name": &"04_the_two_brothers",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b67fv")
+}],
+"loop": 1,
+"name": &"05_someone_is_home",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_skru8")
+}],
+"loop": 1,
+"name": &"06_the_doors",
+"speed": 8.0
+}]

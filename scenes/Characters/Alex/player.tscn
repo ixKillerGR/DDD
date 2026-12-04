@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://jgq87je2r3s"]
+
+[ext_resource type="Script" uid="uid://bcsch14odqoqg" path="res://scripts/Characters/Alex/player.gd" id="2_oduk6"]
+[ext_resource type="SpriteFrames" uid="uid://dt5ykhls4w0jb" path="res://Assets/Sprites/Character/Alex/alex_frames.tres" id="4_alex_frames"]
+[ext_resource type="Script" uid="uid://bvwoubqytoplr" path="res://scripts/Characters/Alex/CameraZoneSync.gd" id="4_zone_sync"]
+[ext_resource type="Resource" uid="uid://raq7cmi3143u" path="res://resources/Zones/environment_a.tres" id="5_default_zone"]
+[ext_resource type="Script" uid="uid://04r8e2ymiw8n" path="res://scripts/Characters/Alex/FollowCamera.gd" id="6_follow_cam"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxput"]
+size = Vector2(20, 8)
+
+[node name="player" type="CharacterBody2D" unique_id=990821650 groups=["player"]]
+script = ExtResource("2_oduk6")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1609613942]
+zoom = Vector2(2, 2)
+script = ExtResource("6_follow_cam")
+
+[node name="CameraZoneSync" type="Node" parent="." unique_id=1130980040]
+script = ExtResource("4_zone_sync")
+default_zone = ExtResource("5_default_zone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1949081091]
+texture_filter = 1
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_pxput")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1730111434]
+visible = false
+z_index = -1
+color = Color(0.160784, 0.141176, 0.141176, 1)
+polygon = PackedVector2Array(-12, -2, -8, -4, 8, -4, 12, -2, 12, 2, 8, 4, -8, 4, -12, 2)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1870240464]
+texture_filter = 1
+position = Vector2(0, -32)
+sprite_frames = ExtResource("4_alex_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+frame_progress = 0.24049738

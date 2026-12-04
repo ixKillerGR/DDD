@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d3jvn35xyrmyc"]
+
+[node name="☎️ OldPhone" type="Node2D" unique_id=1318485837]
+
+[node name="Table" type="Sprite2D" parent="." unique_id=331259545]
+position = Vector2(-9.536743e-07, 9.536743e-07)
+scale = Vector2(0.625, 0.625)
+
+[node name="Cradle" type="Sprite2D" parent="." unique_id=432568871]
+
+[node name="Handset" type="Sprite2D" parent="." unique_id=715549231]

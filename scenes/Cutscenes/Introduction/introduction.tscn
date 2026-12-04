@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bs2ygl2grie1l"]
+
+[ext_resource type="Script" uid="uid://vk8mincnwbag" path="res://scripts/Cutscenes/Introduction/Introduction.gd" id="1_intro"]
+[ext_resource type="PackedScene" uid="uid://dxnuuja651c4v" path="res://scenes/Cutscenes/cutscene_presentation.tscn" id="2_presentation"]
+[ext_resource type="Resource" uid="uid://bxa7kb33dl1nn" path="res://resources/Cutscenes/Introduction/introduction_data.tres" id="3_data"]
+[ext_resource type="FontFile" uid="uid://clyf6xrlm3iep" path="res://Assets/fonts/RobotoCondensed-Italic-VariableFont_wght.ttf" id="4_font"]
+[ext_resource type="FontFile" uid="uid://ddvkrb8rft4hl" path="res://Assets/fonts/Cinzel-VariableFont_wght.ttf" id="5_title_font"]
+[ext_resource type="Script" uid="uid://dkwao4tbxtbdl" path="res://scripts/Cutscenes/TitleWordmark.gd" id="6_title_wordmark"]
+[ext_resource type="Script" uid="uid://bliu11ipnlpqt" path="res://scripts/Cutscenes/AtmosphericDust.gd" id="7_title_dust"]
+
+[sub_resource type="FontVariation" id="Font_title"]
+base_font = ExtResource("5_title_font")
+variation_opentype = {
+2003265652: 500.0
+}
+
+[sub_resource type="FontVariation" id="Font_subtitle"]
+base_font = ExtResource("4_font")
+variation_opentype = {
+2003265652: 400.0
+}
+spacing_glyph = 1
+
+[node name="Introduction" type="Control" unique_id=684096684]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_intro")
+
+[node name="CutscenePresentation" parent="." unique_id=2145572161 instance=ExtResource("2_presentation")]
+layout_mode = 1
+data = ExtResource("3_data")
+
+[node name="TitleOverlay" type="Control" parent="." unique_id=2014332255]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleBackground" type="ColorRect" parent="TitleOverlay" unique_id=1313643843]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AtmosphericDust" type="Control" parent="TitleOverlay" unique_id=1499298415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_title_dust")
+particle_count = 14
+region_top = 0.18
+region_bottom = 0.82
+min_radius = 0.75
+max_radius = 1.45
+max_opacity = 0.07
+
+[node name="TitleLabel" type="Label" parent="TitleOverlay" unique_id=891715358]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -210.0
+offset_right = 800.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.933, 0.925, 0.902, 0)
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 110
+text = "THE VEIL"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("6_title_wordmark")
+
+[node name="SubtitleLabel" type="Label" parent="TitleOverlay" unique_id=1125620516]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = 20.0
+offset_right = 800.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.78, 0.78, 0.76, 1)
+theme_override_fonts/font = SubResource("Font_subtitle")
+theme_override_font_sizes/font_size = 38
+text = "A world with no familiar answers."
+horizontal_alignment = 1
+vertical_alignment = 1

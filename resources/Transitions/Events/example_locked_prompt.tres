@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PromptTransitionEvent" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://dmi6k0vi6yegx" path="res://scripts/transitions/Events/PromptTransitionEvent.gd" id="2_event"]
+
+[resource]
+script = ExtResource("2_event")
+text = "It is locked."
+duration = 2.0

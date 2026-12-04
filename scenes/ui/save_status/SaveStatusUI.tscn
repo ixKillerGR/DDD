@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://c7ihmst4p28a5"]
+
+[ext_resource type="Script" uid="uid://dfcn14cnahb7g" path="res://scripts/UI/SaveStatus/SaveStatusUI.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://1dtrdwqjdjfh" path="res://Assets/fonts/Qaroxe-zrllw.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_banner"]
+bg_color = Color(0.05, 0.038, 0.036, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.14, 0.11, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+bg_color = Color(0.055, 0.042, 0.04, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.14, 0.11, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.24, 0.2, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.145, 0.108, 0.098, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.24, 0.2, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09, 0.07, 0.065, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.14, 0.11, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.07, 0.055, 0.05, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.24, 0.2, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_buttons"]
+Button/colors/font_color = Color(0.88, 0.85, 0.83, 1)
+Button/colors/font_focus_color = Color(0.96, 0.93, 0.91, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.92, 0.72, 0.68, 1)
+Button/font_sizes/font_size = 18
+Button/fonts/font = ExtResource("2_font")
+Button/styles/focus = SubResource("StyleBoxFlat_btn_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+
+[node name="SaveStatusUI" type="CanvasLayer" unique_id=1332019611]
+process_mode = 3
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Banner" type="Control" parent="." unique_id=801529173]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -150.0
+offset_right = 420.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Banner" unique_id=1717095832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_banner")
+
+[node name="Margin" type="MarginContainer" parent="Banner/Panel" unique_id=2008738761]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Banner/Panel/Margin" unique_id=1109807010]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Banner/Panel/Margin/VBox" unique_id=798870704]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.24, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 21
+text = "PROGRESS NOT SAVED"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Banner/Panel/Margin/VBox" unique_id=139550999]
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.8, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="QuitDialog" type="Control" parent="." unique_id=837388426]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="QuitDialog" unique_id=1368633452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Center" type="CenterContainer" parent="QuitDialog" unique_id=2029102936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="QuitDialog/Center" unique_id=1997064976]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
+
+[node name="Margin" type="MarginContainer" parent="QuitDialog/Center/Panel" unique_id=1790933892]
+layout_mode = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="QuitDialog/Center/Panel/Margin" unique_id=631939307]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="QuitDialog/Center/Panel/Margin/VBox" unique_id=583958983]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.24, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+text = "SAVE FAILED"
+horizontal_alignment = 1
+
+[node name="TitleLine" type="ColorRect" parent="QuitDialog/Center/Panel/Margin/VBox" unique_id=1679873219]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.62, 0.14, 0.11, 0.5)
+
+[node name="MessageLabel" type="Label" parent="QuitDialog/Center/Panel/Margin/VBox" unique_id=1180661714]
+custom_minimum_size = Vector2(592, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.8, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+
+[node name="ButtonsRow" type="HBoxContainer" parent="QuitDialog/Center/Panel/Margin/VBox" unique_id=1267421308]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Retry" type="Button" parent="QuitDialog/Center/Panel/Margin/VBox/ButtonsRow" unique_id=1999513399]
+layout_mode = 2
+theme = SubResource("Theme_buttons")
+text = "RETRY"
+
+[node name="ExitWithoutSaving" type="Button" parent="QuitDialog/Center/Panel/Margin/VBox/ButtonsRow" unique_id=1736213247]
+layout_mode = 2
+theme = SubResource("Theme_buttons")
+text = "EXIT WITHOUT SAVING"
+
+[node name="Cancel" type="Button" parent="QuitDialog/Center/Panel/Margin/VBox/ButtonsRow" unique_id=1254822928]
+layout_mode = 2
+theme = SubResource("Theme_buttons")
+text = "CANCEL"

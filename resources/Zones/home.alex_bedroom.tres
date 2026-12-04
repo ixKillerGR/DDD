@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ZoneDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/ZoneDefinition.gd" id="Zone"]
+
+[resource]
+script = ExtResource("Zone")
+zone_id = "home.alex_bedroom"
+display_name = "Alex's bedroom"
+camera_limit_left = 390
+camera_limit_top = -2469
+camera_limit_right = 890
+camera_limit_bottom = -1969

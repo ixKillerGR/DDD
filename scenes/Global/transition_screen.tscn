@@ -1,0 +1,208 @@
+[gd_scene load_steps=12 format=3 uid="uid://cax846ncu3mpu"]
+
+[ext_resource type="Script" uid="uid://ctqraekuuxyqw" path="res://scripts/Global/transition_screen.gd" id="1_5wxk6"]
+
+[sub_resource type="Shader" id="Shader_dissolve"]
+code = "shader_type canvas_item;
+
+// A restrained charcoal-green gameplay fade with eased opacity.
+uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 ink_color : source_color = vec4(0.020, 0.026, 0.024, 1.0);
+
+void fragment() {
+    float fade = smoothstep(0.0, 1.0, progress);
+    COLOR = vec4(ink_color.rgb, fade * ink_color.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dissolve"]
+shader = SubResource("Shader_dissolve")
+shader_parameter/progress = 0.0
+
+[sub_resource type="Animation" id="Animation_pl80c"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u5tlk"]
+resource_name = "fade_to_black"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1.3, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_eyahp"]
+resource_name = "fade_to_normal"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Shader" id="Shader_cutscene_dissolve"]
+code = "shader_type canvas_item;
+
+// Stable, domain-warped fBm creates one coherent organic cut/reveal mask.
+// The input coordinates stay small and use a bounded hash (no large-angle sin).
+uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 ink_color : source_color = vec4(0.020, 0.026, 0.024, 1.0);
+uniform vec4 edge_color : source_color = vec4(0.060, 0.078, 0.070, 1.0);
+uniform float pattern_scale : hint_range(2.0, 8.0) = 5.0;
+uniform float warp_strength : hint_range(0.0, 0.5) = 0.22;
+uniform float edge_softness : hint_range(0.03, 0.3) = 0.12;
+uniform float edge_strength : hint_range(0.0, 0.35) = 0.16;
+
+float hash(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float value_noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(vec2 p) {
+    float value = 0.0;
+    float amplitude = 0.5;
+    for (int octave = 0; octave < 3; octave++) {
+        value += amplitude * value_noise(p);
+        p = p * 2.03 + vec2(17.3, 9.1);
+        amplitude *= 0.5;
+    }
+    return value;
+}
+
+float organic_mask(vec2 uv) {
+    vec2 domain_warp = vec2(
+        value_noise(uv * 2.1 + vec2(2.7, 8.1)),
+        value_noise(uv * 2.1 + vec2(7.4, 3.6))
+    );
+    vec2 warped_uv = uv + (domain_warp - 0.5) * warp_strength;
+    float broad_flow = fbm(warped_uv * 2.4 + vec2(11.2, 4.8));
+    float wisps = value_noise(warped_uv * pattern_scale + vec2(5.3, 13.1));
+    float sweeping_front = dot(uv, vec2(0.68, 0.32));
+    float organic_variation = (broad_flow - 0.5) * 0.50 + (wisps - 0.5) * 0.32;
+    return clamp(sweeping_front + organic_variation, 0.0, 1.0);
+}
+
+void fragment() {
+    float softness = max(edge_softness, 0.001);
+    float mask = organic_mask(UV);
+    // Expand the threshold range so progress endpoints guarantee no holes or residue.
+    float threshold = progress * (1.0 + softness * 2.0) - softness;
+    float coverage = smoothstep(mask - softness, mask + softness, threshold);
+    float edge_distance = abs(mask - threshold);
+    float edge = (1.0 - smoothstep(softness * 0.10, softness * 1.35, edge_distance));
+    edge *= 4.0 * progress * (1.0 - progress) * edge_strength;
+    vec3 veil_color = mix(ink_color.rgb, edge_color.rgb, edge);
+    COLOR = vec4(veil_color, coverage * ink_color.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cutscene_dissolve"]
+shader = SubResource("Shader_cutscene_dissolve")
+shader_parameter/progress = 0.0
+
+[sub_resource type="Animation" id="Animation_cutscene_cover"]
+resource_name = "cutscene_cover"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CutsceneDissolve:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1.2, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_cutscene_reveal"]
+resource_name = "cutscene_reveal"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CutsceneDissolve:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x2x2l"]
+_data = {
+&"RESET": SubResource("Animation_pl80c"),
+&"cutscene_cover": SubResource("Animation_cutscene_cover"),
+&"cutscene_reveal": SubResource("Animation_cutscene_reveal"),
+&"fade_to_black": SubResource("Animation_u5tlk"),
+&"fade_to_normal": SubResource("Animation_eyahp")
+}
+
+[node name="transition_screen" type="CanvasLayer" unique_id=1630364107]
+script = ExtResource("1_5wxk6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1124252041]
+material = SubResource("ShaderMaterial_dissolve")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.016, 0.012, 0.02, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1902130241]
+libraries/ = SubResource("AnimationLibrary_x2x2l")
+
+[node name="CutsceneDissolve" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_cutscene_dissolve")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

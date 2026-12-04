@@ -1,0 +1,225 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/SecretGame/Grass.png" id="Grass"]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/SecretGame/Paving.png" id="Paving"]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/SecretGame/HomeFront.png" id="HomeFront"]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/SecretGame/WoodlandTree.png" id="WoodlandTree"]
+
+[sub_resource type="RectangleShape2D" id="b1"]
+size = Vector2(728, 12)
+
+[sub_resource type="RectangleShape2D" id="b2"]
+size = Vector2(728, 12)
+
+[sub_resource type="RectangleShape2D" id="b3"]
+size = Vector2(12, 432)
+
+[sub_resource type="RectangleShape2D" id="b4"]
+size = Vector2(12, 432)
+
+[sub_resource type="RectangleShape2D" id="b5"]
+size = Vector2(171, 87)
+
+[sub_resource type="RectangleShape2D" id="b6"]
+size = Vector2(171, 87)
+
+[sub_resource type="RectangleShape2D" id="b7"]
+size = Vector2(171, 87)
+
+[sub_resource type="RectangleShape2D" id="b8"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b9"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b10"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b11"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b12"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b13"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b14"]
+size = Vector2(10, 8)
+
+[sub_resource type="RectangleShape2D" id="b15"]
+size = Vector2(10, 8)
+
+[node name="ResidentialArea" type="Node2D"]
+texture_filter = 1
+
+[node name="Barriers" type="StaticBody2D" parent="."]
+
+[node name="Ground" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("Grass")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 704, 432)
+
+[node name="Actors" type="Node2D" parent="."]
+z_index = 2
+y_sort_enabled = true
+
+[node name="Block1" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(352, -6)
+shape = SubResource("b1")
+
+[node name="Block2" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(352, 438)
+shape = SubResource("b2")
+
+[node name="Block3" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(-6, 216)
+shape = SubResource("b3")
+
+[node name="Block4" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(710, 216)
+shape = SubResource("b4")
+
+[node name="Road" type="Sprite2D" parent="."]
+position = Vector2(0, 202)
+texture = ExtResource("Paving")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 704, 100)
+modulate = Color(0.70, 0.72, 0.72, 1)
+
+[node name="HomeFront1" type="Sprite2D" parent="."]
+position = Vector2(8, 86)
+texture = ExtResource("HomeFront")
+centered = false
+
+[node name="Block5" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(108.5, 141.5)
+shape = SubResource("b5")
+
+[node name="HomeFront2" type="Sprite2D" parent="."]
+position = Vector2(248, 86)
+texture = ExtResource("HomeFront")
+centered = false
+
+[node name="Block6" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(348.5, 141.5)
+shape = SubResource("b6")
+
+[node name="HomeFront3" type="Sprite2D" parent="."]
+position = Vector2(484, 86)
+texture = ExtResource("HomeFront")
+centered = false
+
+[node name="Block7" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(584.5, 141.5)
+shape = SubResource("b7")
+
+[node name="Tree4" type="Node2D" parent="Actors"]
+position = Vector2(70, 334)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree4"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block8" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(70, 334)
+shape = SubResource("b8")
+
+[node name="Tree5" type="Node2D" parent="Actors"]
+position = Vector2(112, 344)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree5"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block9" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(112, 344)
+shape = SubResource("b9")
+
+[node name="Tree6" type="Node2D" parent="Actors"]
+position = Vector2(198, 318)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree6"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block10" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(198, 318)
+shape = SubResource("b10")
+
+[node name="Tree7" type="Node2D" parent="Actors"]
+position = Vector2(296, 370)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree7"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block11" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(296, 370)
+shape = SubResource("b11")
+
+[node name="Tree8" type="Node2D" parent="Actors"]
+position = Vector2(451, 335)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree8"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block12" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(451, 335)
+shape = SubResource("b12")
+
+[node name="Tree9" type="Node2D" parent="Actors"]
+position = Vector2(465, 362)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree9"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block13" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(465, 362)
+shape = SubResource("b13")
+
+[node name="Tree10" type="Node2D" parent="Actors"]
+position = Vector2(592, 339)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree10"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block14" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(592, 339)
+shape = SubResource("b14")
+
+[node name="Tree11" type="Node2D" parent="Actors"]
+position = Vector2(627, 367)
+
+[node name="Crown" type="Sprite2D" parent="Actors/Tree11"]
+position = Vector2(-15, -56)
+texture = ExtResource("WoodlandTree")
+centered = false
+
+[node name="Block15" type="CollisionShape2D" parent="Barriers"]
+position = Vector2(627, 367)
+shape = SubResource("b15")
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(132, 248)
+
+[node name="WatcherStart" type="Marker2D" parent="."]
+position = Vector2(28, 266)

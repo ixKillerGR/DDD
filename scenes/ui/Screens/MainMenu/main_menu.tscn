@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://55hf116rfnvv"]
+
+[ext_resource type="Script" uid="uid://c4ilaf3s0yjiq" path="res://scripts/UI/Screens/OptionMenu/main_menu.gd" id="1_3k0ui"]
+[ext_resource type="Texture2D" uid="uid://pnwbdcln5bkc" path="res://Assets/Textures/UI/Screens/MainMenu/Main_Menu.jpg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://clyf6xrlm3iep" path="res://Assets/fonts/RobotoCondensed-Italic-VariableFont_wght.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://cywvv5o65743j" path="res://scripts/UI/Screens/PauseMenu/pause_menu_button.gd" id="4_button"]
+[ext_resource type="FontFile" uid="uid://ctxh0tnf82tp7" path="res://Assets/fonts/VCR_OSD_MONO_1.001.ttf" id="4_f7xbv"]
+[ext_resource type="AudioStream" uid="uid://babnl3agabbw6" path="res://Assets/audio/MainScreen/Background.mp3" id="10_i7gfs"]
+[ext_resource type="PackedScene" uid="uid://dihs4pdg7pdrm" path="res://scenes/ui/settings/SettingsPanel.tscn" id="11_5pkfi"]
+[ext_resource type="PackedScene" uid="uid://dsofbgqkb5qnm" path="res://scenes/ui/NameEntry/NameEntry.tscn" id="13_ktt3k"]
+
+[sub_resource type="Gradient" id="Grad_shade"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_shade"]
+gradient = SubResource("Grad_shade")
+width = 256
+height = 2
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="FontVariation" id="Font_title"]
+base_font = ExtResource("3_font")
+variation_opentype = {
+2003265652: 700.0
+}
+spacing_glyph = 3
+
+[sub_resource type="FontVariation" id="Font_regular"]
+base_font = ExtResource("3_font")
+variation_opentype = {
+2003265652: 400.0
+}
+
+[node name="MainMenu" type="Control" unique_id=1739730899]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3k0ui")
+
+[node name="Blackout" type="ColorRect" parent="." unique_id=1375576967]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundArt" type="TextureRect" parent="." unique_id=1436474833]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuShade" type="TextureRect" parent="." unique_id=804147525]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_right = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Tex_shade")
+
+[node name="MainButtons" type="VBoxContainer" parent="." unique_id=463625289]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -220.0
+offset_right = 170.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainButtons" unique_id=1323535670]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 54
+text = "THE VEIL"
+horizontal_alignment = 1
+
+[node name="TitleSpacer" type="Control" parent="MainButtons" unique_id=472108826]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Play" type="Button" parent="MainButtons" unique_id=302363727]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("4_f7xbv")
+theme_override_font_sizes/font_size = 24
+text = "PLAY"
+flat = true
+script = ExtResource("4_button")
+
+[node name="Load" type="Button" parent="MainButtons" unique_id=771275912]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("4_f7xbv")
+theme_override_font_sizes/font_size = 24
+text = "LOAD GAME"
+flat = true
+script = ExtResource("4_button")
+
+[node name="Options" type="Button" parent="MainButtons" unique_id=1645400678]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("4_f7xbv")
+theme_override_font_sizes/font_size = 24
+text = "OPTIONS"
+flat = true
+script = ExtResource("4_button")
+
+[node name="Quit" type="Button" parent="MainButtons" unique_id=1551244383]
+custom_minimum_size = Vector2(340, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("4_f7xbv")
+theme_override_font_sizes/font_size = 24
+text = "QUIT GAME"
+flat = true
+script = ExtResource("4_button")
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1606044552]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -44.0
+offset_right = 330.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 15
+text = "VERSION 1.0.0"
+
+[node name="CopyrightLabel" type="Label" parent="." unique_id=127014899]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -44.0
+offset_right = -28.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 15
+text = "© 2025 HORROR"
+horizontal_alignment = 2
+
+[node name="Background" type="AudioStreamPlayer" parent="." unique_id=367502718]
+stream = ExtResource("10_i7gfs")
+pitch_scale = 1.22
+bus = &"Music"
+parameters/looping = true
+
+[node name="SettingsPanel" parent="." unique_id=1472522186 instance=ExtResource("11_5pkfi")]
+layout_mode = 1
+
+[node name="NameEntry" parent="." unique_id=273131426 instance=ExtResource("13_ktt3k")]
+visible = false
+layout_mode = 1

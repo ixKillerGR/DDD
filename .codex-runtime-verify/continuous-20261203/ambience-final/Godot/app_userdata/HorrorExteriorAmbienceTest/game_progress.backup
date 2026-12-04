@@ -1,0 +1,59 @@
+{
+	"inventory_data": {
+		"collected": {},
+		"slots": [
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
+		]
+	},
+	"player_data": {
+		"current_environment_id": "",
+		"current_zone_id": "environment_a",
+		"gameplay_time_seconds": 4.79999999999999,
+		"player_name": "",
+		"player_position": {
+			"x": 0.0,
+			"y": 0.0
+		},
+		"player_position_saved": false
+	},
+	"story_data": {
+		"campaign": {
+			"completed": false,
+			"day": 1,
+			"endpoint": "",
+			"entered": false,
+			"history_known": true,
+			"visitors": {
+				"history": {},
+				"inside": {},
+				"pending": "",
+				"schedule": []
+			}
+		},
+		"current_objective_text": "",
+		"intro_door_conversation_done": false,
+		"intro_door_knock_at_playtime": -1.0,
+		"intro_door_knock_triggered": false,
+		"intro_phone_call_done": false,
+		"intro_phone_call_finished": false,
+		"is_secret_route": false,
+		"objective_cutscene_seen_text": ""
+	},
+	"version": 14,
+	"world_data": {
+		"power_turned_on": false,
+		"world_time_milliseconds": 64872000
+	}
+}

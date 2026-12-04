@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bqq4ic4j2bs2n"]
+
+[ext_resource type="Script" uid="uid://bjpajhrk1bh74" path="res://scripts/Interaction/InteractionStarter.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 38.0
+
+[node name="InteractingComponents" type="Node2D" unique_id=506414140]
+script = ExtResource("1_script")
+
+[node name="InteractRange" type="Area2D" parent="." unique_id=1570432332]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractRange" unique_id=303313009]
+shape = SubResource("CircleShape2D_range")

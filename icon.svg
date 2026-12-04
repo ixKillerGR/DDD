@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="512" height="512" viewBox="0 0 512 512">
+  <title>THE VEIL — Game Logo</title>
+  <desc>A dark, restrained horror-game emblem: a quiet house seen through a hanging veil, with the title THE VEIL.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#202638"/>
+      <stop offset="0.58" stop-color="#111622"/>
+      <stop offset="1" stop-color="#090c13"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aeb7c9" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#aeb7c9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="windowLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d9c2"/>
+      <stop offset="1" stop-color="#9e8d78"/>
+    </linearGradient>
+    <clipPath id="rounding">
+      <rect x="8" y="8" width="496" height="496" rx="58"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rounding)">
+    <!-- Background and quiet atmospheric depth -->
+    <rect width="512" height="512" fill="url(#background)"/>
+    <path d="M0 215 C76 174 125 204 186 183 C247 162 301 195 365 169 C421 147 465 170 512 145 V330 H0Z"
+          fill="url(#mist)"/>
+    <path d="M0 294 C94 270 145 289 220 271 C309 249 407 280 512 247 V370 H0Z"
+          fill="#778196" opacity="0.055"/>
+
+    <!-- Distant, indistinct tree line -->
+    <path d="M0 286 L18 264 31 279 45 242 59 271 75 250 91 283 108 260 126 288
+             145 269 164 294 183 273 201 292 219 278 238 296 256 277 276 297
+             296 272 315 292 334 265 351 288 371 263 389 292 407 270 426 291
+             445 253 463 282 480 258 497 280 512 266 V348 H0Z"
+          fill="#0a0e17" opacity="0.88"/>
+
+    <!-- House silhouette -->
+    <path d="M104 286 L256 166 L408 286 V374 H104Z" fill="#080c13"/>
+    <path d="M86 289 L256 151 L426 289 L409 303 L256 180 L103 303Z" fill="#05080e"/>
+    <path d="M133 287 L256 190 L379 287 V361 H133Z" fill="#111724"/>
+    <path d="M153 289 L256 207 L359 289 V357 H153Z" fill="#0b111c"/>
+    <path d="M239 357 V300 Q256 278 273 300 V357Z" fill="#05080d"/>
+
+    <!-- One faintly lit upstairs window -->
+    <rect x="224" y="235" width="64" height="62" rx="2" fill="#05080d"/>
+    <rect x="231" y="242" width="50" height="48" fill="url(#windowLight)" opacity="0.88"/>
+    <path d="M256 242 V290 M231 266 H281" stroke="#252633" stroke-width="5"/>
+    <path d="M231 242 H281 V290 H231Z" fill="none" stroke="#05080d" stroke-width="5"/>
+
+    <!-- The veil: sheer, irregular layers crossing the house -->
+    <path d="M127 0 C166 72 145 143 178 210 C205 266 186 313 160 365
+             C150 390 153 430 170 512 H214 C192 430 213 379 231 332
+             C250 277 226 226 210 177 C191 117 208 54 220 0Z"
+          fill="#bac2d0" opacity="0.055"/>
+    <path d="M289 0 C265 73 292 126 278 185 C265 241 294 286 309 333
+             C327 389 306 444 291 512 H337 C354 443 371 390 347 324
+             C326 264 306 229 323 174 C343 109 325 54 345 0Z"
+          fill="#bac2d0" opacity="0.045"/>
+    <path d="M0 324 C83 300 126 321 190 309 C266 294 330 320 399 304 C447 294 481 302 512 292"
+          fill="none" stroke="#abb4c5" stroke-opacity="0.12" stroke-width="2"/>
+
+    <!-- Foreground ground and a broken fence -->
+    <path d="M0 365 C90 344 165 367 247 352 C341 334 419 363 512 340 V512 H0Z"
+          fill="#080c13" opacity="0.9"/>
+    <path d="M23 385 V352 M42 383 V360 M61 381 V355 M80 383 V362 M432 376 V350 M452 374 V357 M472 376 V348"
+          stroke="#05080d" stroke-width="7"/>
+    <path d="M16 365 H91 M424 365 H495" stroke="#05080d" stroke-width="7"/>
+
+    <!-- Title -->
+    <text x="256" y="385" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="30" font-weight="normal"
+          letter-spacing="13" fill="#c8c7c3">THE</text>
+    <path d="M112 400 H400" stroke="#858b99" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="256" y="474" text-anchor="middle"
+          font-family="Georgia, 'Times New Roman', serif"
+          font-size="88" font-weight="bold" letter-spacing="3"
+          fill="#e1ded7">VEIL</text>
+
+    <!-- A restrained red thread, the only strong accent -->
+    <path d="M256 478 V495" stroke="#8b343d" stroke-width="2" opacity="0.9"/>
+    <path d="M245 494 H267" stroke="#8b343d" stroke-width="2" opacity="0.9"/>
+    <path d="M249 487 L256 495 L263 487" fill="none" stroke="#8b343d" stroke-width="1.5" opacity="0.8"/>
+  </g>
+
+  <!-- Fine outer frame -->
+  <rect x="8" y="8" width="496" height="496" rx="58"
+        fill="none" stroke="#30384a" stroke-width="8"/>
+  <rect x="17" y="17" width="478" height="478" rx="50"
+        fill="none" stroke="#687184" stroke-opacity="0.18" stroke-width="1.5"/>
+</svg>

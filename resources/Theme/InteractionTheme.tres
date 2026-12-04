@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://4p8eivj1ocif"]
+
+[ext_resource type="FontFile" uid="uid://1dtrdwqjdjfh" path="res://Assets/fonts/Qaroxe-zrllw.ttf" id="1_font"]
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 28
+Label/colors/font_color = Color(0.38167512, 0.2767159, 0.1789529, 1)
+Label/font_sizes/font_size = 28
+RichTextLabel/colors/default_color = Color(0.85, 0.85, 0.85, 1)
+RichTextLabel/font_sizes/normal_font_size = 28

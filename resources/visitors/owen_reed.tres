@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/visitors/VisitorProfile.gd" id="profile"]
+[resource]
+script = ExtResource("profile")
+id = "owen_reed"
+full_name = "Owen Reed"
+classification = "Human"
+background = "A retired bus driver who still counts the stops on his walk home."
+temperament = "He answers slowly and waits for the next question. Indoors he stands near an open walkway."
+likes = "Quiet kitchens"
+dislikes = "People finishing his sentences"
+greeting = "I could see your light from the corner. Could I sit down for a while?"
+answer = "The benches are wet. I walked past three before I came here."
+speed = 30
+pause_seconds = 3.4

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dggkg5mqepgf3"]
+
+[ext_resource type="Script" uid="uid://b7sliq2ol7dej" path="res://scripts/Global/audio_manager.gd" id="1_8cc0s"]
+[ext_resource type="AudioStream" uid="uid://bmu3iurtihutu" path="res://Assets/audio/ui/click.mp3" id="2_0kwqd"]
+[ext_resource type="AudioStream" uid="uid://c2ydojkl47qey" path="res://Assets/audio/Environments/House/door_open.ogg" id="3_door_open"]
+[ext_resource type="AudioStream" uid="uid://ctyya5wnavycl" path="res://Assets/audio/dialogue/manager.mp3" id="4_manager"]
+[ext_resource type="AudioStream" uid="uid://bfuadkqoifns0" path="res://Assets/audio/dialogue/daniel.mp3" id="5_daniel"]
+[ext_resource type="AudioStream" uid="uid://cbct1bof2q2c" path="res://Assets/audio/Cutscenes/Image_Swipe.ogg" id="6_image_swipe"]
+[ext_resource type="AudioStream" uid="uid://dm1mgjtw2hlj3" path="res://Assets/audio/Environments/Exterior/amb1_ext.ogg" id="7_exterior"]
+
+[node name="AudioManager" type="Node" unique_id=1733146524]
+script = ExtResource("1_8cc0s")
+
+[node name="EventMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=637549223]
+bus = &"Music"
+
+[node name="SFX" type="Node" parent="." unique_id=1448428601]
+
+[node name="UI_Click" type="AudioStreamPlayer" parent="SFX" unique_id=1650430612]
+stream = ExtResource("2_0kwqd")
+volume_db = -7.687
+bus = &"SFX"
+
+[node name="UI_Hover" type="AudioStreamPlayer" parent="SFX" unique_id=1258453201]
+bus = &"SFX"
+
+[node name="DoorOpen" type="AudioStreamPlayer" parent="SFX" unique_id=-1758248395]
+stream = ExtResource("3_door_open")
+bus = &"SFX"
+
+[node name="Characters" type="Node" parent="." unique_id=917601496]
+
+[node name="Manager" type="AudioStreamPlayer" parent="Characters" unique_id=-1732559911]
+stream = ExtResource("4_manager")
+bus = &"SFX"
+
+[node name="Daniel" type="AudioStreamPlayer" parent="Characters" unique_id=-1348950522]
+stream = ExtResource("5_daniel")
+bus = &"SFX"
+
+[node name="Cutscenes" type="Node" parent="." unique_id=1529133079]
+
+[node name="ImageSwipe" type="AudioStreamPlayer" parent="Cutscenes" unique_id=1177210360]
+stream = ExtResource("6_image_swipe")
+volume_db = -8.0
+
+[node name="Ambience" type="Node" parent="." unique_id=662269481]
+
+[node name="Exterior" type="AudioStreamPlayer" parent="Ambience" unique_id=539850141]
+process_mode = 3
+stream = ExtResource("7_exterior")

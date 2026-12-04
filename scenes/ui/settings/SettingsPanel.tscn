@@ -1,0 +1,460 @@
+[gd_scene format=3 uid="uid://dihs4pdg7pdrm"]
+
+[ext_resource type="Script" uid="uid://l3121yw8jveu" path="res://scripts/UI/Settings/SettingsPanel.gd" id="1_panel"]
+[ext_resource type="Script" uid="uid://ppwtmptv44t1" path="res://scripts/UI/Settings/settings_button.gd" id="2_button"]
+[ext_resource type="FontFile" uid="uid://ctxh0tnf82tp7" path="res://Assets/fonts/VCR_OSD_MONO_1.001.ttf" id="2_sil02"]
+[ext_resource type="Script" uid="uid://fyekikrrhnak" path="res://scripts/UI/Settings/settings_row.gd" id="3_row"]
+[ext_resource type="FontFile" uid="uid://clyf6xrlm3iep" path="res://Assets/fonts/RobotoCondensed-Italic-VariableFont_wght.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxEmpty" id="SB_pad_left"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="Gradient" id="Grad_divider"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.13, 1, 1, 1, 0.13, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_divider"]
+gradient = SubResource("Grad_divider")
+width = 256
+height = 2
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="FontVariation" id="Font_medium"]
+base_font = ExtResource("2_sil02")
+
+[sub_resource type="FontVariation" id="Font_regular"]
+base_font = ExtResource("2_sil02")
+
+[sub_resource type="StyleBoxEmpty" id="SB_pad_center"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="SB_dialog"]
+bg_color = Color(0.03, 0.03, 0.035, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_size = 14
+
+[sub_resource type="FontVariation" id="Font_title"]
+base_font = ExtResource("2_sil02")
+spacing_glyph = 3
+
+[node name="SettingsPanel" type="Control" unique_id=1555777404]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_panel")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=301733478]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContentRoot" type="Control" parent="." unique_id=1181737600]
+layout_mode = 1
+anchor_left = 0.06
+anchor_top = 0.1
+anchor_right = 0.94
+anchor_bottom = 0.95
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="ContentRoot" unique_id=2122632541]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 26
+
+[node name="TitleLabel" type="Label" parent="ContentRoot/Layout" unique_id=1524701974]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = ExtResource("2_sil02")
+theme_override_font_sizes/font_size = 42
+text = "SETTINGS"
+
+[node name="Body" type="HBoxContainer" parent="ContentRoot/Layout" unique_id=1637253607]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 56
+
+[node name="CategoryColumn" type="VBoxContainer" parent="ContentRoot/Layout/Body" unique_id=480397592]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="AudioCategory" type="Button" parent="ContentRoot/Layout/Body/CategoryColumn" unique_id=601245189]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_sil02")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("SB_pad_left")
+theme_override_styles/pressed = SubResource("SB_pad_left")
+theme_override_styles/hover = SubResource("SB_pad_left")
+theme_override_styles/hover_pressed = SubResource("SB_pad_left")
+theme_override_styles/disabled = SubResource("SB_pad_left")
+theme_override_styles/focus = SubResource("SB_pad_left")
+text = "AUDIO"
+alignment = 0
+script = ExtResource("2_button")
+accent_left_edge = true
+
+[node name="CameraCategory" type="Button" parent="ContentRoot/Layout/Body/CategoryColumn" unique_id=602245190]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_sil02")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("SB_pad_left")
+theme_override_styles/pressed = SubResource("SB_pad_left")
+theme_override_styles/hover = SubResource("SB_pad_left")
+theme_override_styles/hover_pressed = SubResource("SB_pad_left")
+theme_override_styles/disabled = SubResource("SB_pad_left")
+theme_override_styles/focus = SubResource("SB_pad_left")
+text = "CAMERA"
+alignment = 0
+script = ExtResource("2_button")
+accent_left_edge = true
+
+[node name="DisplayCategory" type="Button" parent="ContentRoot/Layout/Body/CategoryColumn" unique_id=603245191]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_sil02")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("SB_pad_left")
+theme_override_styles/pressed = SubResource("SB_pad_left")
+theme_override_styles/hover = SubResource("SB_pad_left")
+theme_override_styles/hover_pressed = SubResource("SB_pad_left")
+theme_override_styles/disabled = SubResource("SB_pad_left")
+theme_override_styles/focus = SubResource("SB_pad_left")
+text = "DISPLAY"
+alignment = 0
+script = ExtResource("2_button")
+accent_left_edge = true
+
+[node name="RowsColumn" type="VBoxContainer" parent="ContentRoot/Layout/Body" unique_id=1353869310]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="AudioRows" type="VBoxContainer" parent="ContentRoot/Layout/Body/RowsColumn" unique_id=478103326]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MasterRow" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/AudioRows" unique_id=136532831]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+script = ExtResource("3_row")
+row_label = "MASTER VOLUME"
+mode = 0
+
+[node name="Divider" type="TextureRect" parent="ContentRoot/Layout/Body/RowsColumn/AudioRows" unique_id=477103327]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Tex_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="SfxRow" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/AudioRows" unique_id=1041195944]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+script = ExtResource("3_row")
+row_label = "SFX VOLUME"
+mode = 0
+
+[node name="MusicRow" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/AudioRows" unique_id=1041195945]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+script = ExtResource("3_row")
+row_label = "MUSIC VOLUME"
+mode = 0
+
+[node name="Divider3" type="TextureRect" parent="ContentRoot/Layout/Body/RowsColumn/AudioRows" unique_id=477103332]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Tex_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="CameraRows" type="VBoxContainer" parent="ContentRoot/Layout/Body/RowsColumn" unique_id=488203327]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="CameraRow" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/CameraRows" unique_id=1270707572]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sil02")
+script = ExtResource("3_row")
+row_label = "CAMERA MODE"
+options = Array[Dictionary]([{
+"id": 0,
+"text": "SMOOTH"
+}, {
+"id": 1,
+"text": "HARD LOCK"
+}])
+
+[node name="Divider" type="TextureRect" parent="ContentRoot/Layout/Body/RowsColumn/CameraRows" unique_id=477103329]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Tex_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="DisplayRows" type="VBoxContainer" parent="ContentRoot/Layout/Body/RowsColumn" unique_id=488203330]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="FullscreenRow" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/DisplayRows" unique_id=1658913000]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sil02")
+script = ExtResource("3_row")
+row_label = "FULLSCREEN"
+options = Array[Dictionary]([{
+"id": 0,
+"text": "OFF"
+}, {
+"id": 1,
+"text": "ON"
+}])
+
+[node name="Divider" type="TextureRect" parent="ContentRoot/Layout/Body/RowsColumn/DisplayRows" unique_id=477103331]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("Tex_divider")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="RowsSpacer" type="Control" parent="ContentRoot/Layout/Body/RowsColumn" unique_id=718925056]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="ContentRoot/Layout/Body/RowsColumn" unique_id=873949660]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="SaveErrorLabel" type="Label" parent="ContentRoot/Layout/Body/RowsColumn/BottomBar" unique_id=715732888]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 16
+text = "Settings could not be saved."
+
+[node name="HintLabel" type="Label" parent="ContentRoot/Layout/Body/RowsColumn/BottomBar" unique_id=1483802175]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 15
+text = "Press APPLY to save changes — ESC to go back"
+
+[node name="BackButton" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/BottomBar" unique_id=2074121303]
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "BACK"
+script = ExtResource("2_button")
+border_style = 1
+
+[node name="ApplyButton" type="Button" parent="ContentRoot/Layout/Body/RowsColumn/BottomBar" unique_id=471898042]
+custom_minimum_size = Vector2(112, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "APPLY"
+script = ExtResource("2_button")
+border_style = 1
+
+[node name="UnsavedDialog" type="Control" parent="." unique_id=1671458388]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="UnsavedDialog" unique_id=2035963103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="DialogBox" type="Panel" parent="UnsavedDialog" unique_id=189739005]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -130.0
+offset_right = 280.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_dialog")
+
+[node name="Margin" type="MarginContainer" parent="UnsavedDialog/DialogBox" unique_id=632091290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="VBox" type="VBoxContainer" parent="UnsavedDialog/DialogBox/Margin" unique_id=2009542520]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DialogTitle" type="Label" parent="UnsavedDialog/DialogBox/Margin/VBox" unique_id=1962333109]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.2, 0.17, 1)
+theme_override_fonts/font = SubResource("Font_title")
+theme_override_font_sizes/font_size = 24
+text = "UNSAVED CHANGES"
+horizontal_alignment = 1
+
+[node name="DialogMessage" type="Label" parent="UnsavedDialog/DialogBox/Margin/VBox" unique_id=988016680]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.68, 1)
+theme_override_fonts/font = SubResource("Font_regular")
+theme_override_font_sizes/font_size = 17
+text = "You have changes that have not been applied."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DialogSpacer" type="Control" parent="UnsavedDialog/DialogBox/Margin/VBox" unique_id=696282246]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ButtonsRow" type="HBoxContainer" parent="UnsavedDialog/DialogBox/Margin/VBox" unique_id=1017161188]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="DiscardButton" type="Button" parent="UnsavedDialog/DialogBox/Margin/VBox/ButtonsRow" unique_id=1608969515]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "DISCARD"
+script = ExtResource("2_button")
+border_style = 1
+
+[node name="CancelButton" type="Button" parent="UnsavedDialog/DialogBox/Margin/VBox/ButtonsRow" unique_id=956049962]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.62, 0.6, 1)
+theme_override_colors/font_focus_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_pressed_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_hover_color = Color(0.93, 0.93, 0.91, 1)
+theme_override_colors/font_disabled_color = Color(0.42, 0.42, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_medium")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("SB_pad_center")
+theme_override_styles/pressed = SubResource("SB_pad_center")
+theme_override_styles/hover = SubResource("SB_pad_center")
+theme_override_styles/hover_pressed = SubResource("SB_pad_center")
+theme_override_styles/disabled = SubResource("SB_pad_center")
+theme_override_styles/focus = SubResource("SB_pad_center")
+text = "CANCEL"
+script = ExtResource("2_button")
+border_style = 1

@@ -1,0 +1,327 @@
+[gd_scene format=3 uid="uid://k5n1k2yygxlj"]
+
+[ext_resource type="Script" uid="uid://bfh8sn1ddcmw3" path="res://scripts/Interaction/InteractionChoiceUI.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cxbiqi4l4xn8g" path="res://Assets/Textures/UI/Interaction/InteractButtonBox32x32.png" id="2_box"]
+[ext_resource type="FontFile" uid="uid://dwr2ly5nxd478" path="res://Assets/fonts/Qager-zrlmw.ttf" id="3_font"]
+[ext_resource type="AudioStream" uid="uid://nrb8vqnq1ac4" path="res://Assets/audio/ui/interaction/writing.ogg" id="4_1oh22"]
+[ext_resource type="AudioStream" uid="uid://cdqm4rgrygfj3" path="res://Assets/audio/ui/interaction/choice_hover.ogg" id="5_or2ml"]
+[ext_resource type="FontFile" uid="uid://b21sok1ecls5s" path="res://Assets/fonts/AGoblinAppears-o2aV.ttf" id="6_cinematic_font"]
+
+[ext_resource type="Script" path="res://scripts/Interaction/PerspectiveEnvironment.gd" id="7_environment"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_highlight"]
+bg_color = Color(0.25, 0.22, 0.2, 0.16)
+border_width_left = 2
+border_color = Color(0.35, 0.3, 0.25, 0.75)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="InteractionChoiceUi" type="Control" unique_id=1987348792]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="DropShadow" type="ColorRect" parent="." unique_id=694333051]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.66
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="DialogueBox" type="NinePatchRect" parent="." unique_id=694333052]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.66
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_box")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="SpeakerBox" type="NinePatchRect" parent="DialogueBox" unique_id=987654321]
+layout_mode = 1
+offset_top = -106.0
+offset_right = 120.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(0, 94)
+texture = ExtResource("2_box")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="SpeakerLabel" type="Label" parent="DialogueBox/SpeakerBox" unique_id=100000001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.16, 0.09, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueText" type="Label" parent="DialogueBox" unique_id=195740456]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = 32.0
+offset_right = -42.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.16, 0.09, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 40
+autowrap_mode = 3
+
+[node name="ContinueArrow" type="Label" parent="DialogueBox" unique_id=1400179994]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -82.0
+offset_top = -56.0
+offset_right = -28.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.28, 0.16, 0.09, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 30
+text = "➤"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChoicesBox" type="NinePatchRect" parent="DialogueBox" unique_id=836514227]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = -156.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(320, 146)
+texture = ExtResource("2_box")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="SelectionHighlight" type="Panel" parent="DialogueBox/ChoicesBox" unique_id=222000111]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 308.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_highlight")
+
+[node name="LeftAccent" type="ColorRect" parent="DialogueBox/ChoicesBox/SelectionHighlight" unique_id=222000112]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 4.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.4, 0.35, 0.3, 1)
+
+[node name="SelectionIndicator" type="Label" parent="DialogueBox/ChoicesBox" unique_id=222000113]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 48.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.4, 0.35, 0.3, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 28
+text = "▸"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChoiceList" type="VBoxContainer" parent="DialogueBox/ChoicesBox" unique_id=140377068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 10.0
+offset_right = -18.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Writing" type="AudioStreamPlayer" parent="DialogueBox" unique_id=2136325694]
+stream = ExtResource("4_1oh22")
+bus = &"SFX"
+
+[node name="Choice_Hover" type="AudioStreamPlayer" parent="DialogueBox" unique_id=1431448363]
+stream = ExtResource("5_or2ml")
+volume_db = -9.889
+bus = &"SFX"
+
+[node name="CinematicOverlay" type="Control" parent="." unique_id=311100001]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="CinematicOverlay" unique_id=311100002]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.085
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="CinematicOverlay" unique_id=311100003]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.835
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SubtitleContent" type="Control" parent="CinematicOverlay/BottomBar" unique_id=311100004]
+layout_mode = 1
+anchor_left = 0.085
+anchor_right = 0.915
+anchor_bottom = 1.0
+offset_top = 22.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CinematicSpeakerLabel" type="Label" parent="CinematicOverlay/BottomBar/SubtitleContent" unique_id=311100005]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.902, 0.757, 0.353, 1)
+theme_override_fonts/font = ExtResource("6_cinematic_font")
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+
+[node name="CinematicDialogueText" type="Label" parent="CinematicOverlay/BottomBar/SubtitleContent" unique_id=311100006]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_cinematic_font")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+
+[node name="CinematicContinueIndicator" type="Label" parent="CinematicOverlay/BottomBar" unique_id=311100007]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -43.0
+offset_right = -24.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("6_cinematic_font")
+theme_override_font_sizes/font_size = 22
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PerspectiveOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Composition" type="Control" parent="PerspectiveOverlay"]
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Environment" type="Control" parent="PerspectiveOverlay/Composition"]
+script = ExtResource("7_environment")
+layout_mode = 0
+mouse_filter = 2
+
+[node name="BackgroundArtwork" type="TextureRect" parent="PerspectiveOverlay/Composition/Environment"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Choices" type="Control" parent="PerspectiveOverlay/Composition"]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[connection signal="gui_input" from="PerspectiveOverlay" to="." method="_on_perspective_gui_input"]
+[connection signal="mouse_exited" from="PerspectiveOverlay" to="." method="_on_perspective_mouse_exited"]
+[connection signal="resized" from="PerspectiveOverlay" to="." method="_layout_perspective_composition"]

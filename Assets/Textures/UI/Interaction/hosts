@@ -1,0 +1,46 @@
+# Windows Hosts File
+# Local website blocking
+
+127.0.0.1 localhost
+::1 localhost
+
+# --- BLOCKED WEBSITES ---
+0.0.0.0 character.ai
+::1 character.ai
+0.0.0.0 www.character.ai
+::1 www.character.ai
+0.0.0.0 hentaiera.com
+::1 hentaiera.com
+0.0.0.0 www.hentaiera.com
+::1 www.hentaiera.com
+0.0.0.0 cdn.hentaiera.com
+::1 cdn.hentaiera.com
+0.0.0.0 static.hentaiera.com
+::1 static.hentaiera.com
+0.0.0.0 img.hentaiera.com
+::1 img.hentaiera.com
+0.0.0.0 3hentai.net
+::1 3hentai.net
+0.0.0.0 www.3hentai.net
+::1 www.3hentai.net
+0.0.0.0 fr.3hentai.net
+::1 fr.3hentai.net
+0.0.0.0 pornhub.com
+::1 pornhub.com
+0.0.0.0 www.pornhub.com
+::1 www.pornhub.com
+0.0.0.0 xhamster.com
+::1 xhamster.com
+0.0.0.0 www.xhamster.com
+::1 www.xhamster.com
+0.0.0.0 xvideos.com
+::1 xvideos.com
+0.0.0.0 www.xvideos.com
+::1 www.xvideos.com
+0.0.0.0 xnxx.com
+::1 xnxx.com
+0.0.0.0 www.xnxx.com
+::1 www.xnxx.com
+# === Rocket Swap title proxy begin ===
+127.0.0.1 config.psynet.gg
+# === Rocket Swap title proxy end ===

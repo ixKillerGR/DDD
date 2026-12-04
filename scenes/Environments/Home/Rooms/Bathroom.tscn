@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bathroom/Bathroom_Background.png" id="Background"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bathroom/Bathroom_Tub.png" id="Tub"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bathroom/Bathroom_Toilet.png" id="Toilet"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/Environments/Home/Bathroom/Bathroom_Basin.png" id="Basin"]
+
+[sub_resource type="RectangleShape2D" id="Rect_528x18"]
+size = Vector2(528, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_528x20"]
+size = Vector2(528, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x311"]
+size = Vector2(28, 311)
+
+[sub_resource type="RectangleShape2D" id="Rect_108x37"]
+size = Vector2(108, 37)
+
+[sub_resource type="RectangleShape2D" id="Rect_23x31"]
+size = Vector2(23, 31)
+
+[sub_resource type="RectangleShape2D" id="Rect_23x30"]
+size = Vector2(23, 30)
+
+[node name="Bathroom" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Background")
+centered = false
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="North" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 201)
+shape = SubResource("Rect_528x18")
+
+[node name="South" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(250, 490)
+shape = SubResource("Rect_528x20")
+
+[node name="West" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-2, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="East" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(502, 346.5)
+shape = SubResource("Rect_28x311")
+
+[node name="Tub" type="StaticBody2D" parent="."]
+position = Vector2(35, 186)
+
+[node name="Artwork" type="Sprite2D" parent="Tub"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Tub")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Tub"]
+position = Vector2(58, 42.5)
+shape = SubResource("Rect_108x37")
+
+[node name="Toilet" type="StaticBody2D" parent="."]
+position = Vector2(225, 185)
+
+[node name="Artwork" type="Sprite2D" parent="Toilet"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Toilet")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Toilet"]
+position = Vector2(14.5, 40.5)
+shape = SubResource("Rect_23x31")
+
+[node name="Basin" type="StaticBody2D" parent="."]
+position = Vector2(345, 175)
+
+[node name="Artwork" type="Sprite2D" parent="Basin"]
+texture_filter = 1
+position = Vector2(0, 0)
+texture = ExtResource("Basin")
+centered = false
+
+[node name="Footprint" type="CollisionShape2D" parent="Basin"]
+position = Vector2(21.5, 50)
+shape = SubResource("Rect_23x30")

@@ -1,0 +1,1282 @@
+[gd_scene format=3 uid="uid://bvif1d17gugss"]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/UI/Dialogue/Dialogue_Box.webp" id="1_dialogue_box"]
+[ext_resource type="FontFile" uid="uid://b21sok1ecls5s" path="res://Assets/fonts/AGoblinAppears-o2aV.ttf" id="3_c77xn"]
+[ext_resource type="FontFile" uid="uid://dvip103ipnmxj" path="res://Assets/fonts/PixeloidMono.otf" id="4_c0pkp"]
+
+[sub_resource type="GDScript" id="GDScript_ekwb7"]
+script/source = "extends CanvasLayer
+
+signal dialogue_started(dialogue_id: String)
+signal line_started(index: int, line_data: Dictionary)
+signal line_completed(index: int, line_data: Dictionary)
+signal dialogue_finished(dialogue_id: String)
+
+signal prompt_started
+signal prompt_finished
+
+enum DialogueState { IDLE, TYPING, WAITING }
+enum PromptState { HIDDEN, ENTERING, TYPING, HOLDING, EXITING }
+enum PromptMode { NONE, SINGLE, SEQUENCE }
+enum DialogueStartMode { REJECT_IF_BUSY, INTERRUPT, QUEUE }
+
+## While a dialogue or floating prompt is on screen, the pause menu must not
+## open on top of it. Membership in this group is kept in sync with the
+## dialogue/prompt state (see _update_pause_blocking) — PauseMenu refuses
+## to open while ANY node is in this group.
+const PAUSE_BLOCKING_GROUP: StringName = &\"pause_blocker\"
+
+@export_group(\"Dialogue\")
+@export var dialogue_type_speed: float = 0.05
+@export var dialogue_min_font_size: int = 10
+@export var dialogue_font_step: int = 2
+
+@export_group(\"Dialogue Input\")
+@export var ui_cancel_advances_dialogue: bool = false
+
+@export_group(\"Dialogue Audio\")
+@export var dialogue_audio_enabled: bool = true
+@export var dialogue_audio_interval: float = 0.35
+
+@export_group(\"Prompt\")
+@export var prompt_type_speed: float = 0.03
+@export var prompt_min_type_duration: float = 0.3
+@export var prompt_default_hold_duration: float = 2.0
+@export var prompt_fade_duration: float = 0.5
+@export var prompt_scale_pop_duration: float = 0.2
+@export var ui_cancel_advances_prompt: bool = false
+
+@export_group(\"Prompt Shadow\")
+@export var prompt_shadow_fade_in_duration: float = 0.45
+@export var prompt_shadow_fade_out_duration: float = 0.6
+
+@export_group(\"Dialogue Start\")
+@export var dialogue_start_policy: DialogueStartMode = DialogueStartMode.REJECT_IF_BUSY
+
+@onready var dialogue_box: Control = $DialogueBox
+@onready var speaker_label: Label = $DialogueBox/SpeakerLabel
+@onready var dialogue_label: Label = $DialogueBox/DialogueLabel
+@onready var continue_indicator: Label = $DialogueBox/ContinueIndicator
+@onready var floating_prompt: Label = $FloatingPrompt
+
+# NPC dialogue audio is now managed by AudioManager (autoload).
+# See AudioManager.play_npc_dialogue() / stop_npc_dialogue().
+
+var prompt_shadow: CanvasItem
+
+var dialogue_state: DialogueState = DialogueState.IDLE
+var current_dialogue_id: String = \"\"
+var dialogue_lines: Array = []
+var current_line: int = 0
+var pending_dialogue: Dictionary = {}
+
+var type_tween: Tween
+var font_tween: Tween
+
+var dialogue_base_font_size: int = 16
+
+var dialogue_audio_player: AudioStreamPlayer = null
+var dialogue_audio_timer: float = 0.0
+
+var prompt_state: PromptState = PromptState.HIDDEN
+var prompt_mode: PromptMode = PromptMode.NONE
+var prompt_queue: Array = []
+var prompt_index: int = 0
+
+var prompt_tween: Tween
+var prompt_type_tween: Tween
+var prompt_fade_tween: Tween
+var prompt_shadow_tween: Tween
+
+
+func _ready() -> void:
+	prompt_shadow = get_node_or_null(\"PromptShadow\") as CanvasItem
+
+	if prompt_shadow == null:
+		prompt_shadow = get_node_or_null(
+			\"DialogueBox/PromptShadow\"
+		) as CanvasItem
+
+	dialogue_box.visible = false
+	continue_indicator.visible = false
+
+	speaker_label.visible = false
+	speaker_label.text = \"\"
+
+	floating_prompt.visible = false
+	floating_prompt.visible_characters = 0
+	floating_prompt.modulate.a = 1.0
+	floating_prompt.scale = Vector2.ONE
+
+	if prompt_shadow:
+		prompt_shadow.visible = false
+		prompt_shadow.modulate.a = 0.0
+
+	dialogue_base_font_size = dialogue_label.get_theme_font_size(
+		\"font_size\"
+	)
+
+	dialogue_label.add_theme_font_size_override(
+		\"font_size\",
+		dialogue_base_font_size
+	)
+
+
+func _process(delta: float) -> void:
+	if dialogue_state != DialogueState.TYPING:
+		return
+
+	if not dialogue_audio_enabled:
+		return
+
+	if dialogue_audio_player == null:
+		return
+
+	if dialogue_audio_player.stream == null:
+		return
+
+	dialogue_audio_timer -= delta
+
+	if dialogue_audio_timer <= 0.0:
+		dialogue_audio_player.play()
+		dialogue_audio_timer = dialogue_audio_interval
+
+
+func is_dialogue_active() -> bool:
+	return dialogue_state != DialogueState.IDLE
+
+
+func is_prompt_active() -> bool:
+	return prompt_state != PromptState.HIDDEN
+
+
+func is_busy() -> bool:
+	return is_dialogue_active() or is_prompt_active()
+
+
+## Keeps pause-menu blocking in sync with the dialogue/prompt state. Called
+## from every state lifecycle point (dialogue start/end, prompt show/reset)
+## so the PauseMenu can never open on top of an active dialogue or prompt.
+func _update_pause_blocking() -> void:
+	var should_block: bool = is_busy()
+	if should_block and not is_in_group(PAUSE_BLOCKING_GROUP):
+		add_to_group(PAUSE_BLOCKING_GROUP)
+	elif not should_block and is_in_group(PAUSE_BLOCKING_GROUP):
+		remove_from_group(PAUSE_BLOCKING_GROUP)
+
+
+func _kill_tween(tween: Tween) -> Tween:
+	if tween and tween.is_valid():
+		tween.kill()
+
+	return null
+
+
+func start_dialogue(
+	lines: Array,
+	dialogue_id: String = \"\"
+) -> bool:
+
+	if not _validate_dialogue_lines(lines):
+		return false
+
+	if is_dialogue_active():
+		match dialogue_start_policy:
+
+			DialogueStartMode.REJECT_IF_BUSY:
+				return false
+
+			DialogueStartMode.QUEUE:
+				pending_dialogue = {
+					\"lines\": lines.duplicate(true),
+					\"id\": dialogue_id
+				}
+
+				return true
+
+			DialogueStartMode.INTERRUPT:
+				_end_dialogue(true)
+
+	_hide_prompt_immediately()
+	_stop_dialogue_audio()
+
+	current_dialogue_id = dialogue_id
+	dialogue_lines = lines.duplicate(true)
+	current_line = 0
+
+	dialogue_state = DialogueState.TYPING
+	dialogue_box.visible = true
+	_update_pause_blocking()
+
+	dialogue_started.emit(current_dialogue_id)
+
+	_show_current_line()
+
+	return true
+
+
+func _validate_dialogue_lines(
+	lines: Array
+) -> bool:
+
+	if lines.is_empty():
+		push_error(\"DialogueUI: dialogue is empty.\")
+		return false
+
+	for i: int in range(lines.size()):
+
+		var entry: Variant = lines[i]
+
+		if typeof(entry) != TYPE_DICTIONARY:
+			push_error(
+				\"DialogueUI: line %d is not a Dictionary.\"
+				% i
+			)
+
+			return false
+
+		var line_data: Dictionary = entry as Dictionary
+
+		if not line_data.has(\"text\"):
+			push_error(
+				\"DialogueUI: line %d has no text.\"
+				% i
+			)
+
+			return false
+
+		if typeof(line_data[\"text\"]) != TYPE_STRING:
+			push_error(
+				\"DialogueUI: line %d text must be a String.\"
+				% i
+			)
+
+			return false
+
+		if (
+			line_data.has(\"speaker\")
+			and typeof(line_data[\"speaker\"]) != TYPE_STRING
+		):
+			push_error(
+				\"DialogueUI: line %d speaker must be a String.\"
+				% i
+			)
+
+			return false
+
+	return true
+
+
+func _show_current_line() -> void:
+
+	if current_line >= dialogue_lines.size():
+		_end_dialogue(false)
+		return
+
+	var line_data: Dictionary = dialogue_lines[current_line]
+
+	var speaker: String = str(
+		line_data.get(\"speaker\", \"\")
+	)
+
+	var text: String = str(
+		line_data.get(\"text\", \"\")
+	)
+
+	_stop_dialogue_audio()
+
+	speaker_label.text = speaker
+	speaker_label.visible = not speaker.is_empty()
+
+	dialogue_label.text = text
+	dialogue_label.visible_characters = 0
+	continue_indicator.visible = false
+
+	var font_size: int = _compute_font_size(text)
+
+	dialogue_label.add_theme_font_size_override(
+		\"font_size\",
+		font_size
+	)
+
+	line_started.emit(
+		current_line,
+		line_data
+	)
+
+	type_tween = _kill_tween(type_tween)
+
+	if text.is_empty():
+		_on_type_finished()
+		return
+
+	dialogue_state = DialogueState.TYPING
+
+	_start_dialogue_audio(speaker)
+
+	type_tween = create_tween()
+
+	var duration: float = max(
+		0.5,
+		text.length() * dialogue_type_speed
+	)
+
+	type_tween.tween_method(
+		_set_visible_characters,
+		0,
+		text.length(),
+		duration
+	)
+
+	type_tween.finished.connect(
+		_on_type_finished,
+		CONNECT_ONE_SHOT
+	)
+
+
+func _compute_font_size(
+	text: String
+) -> int:
+
+	if text.is_empty():
+		return dialogue_base_font_size
+
+	var font: Font = dialogue_label.get_theme_font(
+		\"font\"
+	)
+
+	if font == null:
+		return dialogue_base_font_size
+
+	var width: float = dialogue_label.size.x
+
+	width -= float(
+		dialogue_label.get_theme_constant(
+			\"content_margin_left\"
+		)
+	)
+
+	width -= float(
+		dialogue_label.get_theme_constant(
+			\"content_margin_right\"
+		)
+	)
+
+	if width <= 0.0:
+		return dialogue_base_font_size
+
+	var size: int = dialogue_base_font_size
+
+	while size > dialogue_min_font_size:
+
+		var measured: Vector2 = font.get_multiline_string_size(
+			text,
+			dialogue_label.horizontal_alignment,
+			width,
+			size
+		)
+
+		var line_height: float = font.get_height(
+			size
+		)
+
+		if line_height <= 0.0:
+			break
+
+		var line_count: int = maxi(
+			1,
+			int(round(
+				measured.y / line_height
+			))
+		)
+
+		if dialogue_label.size.y <= 0.0:
+			break
+
+		var used_height: float = float(
+			line_count
+		) * line_height
+
+		if used_height <= dialogue_label.size.y:
+			break
+
+		size -= dialogue_font_step
+
+	return max(
+		dialogue_min_font_size,
+		size
+	)
+
+
+func _set_visible_characters(
+	value: int
+) -> void:
+
+	if dialogue_state != DialogueState.TYPING:
+		return
+
+	dialogue_label.visible_characters = clampi(
+		value,
+		0,
+		dialogue_label.text.length()
+	)
+
+
+func _start_dialogue_audio(
+	speaker: String
+) -> void:
+
+	if not dialogue_audio_enabled:
+		return
+
+	if speaker not in [\"Daniel\", \"Manager\"]:
+		dialogue_audio_player = null
+		dialogue_audio_timer = 0.0
+		return
+
+	# Delegate to the shared AudioManager autoload so both DialogueUI and
+	# InteractionChoiceUI use the same NPC voice assets.
+	if is_instance_valid(AudioManager):
+		AudioManager.play_npc_dialogue(speaker)
+		dialogue_audio_player = null  # AudioManager owns playback now
+		dialogue_audio_timer = 0.0
+	else:
+		dialogue_audio_player = null
+		dialogue_audio_timer = 0.0
+
+
+func _stop_dialogue_audio() -> void:
+
+	if is_instance_valid(AudioManager):
+		AudioManager.stop_npc_dialogue()
+
+	dialogue_audio_player = null
+	dialogue_audio_timer = 0.0
+
+
+func _on_type_finished() -> void:
+
+	type_tween = _kill_tween(type_tween)
+
+	dialogue_label.visible_characters = dialogue_label.text.length()
+
+	_stop_dialogue_audio()
+
+	dialogue_state = DialogueState.WAITING
+
+	continue_indicator.visible = true
+
+	if (
+		current_line >= 0
+		and current_line < dialogue_lines.size()
+	):
+		line_completed.emit(
+			current_line,
+			dialogue_lines[current_line]
+		)
+
+
+func _input(
+	event: InputEvent
+) -> void:
+
+	if event is InputEventMouseButton:
+
+		if not event.pressed:
+			return
+
+		if event.button_index != MOUSE_BUTTON_LEFT:
+			return
+
+		if dialogue_box.visible:
+
+			if dialogue_box.get_global_rect().has_point(
+				event.position
+			):
+
+				get_viewport().set_input_as_handled()
+
+				_handle_dialogue_advance()
+
+				return
+
+		if (
+			prompt_mode != PromptMode.NONE
+			and floating_prompt.visible
+		):
+
+			if floating_prompt.get_global_rect().has_point(
+				event.position
+			):
+
+				get_viewport().set_input_as_handled()
+
+				_handle_prompt_advance()
+
+
+func _unhandled_input(
+	event: InputEvent
+) -> void:
+
+	if dialogue_box.visible:
+
+		if _is_advance_action(
+			event,
+			ui_cancel_advances_dialogue
+		):
+
+			get_viewport().set_input_as_handled()
+
+			_handle_dialogue_advance()
+
+			return
+
+	if prompt_mode != PromptMode.NONE:
+
+		if _is_advance_action(
+			event,
+			ui_cancel_advances_prompt
+		):
+
+			get_viewport().set_input_as_handled()
+
+			_handle_prompt_advance()
+
+
+func _is_advance_action(
+	event: InputEvent,
+	allow_cancel: bool
+) -> bool:
+
+	if event.is_action_pressed(
+		\"ui_accept\"
+	):
+		return true
+
+	if (
+		allow_cancel
+		and event.is_action_pressed(
+			\"ui_cancel\"
+		)
+	):
+		return true
+
+	return false
+
+
+func _handle_dialogue_advance() -> void:
+
+	if dialogue_state == DialogueState.TYPING:
+		_skip_typing()
+		return
+
+	if dialogue_state == DialogueState.WAITING:
+		current_line += 1
+		_show_current_line()
+
+
+func _skip_typing() -> void:
+
+	type_tween = _kill_tween(type_tween)
+
+	dialogue_label.visible_characters = (
+		dialogue_label.text.length()
+	)
+
+	_stop_dialogue_audio()
+
+	_on_type_finished()
+
+
+func _end_dialogue(
+	_interrupted: bool = false
+) -> void:
+
+	type_tween = _kill_tween(type_tween)
+	font_tween = _kill_tween(font_tween)
+
+	_stop_dialogue_audio()
+
+	dialogue_state = DialogueState.IDLE
+	_update_pause_blocking()
+
+	dialogue_box.visible = false
+	continue_indicator.visible = false
+
+	speaker_label.text = \"\"
+	speaker_label.visible = false
+
+	dialogue_label.text = \"\"
+	dialogue_label.visible_characters = 0
+
+	dialogue_lines.clear()
+	current_line = 0
+
+	var finished_id: String = current_dialogue_id
+	current_dialogue_id = \"\"
+
+	dialogue_finished.emit(
+		finished_id
+	)
+
+	if not pending_dialogue.is_empty():
+
+		var next_dialogue: Dictionary = pending_dialogue
+
+		pending_dialogue.clear()
+
+		start_dialogue(
+			next_dialogue[\"lines\"],
+			next_dialogue[\"id\"]
+		)
+
+
+func stop_dialogue() -> void:
+	cancel_dialogue()
+
+
+func cancel_dialogue() -> void:
+
+	if is_dialogue_active():
+		_end_dialogue(true)
+
+
+func show_prompt(
+	text: String,
+	duration: float = -1.0
+) -> bool:
+
+	return show_prompt_sequence(
+		[
+			{
+				\"text\": text,
+				\"duration\": duration
+			}
+		]
+	)
+
+
+func show_prompt_sequence(
+	lines: Array
+) -> bool:
+
+	if is_dialogue_active():
+		return false
+
+	var normalized: Array = _normalize_prompt_lines(
+		lines
+	)
+
+	if normalized.is_empty():
+		return false
+
+	_hide_prompt_immediately()
+
+	if normalized.size() == 1:
+		prompt_mode = PromptMode.SINGLE
+	else:
+		prompt_mode = PromptMode.SEQUENCE
+
+	prompt_queue = normalized
+	prompt_index = 0
+
+	prompt_started.emit()
+
+	_show_prompt_current_line()
+
+	return true
+
+
+func _normalize_prompt_lines(
+	lines: Array
+) -> Array:
+
+	var result: Array = []
+
+	for entry: Variant in lines:
+
+		if typeof(entry) == TYPE_STRING:
+
+			var text_entry: String = str(entry)
+
+			result.append(
+				{
+					\"text\": text_entry,
+					\"duration\": -1.0
+				}
+			)
+
+			continue
+
+		if (
+			typeof(entry) == TYPE_DICTIONARY
+			and entry.has(\"text\")
+			and typeof(entry[\"text\"]) == TYPE_STRING
+		):
+
+			var dictionary_entry: Dictionary = entry
+
+			var prompt_text: String = str(
+				dictionary_entry[\"text\"]
+			)
+
+			var prompt_duration: float = float(
+				dictionary_entry.get(
+					\"duration\",
+					-1.0
+				)
+			)
+
+			result.append(
+				{
+					\"text\": prompt_text,
+					\"duration\": prompt_duration
+				}
+			)
+
+			continue
+
+		push_error(
+			\"DialogueUI: invalid prompt entry.\"
+		)
+
+		return []
+
+	return result
+
+
+func _show_prompt_current_line() -> void:
+
+	if prompt_mode == PromptMode.NONE:
+		return
+
+	if prompt_index >= prompt_queue.size():
+
+		_hide_prompt_immediately()
+
+		return
+
+	var entry: Dictionary = prompt_queue[
+		prompt_index
+	]
+
+	var text: String = str(
+		entry.get(
+			\"text\",
+			\"\"
+		)
+	)
+
+	prompt_state = PromptState.ENTERING
+	_update_pause_blocking()
+
+	floating_prompt.text = text
+	floating_prompt.visible_characters = 0
+	floating_prompt.visible = true
+
+	floating_prompt.scale = Vector2(
+		0.7,
+		0.7
+	)
+
+	floating_prompt.modulate.a = 0.0
+
+	prompt_tween = _kill_tween(
+		prompt_tween
+	)
+
+	prompt_type_tween = _kill_tween(
+		prompt_type_tween
+	)
+
+	prompt_fade_tween = _kill_tween(
+		prompt_fade_tween
+	)
+
+	_fade_prompt_shadow_in()
+
+	prompt_tween = create_tween()
+	prompt_tween.set_parallel(true)
+
+	prompt_tween.tween_property(
+		floating_prompt,
+		\"scale\",
+		Vector2.ONE,
+		prompt_scale_pop_duration
+	).set_trans(
+		Tween.TRANS_BACK
+	).set_ease(
+		Tween.EASE_OUT
+	)
+
+	prompt_tween.tween_property(
+		floating_prompt,
+		\"modulate:a\",
+		1.0,
+		prompt_scale_pop_duration
+	).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(
+		Tween.EASE_OUT
+	)
+
+	prompt_tween.finished.connect(
+		_start_prompt_typewriter.bind(text),
+		CONNECT_ONE_SHOT
+	)
+
+
+func _start_prompt_typewriter(
+	text: String
+) -> void:
+
+	if prompt_mode == PromptMode.NONE:
+		return
+
+	prompt_state = PromptState.TYPING
+
+	if text.is_empty():
+
+		_on_prompt_type_finished()
+
+		return
+
+	prompt_type_tween = create_tween()
+
+	var duration: float = max(
+		prompt_min_type_duration,
+		text.length() * prompt_type_speed
+	)
+
+	prompt_type_tween.tween_property(
+		floating_prompt,
+		\"visible_characters\",
+		text.length(),
+		duration
+	)
+
+	prompt_type_tween.finished.connect(
+		_on_prompt_type_finished,
+		CONNECT_ONE_SHOT
+	)
+
+
+func _on_prompt_type_finished() -> void:
+
+	prompt_type_tween = _kill_tween(
+		prompt_type_tween
+	)
+
+	prompt_state = PromptState.HOLDING
+
+	_start_prompt_auto_dismiss()
+
+
+func _start_prompt_auto_dismiss() -> void:
+
+	if prompt_mode == PromptMode.NONE:
+		return
+
+	if prompt_index >= prompt_queue.size():
+		return
+
+	var entry: Dictionary = prompt_queue[
+		prompt_index
+	]
+
+	var duration: float = float(
+		entry.get(
+			\"duration\",
+			-1.0
+		)
+	)
+
+	if duration < 0.0:
+		duration = prompt_default_hold_duration
+
+	prompt_fade_tween = _kill_tween(
+		prompt_fade_tween
+	)
+
+	prompt_fade_tween = create_tween()
+
+	prompt_fade_tween.tween_interval(
+		duration
+	)
+
+	prompt_fade_tween.tween_property(
+		floating_prompt,
+		\"modulate:a\",
+		0.0,
+		prompt_fade_duration
+	).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(
+		Tween.EASE_IN_OUT
+	)
+
+	prompt_fade_tween.finished.connect(
+		_on_prompt_fade_out_finished,
+		CONNECT_ONE_SHOT
+	)
+
+	_fade_prompt_shadow_out(
+		prompt_shadow_fade_out_duration,
+		duration
+	)
+
+
+func _handle_prompt_advance() -> void:
+
+	if prompt_mode == PromptMode.NONE:
+		return
+
+	if (
+		prompt_state == PromptState.ENTERING
+		or prompt_state == PromptState.TYPING
+	):
+
+		prompt_tween = _kill_tween(
+			prompt_tween
+		)
+
+		prompt_type_tween = _kill_tween(
+			prompt_type_tween
+		)
+
+		floating_prompt.visible_characters = (
+			floating_prompt.text.length()
+		)
+
+		floating_prompt.modulate.a = 1.0
+		floating_prompt.scale = Vector2.ONE
+
+		prompt_state = PromptState.HOLDING
+
+		_start_prompt_auto_dismiss()
+
+		return
+
+	if prompt_state == PromptState.HOLDING:
+		_advance_or_finish_prompt()
+
+
+func _advance_or_finish_prompt() -> void:
+
+	if prompt_mode == PromptMode.SINGLE:
+
+		_dismiss_prompt_fade()
+
+		return
+
+	if prompt_index >= prompt_queue.size() - 1:
+
+		_dismiss_prompt_fade()
+
+		return
+
+	prompt_index += 1
+
+	_show_prompt_current_line()
+
+
+func _dismiss_prompt_fade() -> void:
+
+	prompt_state = PromptState.EXITING
+
+	prompt_tween = _kill_tween(
+		prompt_tween
+	)
+
+	prompt_type_tween = _kill_tween(
+		prompt_type_tween
+	)
+
+	prompt_fade_tween = _kill_tween(
+		prompt_fade_tween
+	)
+
+	prompt_fade_tween = create_tween()
+
+	prompt_fade_tween.tween_property(
+		floating_prompt,
+		\"modulate:a\",
+		0.0,
+		prompt_fade_duration
+	).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(
+		Tween.EASE_IN_OUT
+	)
+
+	prompt_fade_tween.finished.connect(
+		_on_prompt_fade_out_finished,
+		CONNECT_ONE_SHOT
+	)
+
+	_fade_prompt_shadow_out(
+		prompt_shadow_fade_out_duration
+	)
+
+
+func _on_prompt_fade_out_finished() -> void:
+
+	_reset_prompt_state()
+
+	prompt_finished.emit()
+
+
+func _fade_prompt_shadow_in() -> void:
+
+	if not prompt_shadow:
+		return
+
+	prompt_shadow_tween = _kill_tween(
+		prompt_shadow_tween
+	)
+
+	prompt_shadow.visible = true
+
+	prompt_shadow_tween = create_tween()
+
+	prompt_shadow_tween.tween_property(
+		prompt_shadow,
+		\"modulate:a\",
+		1.0,
+		prompt_shadow_fade_in_duration
+	).set_trans(
+		Tween.TRANS_SINE
+	).set_ease(
+		Tween.EASE_IN_OUT
+	)
+
+
+func _fade_prompt_shadow_out(
+	duration: float,
+	delay: float = 0.0
+) -> void:
+
+	if not prompt_shadow:
+		return
+
+	prompt_shadow_tween = _kill_tween(
+		prompt_shadow_tween
+	)
+
+	prompt_shadow.visible = true
+
+	prompt_shadow_tween = create_tween()
+
+	if delay > 0.0:
+		prompt_shadow_tween.tween_interval(
+			delay
+		)
+
+	prompt_shadow_tween.tween_property(
+		prompt_shadow,
+		\"modulate:a\",
+		0.0,
+		duration
+	).set_trans(
+		Tween.TRANS_SINE
+	).set_ease(
+		Tween.EASE_IN_OUT
+	)
+
+	prompt_shadow_tween.finished.connect(
+		_on_prompt_shadow_fade_out_finished,
+		CONNECT_ONE_SHOT
+	)
+
+
+func _on_prompt_shadow_fade_out_finished() -> void:
+
+	if not prompt_shadow:
+		return
+
+	prompt_shadow.modulate.a = 0.0
+	prompt_shadow.visible = false
+
+
+func _reset_prompt_state() -> void:
+
+	prompt_tween = _kill_tween(
+		prompt_tween
+	)
+
+	prompt_type_tween = _kill_tween(
+		prompt_type_tween
+	)
+
+	prompt_fade_tween = _kill_tween(
+		prompt_fade_tween
+	)
+
+	prompt_shadow_tween = _kill_tween(
+		prompt_shadow_tween
+	)
+
+	prompt_state = PromptState.HIDDEN
+	prompt_mode = PromptMode.NONE
+	_update_pause_blocking()
+
+	prompt_queue.clear()
+	prompt_index = 0
+
+	floating_prompt.visible = false
+	floating_prompt.visible_characters = 0
+	floating_prompt.modulate.a = 1.0
+	floating_prompt.scale = Vector2.ONE
+
+	if prompt_shadow:
+		prompt_shadow.visible = false
+		prompt_shadow.modulate.a = 0.0
+
+
+func _hide_prompt_immediately() -> void:
+	_reset_prompt_state()
+
+
+func cancel_prompt() -> void:
+
+	if not is_prompt_active():
+		return
+
+	_reset_prompt_state()
+
+	prompt_finished.emit()
+
+
+func hide_prompt() -> void:
+	cancel_prompt()
+"
+
+[sub_resource type="Shader" id="Shader_m1c1c"]
+code = "shader_type canvas_item;
+
+void fragment() {
+    // UV.y goes from 0.0 (top) to 1.0 (bottom)
+    // alpha = 0 above y=0.75, smoothly increases to 0.55 at y=1.0
+    float alpha = smoothstep(0.75, 1.0, UV.y) * 0.23;
+
+    COLOR = vec4(0.0, 0.0, 0.0, alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rrlcn"]
+shader = SubResource("Shader_m1c1c")
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=1455920173]
+script = SubResource("GDScript_ekwb7")
+
+[node name="PromptShadow" type="ColorRect" parent="." unique_id=878971870]
+material = SubResource("ShaderMaterial_rrlcn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 728.0
+offset_right = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueBox" type="Control" parent="." unique_id=1027046654]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="DialogueBox" unique_id=1080266895]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -564.0
+offset_top = 163.0
+offset_right = 1134.0
+offset_bottom = 818.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_dialogue_box")
+
+[node name="SpeakerLabel" type="Label" parent="DialogueBox" unique_id=1144699761]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = 253.5
+offset_right = 116.0
+offset_bottom = 298.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.73333335)
+theme_override_fonts/font = ExtResource("3_c77xn")
+theme_override_font_sizes/font_size = 45
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox" unique_id=1006995219]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -472.0
+offset_top = 358.0
+offset_right = 446.0
+offset_bottom = 402.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9137255)
+theme_override_fonts/font = ExtResource("4_c0pkp")
+theme_override_font_sizes/font_size = 36
+autowrap_mode = 1
+
+[node name="ContinueIndicator" type="Label" parent="DialogueBox" unique_id=843386818]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 372.0
+offset_top = 406.0
+offset_right = 453.0
+offset_bottom = 493.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 63
+text = " ▶"
+
+[node name="FloatingPrompt" type="Label" parent="." unique_id=971748719]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = 484.0
+offset_right = 63.0
+offset_bottom = 508.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8235294)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_c77xn")
+theme_override_font_sizes/font_size = 24

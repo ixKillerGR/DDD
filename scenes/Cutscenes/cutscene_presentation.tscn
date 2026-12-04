@@ -1,0 +1,264 @@
+[gd_scene load_steps=8 format=3 uid="uid://dxnuuja651c4v"]
+
+[ext_resource type="Script" uid="uid://c0fp8bfu5sad6" path="res://scripts/Cutscenes/CutscenePresentation.gd" id="1_player"]
+[ext_resource type="FontFile" uid="uid://clyf6xrlm3iep" path="res://Assets/fonts/RobotoCondensed-Italic-VariableFont_wght.ttf" id="2_font"]
+[ext_resource type="AudioStream" uid="uid://nrb8vqnq1ac4" path="res://Assets/audio/ui/interaction/writing.ogg" id="3_writing"]
+[ext_resource type="Script" path="res://scripts/Cutscenes/AtmosphericDust.gd" id="4_dust"]
+
+; ---------------------------------------------------------------------------
+; Reusable cutscene presentation scene (THE VEIL).
+; Content comes from the CutsceneData resource assigned by the caller; this
+; scene owns the presentation only. Layer order: Backdrop, Illustration
+; (AnimatedSprite2D — the mandated image handler, one frame per
+; illustration today), Atmosphere (subtle vignette + drifting shadow wash +
+; a faint central soft light, BELOW the narration so text contrast is never
+; touched), Narration/ShotLabel (typewriter captions — deliberately no
+; scrim, bar or band: readability comes only from the label's soft glyph
+; shadow), Audio/Writing (the writing sound) and Audio/Cues (the runtime
+; players of the CutsceneData's audio cues, created per run). ALL cutscene
+; audio — writing, cues, the global image swipe — is routed to the Master
+; bus by design; see Info/CutsceneSystem.md.
+; ---------------------------------------------------------------------------
+
+[sub_resource type="Shader" id="Shader_atmosphere"]
+code = "shader_type canvas_item;
+
+// Cutscene atmosphere: a soft edge vignette, a very slow drifting shadow
+// wash, a faint breathing of the darkness and a very faint central soft
+// light pool. Deliberately restrained — it must never compete with the
+// illustration, the narration or the transitions, and never flash or
+// flicker. Rendered BELOW the narration layer, so it cannot affect text
+// contrast.
+
+uniform float vignette_strength : hint_range(0.0, 0.5) = 0.30;
+uniform float vignette_softness : hint_range(0.2, 1.0) = 0.55;
+uniform float shadow_strength : hint_range(0.0, 0.3) = 0.09;
+uniform float shadow_scale : hint_range(1.0, 8.0) = 2.4;
+uniform float drift_speed : hint_range(0.0, 0.2) = 0.012;
+uniform float breathe_strength : hint_range(0.0, 0.2) = 0.05;
+uniform float breathe_speed : hint_range(0.0, 1.0) = 0.05;
+uniform float center_softlight : hint_range(0.0, 0.1) = 0.035;
+uniform float atmosphere_strength : hint_range(0.0, 1.0) = 0.65;
+uniform float upper_haze_strength : hint_range(0.0, 0.20) = 0.16;
+uniform vec4 atmosphere_tint : source_color = vec4(0.78, 0.81, 0.82, 1.0);
+uniform float film_grain_strength : hint_range(0.0, 0.025) = 0.0012;
+uniform bool debug_haze_only = false;
+uniform vec4 shadow_color : source_color = vec4(0.012, 0.022, 0.026, 1.0);
+
+float hash(vec2 p) {
+    // A bounded, sin-free hash avoids precision loss on pixel-space grain and
+    // dither coordinates while preserving deterministic value noise.
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float value_noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(vec2 p) {
+    float value = 0.0;
+    float amplitude = 0.5;
+    for (int i = 0; i < 3; i++) {
+        value += amplitude * value_noise(p);
+        p = p * 2.03 + vec2(17.3, 9.1);
+        amplitude *= 0.5;
+    }
+    return value;
+}
+
+void fragment() {
+    vec2 uv = UV;
+    vec2 centered_uv = (uv - vec2(0.5)) * vec2(1.0, 0.9);
+    float edge_distance = length(centered_uv) * 1.42;
+    float vignette = smoothstep(vignette_softness, 1.0, edge_distance) * vignette_strength;
+
+    vec2 drift = vec2(TIME * drift_speed, TIME * drift_speed * 0.6);
+    float shadow_field = fbm(uv * shadow_scale + drift);
+    float shadow = shadow_field * shadow_strength;
+
+    float breathe = (0.5 + 0.5 * sin(TIME * breathe_speed * 6.2831853)) * breathe_strength * vignette;
+
+    // A very faint soft light pool around the frame centre. It only reduces
+    // the darkening above, so the illustration's own tones read as a gently
+    // lit focal area — a restrained warm/cool contrast — and it can never
+    // brighten past the untouched illustration, flicker or spike.
+    float center_pool = 1.0 - smoothstep(0.0, 0.78, length((uv - vec2(0.5, 0.47)) * vec2(1.0, 1.15)));
+    float softlight = center_pool * center_softlight;
+
+    // Restrict the more expensive warped fields to the upper image. Unlike a
+    // thresholded cloud mask, their continuous value only modulates a broad
+    // veil: there are no isolated islands or cloud silhouettes to read as
+    // shapes. Two independently drifting fields evolve internally over time.
+    float haze_alpha = 0.0;
+    if (uv.y < 0.43 && atmosphere_strength > 0.001) {
+        float t = TIME;
+        vec2 p = uv * vec2(3.6, 6.0);
+        vec2 warp_a = vec2(
+            fbm(p * 0.72 + vec2(t * 0.004, -t * 0.002) + vec2(3.1, 7.4)),
+            fbm(p * 0.72 + vec2(-t * 0.002, t * 0.003) + vec2(8.7, 2.6))
+        );
+        vec2 warp_b = vec2(
+            fbm(p * 0.58 + vec2(-t * 0.003, -t * 0.001) + vec2(11.2, 4.8)),
+            fbm(p * 0.58 + vec2(t * 0.001, t * 0.002) + vec2(5.5, 13.1))
+        );
+        // These spatially varying slow waves deform the warp over time; they
+        // change the wisps' silhouettes instead of making the whole field slide.
+        float evolution_a = sin(t * 0.24 + uv.x * 5.0 + uv.y * 6.0);
+        float evolution_b = cos(t * 0.18 - uv.x * 7.0 + uv.y * 3.0);
+        vec2 warped_a = p + (warp_a - vec2(0.5)) * 1.55
+            + vec2(evolution_a, evolution_b) * 0.30;
+        vec2 warped_b = p + (warp_b - vec2(0.5)) * 1.25
+            + vec2(evolution_b, -evolution_a) * 0.25;
+        float layer_a = fbm(warped_a + vec2(t * 0.006, -t * 0.002));
+        float layer_b = fbm(warped_b + vec2(-t * 0.003, t * 0.004));
+        float wisps = mix(layer_a, layer_b, 0.42);
+        // Broad density modulation retains air between wisps without making
+        // hard cloud edges. The irregular mask only bends the long falloff.
+        float vertical_mask = 1.0 - smoothstep(0.10, 0.35, uv.y);
+        vertical_mask *= clamp(1.0 + (wisps - 0.5) * 0.09, 0.94, 1.06);
+        float density = clamp(0.80 + (wisps - 0.5) * 0.85, 0.55, 1.0);
+        haze_alpha = vertical_mask * density * upper_haze_strength * atmosphere_strength;
+    }
+
+    // Fine luminance-only grain is quantized to 18 updates per second. A
+    // triangular distribution keeps the very small changes centred and soft.
+    vec2 grain_pixel = floor(uv * vec2(1920.0, 1080.0));
+    // Bound the time coordinate before hashing it. The 4096-step repeat is
+    // several minutes at 18 Hz and avoids large screen-space hash inputs.
+    float grain_step = mod(floor(TIME * 18.0), 4096.0);
+    float grain = (hash(grain_pixel + vec2(grain_step, 0.0))
+        + hash(grain_pixel + vec2(0.0, grain_step + 19.0)) - 1.0)
+        * film_grain_strength * atmosphere_strength;
+
+    // Triangular one-LSB dither prevents low-alpha gradients from forming
+    // visible bands on dark skies.
+    float dither = (hash(floor(uv * vec2(1920.0, 1080.0)) + vec2(31.0, 17.0))
+        + hash(floor(uv * vec2(1920.0, 1080.0)) + vec2(73.0, 41.0)) - 1.0) / 255.0;
+    float dither_mask = 1.0 - smoothstep(0.10, 0.35, uv.y);
+    float haze_dither = dither * dither_mask * atmosphere_strength;
+
+    float dark_alpha = clamp(vignette + shadow + breathe - softlight, 0.0, 0.44);
+    float combined_alpha = clamp(dark_alpha + haze_alpha, 0.0, 0.55);
+    if (debug_haze_only) {
+        COLOR = vec4(atmosphere_tint.rgb + vec3(haze_dither / max(haze_alpha, 0.001)), haze_alpha);
+    } else {
+        vec3 layered_color = (shadow_color.rgb * dark_alpha + atmosphere_tint.rgb * haze_alpha)
+            / max(combined_alpha, 0.001);
+        layered_color += vec3(haze_dither / max(combined_alpha, 0.001));
+        COLOR = vec4(layered_color + vec3(grain), combined_alpha);
+    }
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_atmosphere"]
+shader = SubResource("Shader_atmosphere")
+shader_parameter/vignette_strength = 0.3
+shader_parameter/vignette_softness = 0.55
+shader_parameter/shadow_strength = 0.09
+shader_parameter/shadow_scale = 2.4
+shader_parameter/drift_speed = 0.012
+shader_parameter/breathe_strength = 0.05
+shader_parameter/breathe_speed = 0.05
+shader_parameter/upper_haze_strength = 0.18
+shader_parameter/film_grain_strength = 0.0012
+shader_parameter/debug_haze_only = false
+shader_parameter/shadow_color = Color(0.012, 0.022, 0.026, 1)
+
+[sub_resource type="FontVariation" id="Font_narration"]
+base_font = ExtResource("2_font")
+variation_opentype = {
+2003265652: 600.0
+}
+spacing_glyph = 2
+
+[node name="CutscenePresentation" type="Control" unique_id=1673331175]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_player")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1024131844]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.024, 0.034, 0.03, 1)
+
+[node name="Illustration" type="AnimatedSprite2D" parent="." unique_id=223447073]
+
+[node name="Atmosphere" type="ColorRect" parent="." unique_id=1076597577]
+material = SubResource("ShaderMaterial_atmosphere")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AtmosphericDust" type="Control" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_dust")
+particle_count = 62
+region_top = 0.0
+region_bottom = 0.4
+min_radius = 1.5
+max_radius = 2.5
+max_opacity = 0.14
+depth_layers_enabled = true
+
+[node name="Narration" type="Control" parent="." unique_id=1520904884]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShotLabel" type="Label" parent="Narration" unique_id=1543300216]
+custom_minimum_size = Vector2(1240, 0)
+layout_mode = 0
+anchor_left = 0.177083
+anchor_top = 1.0
+anchor_right = 0.822917
+anchor_bottom = 1.0
+offset_top = -368.0
+offset_bottom = -110.0
+theme_override_colors/font_color = Color(0.929, 0.922, 0.898, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.62)
+theme_override_constants/line_spacing = 8
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = SubResource("Font_narration")
+theme_override_font_sizes/font_size = 46
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Audio" type="Node" parent="." unique_id=560052616]
+
+[node name="Writing" type="AudioStreamPlayer" parent="Audio" unique_id=810778001]
+stream = ExtResource("3_writing")
+bus = &"Master"
+
+[node name="Cues" type="Node" parent="Audio"]

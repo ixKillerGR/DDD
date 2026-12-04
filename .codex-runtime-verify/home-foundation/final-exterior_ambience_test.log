@@ -1,0 +1,15 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+===== exterior_ambience_test 2026-12-03T17:31:37 =====
+isolated user://: C:/horror/.codex-runtime-verify/home-foundation/profile/Godot/app_userdata/HorrorExteriorAmbienceTest/
+A configuration
+B location wiring
+C robustness
+FAIL: C its playback genuinely advances while paused (0.093 -> 0.093 s)
+D cleanup
+== checks: 39  failures: 1 ==
+== exterior_ambience_test: FAIL (1 failures / 39 checks) ==
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

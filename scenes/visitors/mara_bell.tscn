@@ -1,0 +1,20 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/visitors/HouseVisitor.gd" id="logic"]
+[ext_resource type="Resource" path="res://resources/visitors/mara_bell.tres" id="profile"]
+[ext_resource type="SpriteFrames" path="res://resources/visitors/mara_bell_frames.tres" id="frames"]
+[sub_resource type="CircleShape2D" id="foot"]
+radius = 8.0
+[node name="Mara_Bell" type="CharacterBody2D"]
+script = ExtResource("logic")
+profile = ExtResource("profile")
+collision_layer = 1
+collision_mask = 1
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -32)
+sprite_frames = ExtResource("frames")
+animation = &"idle_down"
+[node name="Feet" type="CollisionShape2D" parent="."]
+shape = SubResource("foot")
+[node name="InteractionPoint" type="Marker2D" parent="."]
+position = Vector2(0, 14)

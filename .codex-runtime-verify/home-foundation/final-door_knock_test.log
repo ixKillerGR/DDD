@@ -1,0 +1,122 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+===== door_knock_test (Home door-knock mission, save v13) 2026-12-03T17:31:37 =====
+isolated user://: C:/horror/.codex-runtime-verify/home-foundation/profile/Godot/app_userdata/HorrorDoorKnockTest/
+  ok   | GameState autoload present
+  ok   | bootstrap isolation: GameState boot-loaded fresh defaults from the isolated profile
+T1 Home scene mission wiring
+  ok   | T1 Home scene loads
+  ok   | T1 DoorKnockEvent exists under LivingRoom ≡ƒÄ¼ EventTriggers
+  ok   | T1 LivingRoom Exit_Door exists
+  ok   | T1 ΓÿÄ∩╕Å Phone node exists
+  ok   | T1 DoorKnockEvent.gd is attached
+  ok   | T1 KnockAudio is an AudioStreamPlayer2D
+  ok   | T1 KnockRepeatDelay is a Timer
+  ok   | T1 countdown default is 20.0 seconds
+  ok   | T1 exit_door_path resolves to the real LivingRoom Exit_Door
+  ok   | T1 the Exit_Door uses HomeExitDoor.gd and exposes story_interaction_pressed
+  ok   | T1 phone_event_path resolves to the real ΓÿÄ∩╕Å Phone node
+  ok   | T1 PhoneEvent exposes the intro_call_finished signal
+T2 door/knock/phone-finished/gameplay-time serialization
+GameState: Migrating save from version 10 to 13.
+  ok   | T2 phone milestone loaded from the v10 fixture
+  ok   | T2 door milestone defaults false for a v10 save
+  ok   | T2 conversation-finished fact defaults false for a v10 save
+  ok   | T2 knock schedule defaults to unscheduled for a v10 save
+  ok   | T2 knock triggered defaults false for a v10 save
+  ok   | T2 gameplay time defaults to 0.0 for a legacy save
+  ok   | T2 v10 save rewritten as grouped v13
+  ok   | T2 mark commits through save_game
+  ok   | T2 milestone set in memory
+  ok   | T2 conversation-finished fact commits through save_game
+  ok   | T2 knock schedule commits through save_game
+  ok   | T2 knock-triggered fact commits through save_game
+  ok   | T2 door milestone persisted in the v13 file
+  ok   | T2 conversation-finished fact persisted in the v13 file
+  ok   | T2 knock threshold persisted in the v13 file
+  ok   | T2 knock-triggered fact persisted in the v13 file
+  ok   | T2 gameplay-time snapshot saves
+  ok   | T2 gameplay time persisted in the v13 file
+  ok   | T2 milestone survives a reload
+  ok   | T2 knock threshold survives a reload
+  ok   | T2 knock-triggered fact survives a reload
+  ok   | T2 gameplay time survives a reload (~1200 s)
+  ok   | T2 reset (New Game) clears the milestone
+  ok   | T2 reset clears the conversation-finished fact
+  ok   | T2 reset clears the pending knock timing/state
+  ok   | T2 reset clears the gameplay time
+T3 live flow: LOCKED_BEFORE_PHONE -> WAITING_TO_KNOCK -> KNOCKING
+GameState: Migrating save from version 10 to 13.
+  ok   | T3 mission nodes exist at runtime
+  ok   | T3 starts in LOCKED_BEFORE_PHONE
+  ok   | T3 exit is locked before the phone mission
+  ok   | T3 no knock countdown is scheduled before the phone conversation finishes
+  ok   | T3 no story interaction before the knock
+  ok   | T3 locked door shows no choice prompt
+  ok   | T3 intro_call_finished starts WAITING_TO_KNOCK
+  ok   | T3 the knock threshold is persisted the moment the call finishes
+  ok   | T3 the knock is not yet triggered while waiting
+  ok   | T3 the threshold lies ahead on the gameplay clock (configured delay)
+  ok   | T3 exit stays locked while waiting
+  ok   | T3 no choice prompt while waiting
+  ok   | T3 countdown expiry enters KNOCKING
+  ok   | T3 the triggered fact is persisted on entering KNOCKING
+  ok   | T3 story interaction enabled while knocking
+  ok   | T3 the already-in-range player is re-synced without body_entered
+  ok   | T3 no choice prompt while knocking
+T4 deliberate press -> cinematic conversation -> completion + unlock
+GameState: Migrating save from version 10 to 13.
+  ok   | T4 reload with phone complete + door pending enters WAITING_TO_KNOCK (repair)
+  ok   | T4 the repair records the conversation-finished condition
+  ok   | T4 the repaired countdown is persisted
+  ok   | T4 knocking begins after the restarted countdown
+  ok   | T4 a deliberate press opens the conversation
+  ok   | T4 door interaction is locked during the conversation
+  ok   | T4 the knock stops on the press
+  ok   | T4 the conversation UI exists
+  ok   | T4 the conversation uses the cinematic letterbox presentation
+  ok   | T4 milestone NOT saved while the conversation is open
+  ok   | T4 a repeat press cannot open a second conversation
+  ok   | T4 milestone committed after normal completion
+  ok   | T4 event reaches COMPLETED
+  ok   | T4 the exit unlocks after both missions complete
+  ok   | T4 the story override ends after completion
+  ok   | T4 the floating key indicator stays hidden
+  ok   | T4 door inspection is available for the current overlap
+  ok   | T4 milestone persisted in the save file
+T5 reload reconstruction
+GameState: Migrating save from version 10 to 13.
+  ok   | T5A mission node exists at runtime
+  ok   | T5A a legacy pending mission enters WAITING_TO_KNOCK
+  ok   | T5A the repair records the conversation-finished fact
+  ok   | T5A the repaired countdown uses the authored 20-second delay and is persisted
+GameState: Migrating save from version 11 to 13.
+  ok   | T5B mission nodes exist at runtime
+  ok   | T5B a completed door mission loads as COMPLETED
+  ok   | T5B no knock audio after completion
+  ok   | T5B a completed mission has no pending knock state
+  ok   | T5B the exit is unlocked
+  ok   | T5B door inspection is available on load
+GameState: Migrating save from version 12 to 13.
+  ok   | T5C saved gameplay time restored (~100 s)
+  ok   | T5C mission node exists at runtime
+  ok   | T5C a mid-countdown reload waits (it does not knock early)
+  ok   | T5C the ORIGINAL threshold is kept ΓÇö the countdown resumes, never restarts
+  ok   | T5C the gameplay clock continued from the saved value
+GameState: Migrating save from version 12 to 13.
+  ok   | T5D mission nodes exist at runtime
+  ok   | T5D an already-triggered knock returns immediately on reload (no countdown)
+  ok   | T5D the triggered fact stays set
+  ok   | T5D the story interaction is immediately available again
+GameState: Migrating save from version 12 to 13.
+  ok   | T5E mission node exists at runtime
+  ok   | T5E an elapsed threshold knocks immediately even without the triggered flag
+  ok   | T5E the reconstruction persists the triggered fact from that moment on
+T6 cleanup
+  ok   | T6 fixture files removed from the isolated profile
+== checks: 98  failures: 0 ==
+== door_knock_test: PASS (0 failures / 98 checks) ==
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ZoneDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/ZoneDefinition.gd" id="Zone"]
+
+[resource]
+script = ExtResource("Zone")
+zone_id = "home.upstairs_hallway"
+display_name = "Upstairs hallway"
+camera_limit_left = 386
+camera_limit_top = -667
+camera_limit_right = 886
+camera_limit_bottom = -167

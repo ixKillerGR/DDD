@@ -1,0 +1,629 @@
+[gd_scene format=3 uid="uid://dxmlmtuhmfbg"]
+
+[ext_resource type="Texture2D" uid="uid://b6i283gp1pfv2" path="res://Assets/Textures/Environments/Exterior/House.png" id="2_36xdc"]
+[ext_resource type="Texture2D" uid="uid://5ayg0273u82d" path="res://Assets/Textures/Environments/Home/Room/Room.png" id="4_jfvnl"]
+[ext_resource type="Script" uid="uid://cyuqfgiee400s" path="res://scripts/Environments/Daniel House/PhoneEvent.gd" id="4_phone_event"]
+[ext_resource type="Texture2D" uid="uid://d3nd6yuymyp8w" path="res://Assets/Textures/Environments/Home/Tiles/TopDownHouse_FurnitureState2.png" id="5_k4pnp"]
+[ext_resource type="PackedScene" uid="uid://dmni85r7xpxkl" path="res://scenes/Environments/Home/Interactions/Door.tscn" id="9_6nj76"]
+[ext_resource type="Resource" uid="uid://raq7cmi3143u" path="res://resources/Zones/environment_a.tres" id="9_36xdc"]
+[ext_resource type="Resource" uid="uid://b270y4ngly3fp" path="res://resources/Zones/environment_b.tres" id="10_p20ym"]
+[ext_resource type="PackedScene" uid="uid://bqq4ic4j2bs2n" path="res://scenes/Interaction/InteractingComponents.tscn" id="12_interact"]
+[ext_resource type="Script" uid="uid://mbu63ri2fsx4" path="res://scripts/Environments/Daniel House/HomeExitDoor.gd" id="13_home_exit_door"]
+[ext_resource type="Script" uid="uid://bpbbupjod0i8p" path="res://scripts/Environments/Daniel House/DoorKnockEvent.gd" id="13_knock_event"]
+[ext_resource type="PackedScene" uid="uid://d3jvn35xyrmyc" path="res://scenes/Environments/Home/Props/OldPhone.tscn" id="14_old_phone"]
+[ext_resource type="Script" uid="uid://celif2kmhycsf" path="res://scripts/Environments/Home/HomeTimeOfDay.gd" id="15_time_of_day"]
+[ext_resource type="Resource" uid="uid://deudhx2mvpocn" path="res://resources/Lighting/home_lighting_profile.tres" id="16_lighting_profile"]
+[ext_resource type="Script" uid="uid://bo7tbmmycm84l" path="res://scripts/Environments/Home/HomeWindowLightRenderer.gd" id="17_window_light_renderer"]
+[ext_resource type="Texture2D" uid="uid://bcicqf1b7a7rk" path="res://resources/Lighting/home_window_light_mask.png" id="18_window_light_mask"]
+[ext_resource type="Shader" uid="uid://b3ty6y4uu7g6k" path="res://shaders/home_window_lighting.gdshader" id="19_window_light_shader"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jfvnl"]
+texture = ExtResource("5_k4pnp")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+0:12/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+5:12/0 = 0
+6:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+10:12/0 = 0
+11:12/0 = 0
+12:12/0 = 0
+0:13/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+0:14/0 = 0
+1:14/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+4:14/0 = 0
+5:14/0 = 0
+6:14/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+0:15/0 = 0
+1:15/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+4:15/0 = 0
+5:15/0 = 0
+6:15/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+10:15/0 = 0
+11:15/0 = 0
+12:15/0 = 0
+0:16/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
+6:16/0 = 0
+7:16/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+10:16/0 = 0
+11:16/0 = 0
+12:16/0 = 0
+0:17/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+4:17/0 = 0
+5:17/0 = 0
+6:17/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+10:17/0 = 0
+11:17/0 = 0
+12:17/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pxput"]
+sources/0 = SubResource("TileSetAtlasSource_jfvnl")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(64, 397)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(628, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfvnl"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6s5y0"]
+size = Vector2(8, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pweq"]
+size = Vector2(464, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hpc4"]
+size = Vector2(68, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_notch_left"]
+size = Vector2(8, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g6t7x"]
+radius = 48.010414
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2efug"]
+size = Vector2(54, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0urj0"]
+size = Vector2(497, 475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8mjx"]
+size = Vector2(60, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifpri"]
+size = Vector2(56, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vcbfs"]
+size = Vector2(497, 475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0f025"]
+size = Vector2(497, 475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6t7x"]
+size = Vector2(77, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bq03"]
+size = Vector2(73, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgpdw"]
+size = Vector2(509.5, 475)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcs8i"]
+size = Vector2(114, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcjll"]
+size = Vector2(77, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fudkk"]
+size = Vector2(78, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxput"]
+size = Vector2(115, 152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmfdu"]
+size = Vector2(135, 79)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5415"]
+size = Vector2(117.5, 50)
+
+[node name="🏠 Home" type="Node2D" unique_id=102146586]
+
+[node name="📁 Environments" type="Node2D" parent="." unique_id=1419706872]
+
+[node name="Temp" type="Marker2D" parent="📁 Environments" unique_id=1438953448]
+position = Vector2(710, 723)
+
+[node name="🌳 Exterior" type="Node2D" parent="📁 Environments" unique_id=156659338]
+
+[node name="🖼️ GardenArt" type="Sprite2D" parent="📁 Environments/🌳 Exterior" unique_id=2085108551]
+position = Vector2(1191, 3593.0002)
+scale = Vector2(1.5173339, 1.5173339)
+
+[node name="🖼️ HouseArt" type="Sprite2D" parent="📁 Environments/🌳 Exterior" unique_id=728330112]
+position = Vector2(1083, 3679)
+scale = Vector2(0.46562347, 0.4656236)
+texture = ExtResource("2_36xdc")
+
+[node name="🚪 Interactions" type="Node2D" parent="📁 Environments/🌳 Exterior" unique_id=1517852422]
+
+[node name="Enter_Door" parent="📁 Environments/🌳 Exterior/🚪 Interactions" unique_id=1389372182 instance=ExtResource("9_6nj76")]
+position = Vector2(1023, 3744)
+scale = Vector2(0.25, 0.25)
+dialogue_lines = Array[String](["You Want To Enter?"])
+choices = Array[String](["Enter", "Stay"])
+destination_zone = ExtResource("9_36xdc")
+destination_marker_path = NodePath("../../../📍 SpawnPoints/LivingRoomDoorSpawn")
+
+[node name="🛋️ LivingRoom" type="Node2D" parent="📁 Environments" unique_id=343412506]
+
+[node name="Room" type="Sprite2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=344350283 groups=["home_room_art"]]
+texture_filter = 1
+position = Vector2(597, 492)
+texture = ExtResource("4_jfvnl")
+
+[node name="HomeWindowLightRenderer" type="Node2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=80692430]
+script = ExtResource("17_window_light_renderer")
+window_mask_texture = ExtResource("18_window_light_mask")
+lighting_shader = ExtResource("19_window_light_shader")
+
+[node name="HomeTimeOfDay" type="Node2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=1081311962]
+script = ExtResource("15_time_of_day")
+lighting_profile = ExtResource("16_lighting_profile")
+
+[node name="Tiles" type="Node2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=1537789686]
+position = Vector2(-1, 0)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="📁 Environments/🛋️ LivingRoom/Tiles" unique_id=1756198167]
+tile_set = SubResource("TileSet_pxput")
+
+[node name="🎬 EventTriggers" type="Node2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=264997324]
+
+[node name="☎️ Phone" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers" unique_id=1802886297]
+position = Vector2(826, 473)
+script = ExtResource("4_phone_event")
+
+[node name="☎️ OldPhone" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers/☎️ Phone" unique_id=883477664 instance=ExtResource("14_old_phone")]
+
+[node name="PhoneRing" type="AudioStreamPlayer2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers/☎️ Phone" unique_id=820110011]
+
+[node name="RingDelay" type="Timer" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers/☎️ Phone" unique_id=820110012]
+
+[node name="InteractingComponents" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers/☎️ Phone" unique_id=820110013 instance=ExtResource("12_interact")]
+scale = Vector2(0.685, 0.685)
+indicator_type = 4
+interact_range_world_radius = 19.924873
+
+[node name="D" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers" unique_id=23320709]
+position = Vector2(296, 380)
+
+[node name="🪑 Props" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers" unique_id=1881577329]
+position = Vector2(-3, 74)
+
+[node name="🚪 DoorKnockEvent" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers" unique_id=446813164]
+position = Vector2(744, 396)
+script = ExtResource("13_knock_event")
+exit_door_path = NodePath("../../🚪 Interactions/Exit_Door")
+phone_event_path = NodePath("../☎️ Phone")
+
+[node name="KnockAudio" type="AudioStreamPlayer2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers/🚪 DoorKnockEvent" unique_id=492522910]
+
+[node name="KnockRepeatDelay" type="Timer" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers/🚪 DoorKnockEvent" unique_id=1010123228]
+
+[node name="Node2D" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/🎬 EventTriggers" unique_id=1778627156]
+
+[node name="🚪 Interactions" type="Node2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=1697197831]
+
+[node name="Exit_Door" parent="📁 Environments/🛋️ LivingRoom/🚪 Interactions" unique_id=410923914 instance=ExtResource("9_6nj76")]
+position = Vector2(781, 501)
+script = ExtResource("13_home_exit_door")
+lighting_controller_path = NodePath("../../HomeTimeOfDay")
+story_indicator_type = 5
+interact_range_world_rect = Rect2(747, 728, 68, 14)
+allow_perspective_quick_exit = true
+prompt_offset = Vector2(0, -8)
+destination_zone = ExtResource("10_p20ym")
+destination_marker_path = NodePath("../../../📍 SpawnPoints/ExteriorDoorSpawn")
+
+[node name="🧱 RoomBounds" type="StaticBody2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=966635400]
+
+[node name="LeftWall" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=577171389]
+position = Vector2(315, 587.5)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=87538358]
+position = Vector2(879, 587.5)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallBar" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=1413338829]
+position = Vector2(597, 421)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWallRight" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=1186319402]
+position = Vector2(863, 754)
+shape = SubResource("RectangleShape2D_jfvnl")
+
+[node name="BottomWallRight2" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=1782062980]
+position = Vector2(819, 742)
+shape = SubResource("RectangleShape2D_6s5y0")
+
+[node name="BottomWallLeft" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=43447480]
+position = Vector2(515, 754)
+shape = SubResource("RectangleShape2D_4pweq")
+
+[node name="OutsideBarrier" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=355234601]
+position = Vector2(781, 774)
+shape = SubResource("RectangleShape2D_7hpc4")
+
+[node name="NotchLeftWall" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/🧱 RoomBounds" unique_id=699115615]
+position = Vector2(743, 742)
+shape = SubResource("RectangleShape2D_notch_left")
+
+[node name="PlaceHolders" type="Node2D" parent="📁 Environments/🛋️ LivingRoom" unique_id=210534056]
+
+[node name="Computer_Area" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=1910754784]
+position = Vector2(-61, -175)
+
+[node name="CollisionShape2D (Interactive Place)" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Computer_Area" unique_id=1215143390]
+position = Vector2(557, 658)
+shape = SubResource("CircleShape2D_g6t7x")
+
+[node name="Place" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Computer_Area" unique_id=136653377]
+position = Vector2(557, 658)
+
+[node name="Sprite Of The Computer" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Computer_Area" unique_id=1263971024]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Computer_Area/Sprite Of The Computer" unique_id=1166719550]
+position = Vector2(557, 655)
+shape = SubResource("RectangleShape2D_2efug")
+
+[node name="Kitchen" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=493661767]
+
+[node name="Temporary_Environment2" type="Sprite2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen" unique_id=1641007192]
+position = Vector2(4901, -2219)
+texture = ExtResource("4_jfvnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen" unique_id=446924153]
+position = Vector2(4903, -2226)
+shape = SubResource("RectangleShape2D_0urj0")
+
+[node name="Place" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen" unique_id=1671466993]
+position = Vector2(4897, -2164)
+
+[node name="Transition Points" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen" unique_id=357059155]
+
+[node name="Teleport From (To Enter The Kitchen From The Outside Room{It Is Currently Called Room But It Should Be Called Living Room On The Update By Codex)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen/Transition Points" unique_id=656713728]
+position = Vector2(859, 563)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen/Transition Points/Teleport From (To Enter The Kitchen From The Outside Room{It Is Currently Called Room But It Should Be Called Living Room On The Update By Codex)" unique_id=1751711242]
+position = Vector2(-20, 0.5)
+shape = SubResource("RectangleShape2D_m8mjx")
+
+[node name="Teleport To (To Enter The Kitchen From Room Or Living Room {Update Are Require To Update The Room To Be Living Room})" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen/Transition Points" unique_id=1642622795]
+position = Vector2(4662, -2168)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Kitchen/Transition Points/Teleport To (To Enter The Kitchen From Room Or Living Room {Update Are Require To Update The Room To Be Living Room})" unique_id=1777850368]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ifpri")
+
+[node name="Bathroom" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=2077201404]
+
+[node name="Temporary_Environment3" type="Sprite2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bathroom" unique_id=100173527]
+position = Vector2(2867, -2219)
+texture = ExtResource("4_jfvnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bathroom" unique_id=1014576081]
+position = Vector2(2867, -2226)
+shape = SubResource("RectangleShape2D_vcbfs")
+
+[node name="Place" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bathroom" unique_id=703965455]
+position = Vector2(2855, -2164)
+
+[node name="Alex_Bedroom" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=952439920]
+
+[node name="Temporary_Environment4" type="Sprite2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom" unique_id=1051222721]
+position = Vector2(640, -2219)
+texture = ExtResource("4_jfvnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom" unique_id=497833561]
+position = Vector2(636, -2226)
+shape = SubResource("RectangleShape2D_0f025")
+
+[node name="Place" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom" unique_id=646872674]
+position = Vector2(647, -2164)
+
+[node name="Transition Points" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom" unique_id=1217630833]
+
+[node name="Teleport From (To Enter The Bedroom From The UpStairs Hallway)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom/Transition Points" unique_id=812208371]
+position = Vector2(431, -437)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom/Transition Points/Teleport From (To Enter The Bedroom From The UpStairs Hallway)" unique_id=123193777]
+position = Vector2(-2, 9)
+shape = SubResource("RectangleShape2D_g6t7x")
+
+[node name="Teleport To (After Entering The Bedroom From The Hallway)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom/Transition Points" unique_id=1285029737]
+position = Vector2(433, -2005)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Alex_Bedroom/Transition Points/Teleport To (After Entering The Bedroom From The Hallway)" unique_id=2061438323]
+position = Vector2(2.5, 5)
+shape = SubResource("RectangleShape2D_6bq03")
+
+[node name="Upstairs_HallWay" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=1590184866]
+
+[node name="Temporary_Environment" type="Sprite2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay" unique_id=45166476]
+position = Vector2(636, -417)
+texture = ExtResource("4_jfvnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay" unique_id=1463820471]
+position = Vector2(629.75, -434)
+shape = SubResource("RectangleShape2D_vgpdw")
+
+[node name="Place" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay" unique_id=1120030415]
+position = Vector2(660, -366)
+
+[node name="Transition Points" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay" unique_id=1655971654]
+
+[node name="Teleport To (To Down Stairs)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points" unique_id=62396137]
+position = Vector2(438, -208)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points/Teleport To (To Down Stairs)" unique_id=2039219291]
+position = Vector2(2, -14)
+shape = SubResource("RectangleShape2D_fcs8i")
+
+[node name="Teleport From (Just Bottom Side Of The CollisionShape Of The Stairs Not Right Side)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points" unique_id=815434165]
+position = Vector2(404, 591)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points/Teleport From (Just Bottom Side Of The CollisionShape Of The Stairs Not Right Side)" unique_id=529942242]
+position = Vector2(2, 16.5)
+shape = SubResource("RectangleShape2D_fcs8i")
+
+[node name="Teleport From (To Enter The Bathroom From The Hallway)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points" unique_id=1608179809]
+position = Vector2(818, -437)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points/Teleport From (To Enter The Bathroom From The Hallway)" unique_id=1797928465]
+position = Vector2(-0.5, 8.5)
+shape = SubResource("RectangleShape2D_hcjll")
+
+[node name="Teleport To (Inside The Bathroom Env From The Hallway)" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points" unique_id=1052835626]
+position = Vector2(3052, -2006)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs_HallWay/Transition Points/Teleport To (Inside The Bathroom Env From The Hallway)" unique_id=1192158472]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_fudkk")
+
+[node name="Upstairs" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=132782585]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs" unique_id=2092157636]
+position = Vector2(405.5, 528)
+shape = SubResource("RectangleShape2D_pxput")
+
+[node name="Marker2D" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Upstairs" unique_id=427840185]
+position = Vector2(408, 518)
+
+[node name="Bed" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders" unique_id=5459514]
+position = Vector2(813, -2239)
+
+[node name="CollisionShape2D [Interactive Area For The Player To Interact With The Bed)" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bed" unique_id=1720530346]
+position = Vector2(2.5, 20.5)
+shape = SubResource("RectangleShape2D_gmfdu")
+
+[node name="Marker2D" type="Marker2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bed" unique_id=484349324]
+position = Vector2(15, 0)
+
+[node name="Sprite Of The Bed" type="Node2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bed" unique_id=2147462963]
+
+[node name="CollisionShape2D [Collision That Prevent From The Player To No-Clip The Bed)" type="CollisionShape2D" parent="📁 Environments/🛋️ LivingRoom/PlaceHolders/Bed/Sprite Of The Bed" unique_id=1611848673]
+position = Vector2(11.75, 18)
+shape = SubResource("RectangleShape2D_u5415")
+
+[node name="🍳 Kitchen" type="Node2D" parent="📁 Environments" unique_id=1074230341]
+
+[node name="🪜 Upstairs" type="Node2D" parent="📁 Environments" unique_id=1525579958]
+
+[node name="🚿 Bathroom" type="Node2D" parent="📁 Environments" unique_id=657929652]
+
+[node name="📍 SpawnPoints" type="Node2D" parent="📁 Environments" unique_id=935360633]
+
+[node name="LivingRoomDoorSpawn" type="Marker2D" parent="📁 Environments/📍 SpawnPoints" unique_id=1746893721]
+position = Vector2(597, 582)
+
+[node name="ExteriorDoorSpawn" type="Marker2D" parent="📁 Environments/📍 SpawnPoints" unique_id=1409414128]
+position = Vector2(1046, 3939)

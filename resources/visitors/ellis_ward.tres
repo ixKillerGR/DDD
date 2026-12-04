@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/visitors/VisitorProfile.gd" id="profile"]
+[resource]
+script = ExtResource("profile")
+id = "ellis_ward"
+full_name = "Ellis Ward"
+classification = "Imposter"
+background = "Introduces himself as a stockroom assistant."
+temperament = "He listens patiently, repeats a question under his breath, then answers in short sentences."
+likes = "Sorting small objects"
+dislikes = "Overlapping voices"
+greeting = "Is it quiet in there? I'd like to come in."
+answer = "I waited for the crossing. No cars came. I waited anyway."
+speed = 34
+pause_seconds = 3

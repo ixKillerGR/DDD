@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3 uid="uid://bxa7kb33dl1nn"]
+
+[ext_resource type="Script" uid="uid://drmv478h7j8ol" path="res://scripts/Cutscenes/CutsceneData.gd" id="1_doiup"]
+[ext_resource type="Script" uid="uid://c35bj1xww6e7j" path="res://scripts/Cutscenes/CutsceneSlide.gd" id="2_mkiwm"]
+[ext_resource type="SpriteFrames" path="res://resources/Cutscenes/Introduction/introduction_frames.tres" id="3_frames"]
+[ext_resource type="Script" uid="uid://cwng4u6ockd6d" path="res://scripts/Cutscenes/CutsceneAudioCue.gd" id="4_cue"]
+[ext_resource type="AudioStream" uid="uid://dd00p7k8yrk8e" path="res://Assets/Cutscenes/Introduction/Audio/Amb1.ogg" id="5_amb1"]
+[ext_resource type="AudioStream" uid="uid://gjn1u8prhx0s" path="res://Assets/Cutscenes/Introduction/Audio/Amb2.ogg" id="6_amb2"]
+[ext_resource type="AudioStream" uid="uid://cs40hsj837rw6" path="res://Assets/Cutscenes/Introduction/Audio/Crow.ogg" id="7_crow"]
+[ext_resource type="AudioStream" uid="uid://cjwa61pulpyp0" path="res://Assets/Cutscenes/Introduction/Audio/door_knock.ogg" id="8_knock"]
+[ext_resource type="AudioStream" uid="uid://drqraelueocjr" path="res://Assets/Cutscenes/Introduction/Audio/The_Veil.ogg" id="9_veil"]
+
+[sub_resource type="Resource" id="Cue_amb1"]
+script = ExtResource("4_cue")
+stream = ExtResource("5_amb1")
+start_sec = -2.0
+volume_db = -1.0
+end_sec = 24.68
+fade_out_sec = 2.5
+
+[sub_resource type="Resource" id="Cue_amb2"]
+script = ExtResource("4_cue")
+stream = ExtResource("6_amb2")
+start_sec = 8.09
+volume_db = -14.0
+fade_in_sec = 1.0
+end_sec = 98.4
+fade_out_sec = 1.0
+
+[sub_resource type="Resource" id="Cue_crow"]
+script = ExtResource("4_cue")
+stream = ExtResource("7_crow")
+start_sec = 16.41
+volume_db = -10.6
+
+[sub_resource type="Resource" id="Cue_knock_1"]
+script = ExtResource("4_cue")
+stream = ExtResource("8_knock")
+start_sec = 70.14
+volume_db = -24.7
+
+[sub_resource type="Resource" id="Cue_knock_2"]
+script = ExtResource("4_cue")
+stream = ExtResource("8_knock")
+start_sec = 74.48
+volume_db = -24.7
+
+[sub_resource type="Resource" id="Cue_veil"]
+script = ExtResource("4_cue")
+stream = ExtResource("9_veil")
+start_sec = 90.95
+volume_db = -13.2
+
+[sub_resource type="Resource" id="Resource_v7e6i"]
+script = ExtResource("2_mkiwm")
+animation = &"01_the_world_outside"
+shots = PackedStringArray("It has been a while since anyone saw the sun.")
+atmosphere_strength = 0.85
+atmosphere_tint = Color(0.68, 0.77, 0.75, 1)
+
+[sub_resource type="Resource" id="Resource_fh7n2"]
+script = ExtResource("2_mkiwm")
+animation = &"02_the_people_outside"
+shots = PackedStringArray("The streets weren\'t empty. People still stood\noutside the houses, sometimes for hours.")
+movement_zoom = 0.01
+movement_pan = Vector2(0.002, 0)
+movement_duration_sec = 18.0
+atmosphere_strength = 0.7
+atmosphere_tint = Color(0.68, 0.77, 0.75, 1)
+
+[sub_resource type="Resource" id="Resource_iooid"]
+script = ExtResource("2_mkiwm")
+animation = &"03_the_faces_on_the_page"
+shots = PackedStringArray("I asked about the people I\'d seen. Nobody told the same story.", "Somebody had to be lying. After a while,\nI wasn\'t sure I could trust my own memory, either.")
+movement_zoom = 0.01
+movement_duration_sec = 18.0
+atmosphere_strength = 0.36
+atmosphere_tint = Color(0.8, 0.76, 0.68, 1)
+
+[sub_resource type="Resource" id="Resource_bdc8e"]
+script = ExtResource("2_mkiwm")
+animation = &"04_the_two_brothers"
+shots = PackedStringArray("Still, I remember there being two of us.", "Sometimes I still turn around to tell him something.")
+movement_zoom = 0.009
+movement_pan = Vector2(-0.0015, 0.0005)
+movement_duration_sec = 16.0
+atmosphere_strength = 0.35
+atmosphere_tint = Color(0.69, 0.77, 0.75, 1)
+
+[sub_resource type="Resource" id="Resource_f168q"]
+script = ExtResource("2_mkiwm")
+animation = &"05_someone_is_home"
+shots = PackedStringArray("I saw two people sitting together in one house.\nNext door, someone had died alone.")
+movement_zoom = 0.007
+atmosphere_strength = 0.24
+atmosphere_tint = Color(0.69, 0.77, 0.75, 1)
+
+[sub_resource type="Resource" id="Resource_k36cp"]
+script = ExtResource("2_mkiwm")
+animation = &"06_the_doors"
+shots = PackedStringArray("One man held the door shut with all his strength.\nSomething on the other side kept pushing.", "They looked almost human, but moved like\nsomething that should have stayed dead.")
+movement_zoom = 0.01
+movement_duration_sec = 18.0
+atmosphere_strength = 0.3
+atmosphere_tint = Color(0.81, 0.75, 0.66, 1)
+
+[resource]
+script = ExtResource("1_doiup")
+sprite_frames = ExtResource("3_frames")
+slides = Array[ExtResource("2_mkiwm")]([SubResource("Resource_v7e6i"), SubResource("Resource_fh7n2"), SubResource("Resource_iooid"), SubResource("Resource_bdc8e"), SubResource("Resource_f168q"), SubResource("Resource_k36cp")])
+audio_cues = Array[ExtResource("4_cue")]([SubResource("Cue_amb1"), SubResource("Cue_amb2"), SubResource("Cue_crow"), SubResource("Cue_knock_1"), SubResource("Cue_knock_2"), SubResource("Cue_veil")])

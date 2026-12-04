@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnvironmentLightingProfile" format=3 uid="uid://deudhx2mvpocn"]
+
+[ext_resource type="Script" uid="uid://cwy7e6j1mvric" path="res://scripts/Environments/EnvironmentLightingProfile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+night_ambient_modulate = Color(0.3, 0.33, 0.47, 1)
+day_ambient_modulate = Color(0.7, 0.68, 0.69, 1)
+sunset_ambient_modulate = Color(0.6, 0.43, 0.46, 1)
+sunset_ambient_weight = 0.65
+night_dimming = 0.11
+night_lift = 0.14
+night_sky_top = Color(0.047, 0.071, 0.118, 1)
+night_sky_bottom = Color(0.13, 0.18, 0.27, 1)
+dawn_sky_top = Color(0.32, 0.36, 0.48, 1)
+dawn_sky_bottom = Color(0.61, 0.43, 0.42, 1)
+day_sky_top = Color(0.35, 0.48, 0.62, 1)
+day_sky_bottom = Color(0.61, 0.69, 0.73, 1)
+sunset_sky_top = Color(0.23, 0.28, 0.4, 1)
+sunset_sky_bottom = Color(0.57, 0.34, 0.33, 1)
+sunlight_color = Color(0.94, 0.84, 0.63, 1)
+moonlight_color = Color(0.72, 0.8, 0.91, 1)
+sunlight_window_tint = Color(1, 0.85, 0.62, 1)
+moonlight_window_tint = Color(0.52, 0.68, 1, 1)
+sunset_window_tint = Color(1, 0.52, 0.26, 1)
+sunlight_window_intensity = 0.8
+sunset_window_intensity = 0.95
+moonlight_window_intensity = 0.42
+window_light_falloff_distance = 0.72
+window_shadow_strength = 0.8
+window_shadow_softness = 0.028
+window_atmosphere_strength = 0.13

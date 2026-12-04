@@ -1,0 +1,29 @@
+{
+	"inventory_data": {},
+	"player_data": {
+		"current_environment_id": "home",
+		"current_zone_id": "environment_a",
+		"gameplay_time_seconds": 0.15,
+		"player_name": "",
+		"player_position": {
+			"x": 496.0,
+			"y": 511.0
+		},
+		"player_position_saved": true
+	},
+	"story_data": {
+		"current_objective_text": "",
+		"intro_door_conversation_done": false,
+		"intro_door_knock_at_playtime": -1.0,
+		"intro_door_knock_triggered": false,
+		"intro_phone_call_done": false,
+		"intro_phone_call_finished": false,
+		"is_secret_route": false,
+		"objective_cutscene_seen_text": ""
+	},
+	"version": 13,
+	"world_data": {
+		"power_turned_on": false,
+		"world_time_milliseconds": 64802250
+	}
+}

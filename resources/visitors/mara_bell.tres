@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://scripts/visitors/VisitorProfile.gd" id="profile"]
+[resource]
+script = ExtResource("profile")
+id = "mara_bell"
+full_name = "Mara Bell"
+classification = "Human"
+background = "A seamstress carrying the habit of closing a shop every evening."
+temperament = "She is polite and precise. She smooths her sleeve whenever she stops."
+likes = "Mending old clothes"
+dislikes = "Being hurried"
+greeting = "My hands are too cold to turn a key. May I come in?"
+answer = "I usually take the long way past the shops. Tonight I came straight here."
+speed = 38
+pause_seconds = 2.7

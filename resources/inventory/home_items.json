@@ -1,0 +1,172 @@
+[
+  {
+    "id": "two_brothers_photo",
+    "title": "Two Brothers",
+    "stem": "Two_Brothers",
+    "room": "AlexBedroom",
+    "placement": "home_alexbedroom_two_brothers_photo_01",
+    "point": [
+      327,
+      211
+    ],
+    "approach": [
+      329,
+      260
+    ],
+    "heading": "",
+    "body": ""
+  },
+  {
+    "id": "newspaper_sunless_report",
+    "title": "Newspaper",
+    "stem": "Newspaper",
+    "room": "LivingRoom",
+    "placement": "home_livingroom_newspaper_sunless_report_01",
+    "point": [
+      540,
+      633
+    ],
+    "approach": [
+      540,
+      653
+    ],
+    "heading": "LOCAL EDITION",
+    "body": "Morning came without a sunrise again today. Shops on the high street opened under their outside lights. The weather office says it will issue another notice when it has observations to share."
+  },
+  {
+    "id": "weather_office_notice",
+    "title": "Weather Notice",
+    "stem": "Weather_Notice",
+    "room": "Upstairs",
+    "placement": "home_upstairs_weather_office_notice_01",
+    "point": [
+      267,
+      202
+    ],
+    "approach": [
+      268,
+      250
+    ],
+    "heading": "DISTRICT WEATHER OFFICE",
+    "body": "Visibility remains poor during the usual daylight hours. Please keep exterior steps lit. Observations are still being collected. The next bulletin will be posted at the usual location."
+  },
+  {
+    "id": "household_note_phone",
+    "title": "Household Note",
+    "stem": "Household_Note",
+    "room": "LivingRoom",
+    "placement": "home_livingroom_household_note_phone_01",
+    "point": [
+      723,
+      553
+    ],
+    "approach": [
+      723,
+      573
+    ],
+    "heading": "By the telephone",
+    "body": "If the phone rings while I'm out, please take a message. The pencil keeps rolling behind the table."
+  },
+  {
+    "id": "electricity_statement",
+    "title": "Electricity Statement",
+    "stem": "Electricity_Statement",
+    "room": "Kitchen",
+    "placement": "home_kitchen_electricity_statement_01",
+    "point": [
+      184,
+      208
+    ],
+    "approach": [
+      184,
+      263
+    ],
+    "heading": "HOUSEHOLD ELECTRICITY",
+    "body": "Account 04-218\nPrevious balance       0.00\nCurrent supply        18.40\nAmount due            18.40\n\nPlease retain this portion for your records."
+  },
+  {
+    "id": "folded_letter",
+    "title": "Folded Letter",
+    "stem": "Folded_Letter",
+    "room": "AlexBedroom",
+    "placement": "home_alexbedroom_folded_letter_01",
+    "point": [
+      67,
+      205
+    ],
+    "approach": [
+      68,
+      258
+    ],
+    "heading": "",
+    "body": "I put the envelope away twice before I wrote this. There was something I wanted to ask while we were still in the same room.\n\nMaybe when I see you."
+  },
+  {
+    "id": "calendar_page",
+    "title": "Calendar Page",
+    "stem": "Calendar_Page",
+    "room": "AlexBedroom",
+    "placement": "home_alexbedroom_calendar_page_01",
+    "point": [
+      232,
+      360
+    ],
+    "approach": [
+      232,
+      378
+    ],
+    "heading": "A loose calendar page",
+    "body": "MON   TUE   WED   THU   FRI   SAT   SUN\n\nTwo squares have been circled in pencil. One circle has been rubbed out and drawn again."
+  },
+  {
+    "id": "shopping_receipt",
+    "title": "Shopping Receipt",
+    "stem": "Shopping_Receipt",
+    "room": "Kitchen",
+    "placement": "home_kitchen_shopping_receipt_01",
+    "point": [
+      262,
+      212
+    ],
+    "approach": [
+      262,
+      263
+    ],
+    "heading": "CORNER SHOP",
+    "body": "Milk                 1.40\nBread                1.25\nSoap                 0.95\nMatches              0.60\n\nTOTAL                4.20\nPaid in cash"
+  },
+  {
+    "id": "local_notice_clipping",
+    "title": "Local Notice",
+    "stem": "Local_Notice",
+    "room": "Upstairs",
+    "placement": "home_upstairs_local_notice_clipping_01",
+    "point": [
+      388,
+      324
+    ],
+    "approach": [
+      388,
+      344
+    ],
+    "heading": "COMMUNITY NOTICEBOARD",
+    "body": "The side entrance will be closed this week. Please use the main doors. Anyone who left an umbrella in the hall can collect it at the desk."
+  },
+  {
+    "id": "handwritten_reminder",
+    "title": "Handwritten Reminder",
+    "stem": "Handwritten_Reminder",
+    "room": "Bathroom",
+    "placement": "home_bathroom_handwritten_reminder_01",
+    "point": [
+      325,
+      305
+    ],
+    "approach": [
+      325,
+      324
+    ],
+    "heading": "",
+    "body": "Remember to bring the towel upstairs.\n\nAlready did? Check the rail before getting another one."
+  }
+]

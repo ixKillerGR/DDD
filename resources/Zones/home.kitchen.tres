@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ZoneDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/ZoneDefinition.gd" id="Zone"]
+
+[resource]
+script = ExtResource("Zone")
+zone_id = "home.kitchen"
+display_name = "Kitchen"
+camera_limit_left = 4651
+camera_limit_top = -2469
+camera_limit_right = 5151
+camera_limit_bottom = -1969
