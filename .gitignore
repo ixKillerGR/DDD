@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local runtime verification (isolated test profiles and captures)
+/.codex-runtime-verify/
+
+# Windows temporary copies of the Ziva native library
+/addons/ziva_agent/bin/windows_x86_64/~libziva_agent.windows.release.x86_64.dll
+/addons/ziva_agent/bin/windows_x86_64/~libziva_agent.windows.release.x86_64.dll~RF*.TMP
