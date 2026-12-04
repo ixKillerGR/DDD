@@ -304,11 +304,18 @@ func _refresh_roster() -> void:
 
 
 func _on_tree_change(node: Node) -> void:
-	_roster_due = 0.0
+	# Unrelated UI/viewport nodes do not invalidate the lighting receiver roster.
+	# The periodic refresh still discovers membership changes after insertion.
+	if node is Node2D:
+		for group in receiver_groups:
+			if node.is_in_group(group):
+				_roster_due = 0.0
+				break
 	var ancestor: Node = node
 	while ancestor != null:
 		if _receivers.has(ancestor.get_instance_id()):
 			_receivers[ancestor.get_instance_id()].dirty = true
+			_roster_due = 0.0
 			break
 		ancestor = ancestor.get_parent()
 

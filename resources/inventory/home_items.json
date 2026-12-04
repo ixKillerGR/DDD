@@ -18,6 +18,7 @@
   },
   {
     "id": "newspaper_sunless_report",
+    "floor_pickup": true,
     "title": "Newspaper",
     "stem": "Newspaper",
     "room": "LivingRoom",
@@ -52,6 +53,7 @@
   },
   {
     "id": "household_note_phone",
+    "floor_pickup": true,
     "title": "Household Note",
     "stem": "Household_Note",
     "room": "LivingRoom",
@@ -86,23 +88,25 @@
   },
   {
     "id": "folded_letter",
+    "floor_pickup": true,
     "title": "Folded Letter",
     "stem": "Folded_Letter",
     "room": "AlexBedroom",
     "placement": "home_alexbedroom_folded_letter_01",
     "point": [
-      67,
-      205
+      125,
+      275
     ],
     "approach": [
-      68,
-      258
+      125,
+      295
     ],
     "heading": "",
     "body": "I put the envelope away twice before I wrote this. There was something I wanted to ask while we were still in the same room.\n\nMaybe when I see you."
   },
   {
     "id": "calendar_page",
+    "floor_pickup": true,
     "title": "Calendar Page",
     "stem": "Calendar_Page",
     "room": "AlexBedroom",
@@ -137,6 +141,7 @@
   },
   {
     "id": "local_notice_clipping",
+    "floor_pickup": true,
     "title": "Local Notice",
     "stem": "Local_Notice",
     "room": "Upstairs",
@@ -154,6 +159,7 @@
   },
   {
     "id": "handwritten_reminder",
+    "floor_pickup": true,
     "title": "Handwritten Reminder",
     "stem": "Handwritten_Reminder",
     "room": "Bathroom",

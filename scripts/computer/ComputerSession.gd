@@ -2,6 +2,7 @@ extends CanvasLayer
 
 signal leave_requested
 const Desktop := preload("res://scripts/computer/Desktop.gd")
+const UI := preload("res://scripts/computer/DesktopStyle.gd")
 const FRAME := preload("res://Assets/Textures/UI/Computer/Computer_Frame.png")
 const CRT := preload("res://shaders/computer_crt.gdshader")
 # Measured transparent aperture. The original alpha cuts out its curved corners.
@@ -11,7 +12,9 @@ const CURVATURE := 0.025
 var screen := SubViewport.new()
 var desktop := Desktop.new()
 var suspended_chapter: Control
-var chapter_notice: AcceptDialog
+var chapter_notice: ColorRect
+var _notice_text: Label
+var _notice_ok: Button
 var _frame := TextureRect.new()
 var _display := TextureRect.new()
 var _surface := ColorRect.new()
@@ -56,7 +59,7 @@ func _ready() -> void:
 	_layout()
 
 func _launch_chapter() -> void:
-	if desktop.chapter != null:
+	if desktop.chapter != null or (is_instance_valid(chapter_notice) and chapter_notice.visible):
 		return
 	if GameState.campaign.completed:
 		_notice("Today's chapter is complete.")
@@ -64,11 +67,12 @@ func _launch_chapter() -> void:
 	if suspended_chapter != null:
 		desktop.chapter = suspended_chapter
 		suspended_chapter.process_mode = Node.PROCESS_MODE_INHERIT
+		suspended_chapter.field.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 		suspended_chapter.show()
 		suspended_chapter = null
 		return
 	if GameState.campaign.entered:
-		_notice("This chapter was interrupted. Your daily entry was saved. This build cannot restore the level.")
+		_notice("This chapter was interrupted.\nYour daily entry was saved, but this build cannot restore the level.")
 		return
 	var chapter := preload("res://scripts/computer/chapters/ChapterSession.gd").new()
 	chapter.day = GameState.campaign.day
@@ -85,16 +89,45 @@ func _launch_chapter() -> void:
 		focused.release_focus()
 
 func _notice(message: String) -> void:
+	# Keep the modal inside the same 640x480 Control tree as the mapped CRT input.
+	# Embedded Window popups can exceed the glass and intercept routed events.
 	if not is_instance_valid(chapter_notice):
-		chapter_notice = AcceptDialog.new()
-		chapter_notice.title = "The VEIL"
-		desktop.add_child(chapter_notice)
-	chapter_notice.dialog_text = message
-	chapter_notice.popup_centered()
+		chapter_notice = ColorRect.new()
+		chapter_notice.name = "ChapterNotice"
+		chapter_notice.color = Color(0, 0, 0, 0.35)
+		chapter_notice.mouse_filter = Control.MOUSE_FILTER_STOP
+		UI.place(desktop, chapter_notice, Rect2(Vector2.ZERO, Vector2(DESKTOP_SIZE)))
+		var panel := Panel.new()
+		panel.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.BLUE, 2))
+		UI.place(chapter_notice, panel, Rect2(100, 160, 440, 160))
+		var title := UI.label("The VEIL", UI.INK, 16)
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UI.place(panel, title, Rect2(12, 8, 416, 24))
+		_notice_text = UI.label("", UI.INK, 14)
+		_notice_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_notice_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_notice_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		UI.place(panel, _notice_text, Rect2(16, 36, 408, 76))
+		_notice_ok = UI.button("OK")
+		UI.place(panel, _notice_ok, Rect2(172, 120, 96, 28))
+		_notice_ok.pressed.connect(_dismiss_notice)
+	_notice_text.text = message
+	chapter_notice.move_to_front()
+	desktop.set_process_input(false)
+	chapter_notice.show()
+	_notice_ok.grab_focus()
+
+func _dismiss_notice() -> void:
+	if not is_instance_valid(chapter_notice):
+		return
+	_notice_ok.release_focus()
+	chapter_notice.hide()
+	desktop.set_process_input(true)
 
 func _suspend_chapter() -> void:
 	suspended_chapter = desktop.chapter
 	suspended_chapter.hide()
+	suspended_chapter.field.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	suspended_chapter.process_mode = Node.PROCESS_MODE_DISABLED
 	desktop.chapter = null
 
@@ -165,8 +198,9 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey or event is InputEventAction or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		if desktop.chapter != null:
 			desktop.chapter.route(event)
-		elif is_instance_valid(chapter_notice) and chapter_notice.visible and event.is_action_pressed("ui_cancel"):
-			chapter_notice.hide()
+		elif is_instance_valid(chapter_notice) and chapter_notice.visible:
+			if not event.is_echo() and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept")):
+				_dismiss_notice()
 		elif event.is_action_pressed("ui_cancel") and desktop.handle_cancel():
 			pass
 		else:

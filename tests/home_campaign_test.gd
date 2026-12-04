@@ -48,6 +48,13 @@ func run() -> void:
 	for id: String in bag.pickups.keys():
 		var point: Area2D = bag.pickups[id]
 		gs.set_current_zone(zones[point.item.room])
+		if point.item.get("floor_pickup", false):
+			var solid := point.get_node_or_null("FloorFootprint") as StaticBody2D
+			check(solid != null and (player.collision_mask & solid.collision_layer) != 0, "solid floor item: " + id)
+			if solid != null:
+				check(solid.position.is_equal_approx(point.artwork.position), "footprint aligned: " + id)
+		else:
+			check(not point.has_node("FloorFootprint"), "surface item uses furniture collision: " + id)
 		player.global_position = point.global_position+Vector2(0,12)
 		await frames(6)
 		check(point.reachable and point.overlaps_body(player),"actual body reaches "+id)

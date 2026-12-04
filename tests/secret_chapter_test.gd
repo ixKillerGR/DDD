@@ -53,8 +53,10 @@ func run() -> void:
 		for i in 4:
 			await physics_frame
 		check(p.position == before,"suspended simulation")
+		check(chapter.field.render_target_update_mode == SubViewport.UPDATE_DISABLED, "suspended rendering disabled")
 		session.desktop.open_app("veil")
 		check(session.desktop.chapter == chapter,"same live chapter")
+		check(chapter.field.render_target_update_mode == SubViewport.UPDATE_WHEN_VISIBLE, "resumed rendering enabled")
 		check(not chapter.resolve_objective(&"unrelated"),"wrong objective rejected")
 		if day == 1:
 			p.position = Vector2(7,250)
@@ -93,11 +95,26 @@ func run() -> void:
 		check(session.desktop.chapter == null and gs.campaign.completed,"desktop after completion")
 		session.desktop.open_app("veil")
 		check(session.desktop.chapter == null, "no daily replay")
+		check(session.chapter_notice.visible, "completion notice displayed")
+		action("ui_accept", true)
+		action("ui_accept", false)
+		check(not session.chapter_notice.visible, "notice dismisses with confirm")
 		var file := FileAccess.open(gs.SAVE_PATH,FileAccess.READ)
 		var record: Dictionary = JSON.parse_string(file.get_as_text())
 		file.close()
 		check(record.story_data.campaign.completed and record.story_data.campaign.day == day,"atomic persisted completion")
 		session.free()
 		await process_frame
+	# A saved entry without a live level must not lock the desktop or alter progression.
+	gs.campaign.load_from_data({"day":1, "entered":true, "completed":false, "history_known":true})
+	session = load("res://scripts/computer/ComputerSession.gd").new()
+	root.add_child(session)
+	await process_frame
+	session.desktop.open_app("veil")
+	check(session.chapter_notice.visible and session.desktop.chapter == null, "interrupted notice displayed")
+	action("ui_cancel", true)
+	action("ui_cancel", false)
+	check(not session.chapter_notice.visible and gs.campaign.entered and not gs.campaign.completed, "notice dismisses without changing entry")
+	session.free()
 	print("RESULT chapters ",checks," checks ",failures," failures")
 	quit(int(failures > 0))

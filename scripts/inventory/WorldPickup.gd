@@ -1,4 +1,8 @@
 extends Area2D
+
+# Solid floor-item footprints are separate from the nonblocking pickup trigger.
+const PICKUP_SOLID_LAYER := 1 << 2
+const FLOOR_FOOTPRINT := Vector2(16, 12)
 var item: Dictionary
 var artwork := Sprite2D.new()
 var prompt := Label.new()
@@ -21,6 +25,20 @@ func configure(data: Dictionary) -> void:
 	artwork.position = Vector2(data.point[0],data.point[1])-position
 	artwork.z_index = 2
 	add_child(artwork)
+	if data.get("floor_pickup", false):
+		# Floor artwork draws below Alex; elevated items retain their authored depth.
+		artwork.z_index = 0
+		var solid := StaticBody2D.new()
+		solid.name = "FloorFootprint"
+		solid.position = artwork.position
+		solid.collision_layer = PICKUP_SOLID_LAYER
+		solid.collision_mask = 0
+		var footprint := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = FLOOR_FOOTPRINT
+		footprint.shape = shape
+		solid.add_child(footprint)
+		add_child(solid)
 	prompt.text = data.title
 	prompt.modulate = Color("#ddd5bb")
 	prompt.add_theme_font_size_override("font_size",12)
