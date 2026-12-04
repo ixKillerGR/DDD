@@ -1,4 +1,5 @@
 extends SceneTree
+const ChapterOneRoute := preload("res://tests/chapter_one_route.gd")
 var checks := 0
 var failures := 0
 var gs: Node
@@ -127,7 +128,7 @@ func run() -> void:
 	access.session.desktop.open_app("veil")
 	check(access.session.desktop.chapter != null,"chapter launch during knock")
 	if access.session.desktop.chapter != null:
-		access.session.desktop.chapter.resolve_objective(&"somewhere_else_exit")
+		check(await ChapterOneRoute.complete(self, access.session.desktop.chapter), "Chapter 1 walked and completed during knock")
 	access.close()
 	await frames(3)
 	access.open()

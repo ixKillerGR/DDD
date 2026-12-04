@@ -13,6 +13,9 @@ const LEVELS := [
 const TITLES := ["Somewhere Else", "The Interior", "The Streets", "The Residential Area", "Home"]
 const OBJECTIVES := [&"somewhere_else_exit",&"interior_exit",&"streets_exit",&"residential_exit",&"brumby_recognition"]
 const RECOGNITION := "...Is your last name... Brumby?"
+const CHAPTER_ONE_EXIT_RADIUS := 22.0
+const CHAPTER_ONE_GUIDANCE := "Somewhere Else  ·  Follow the path"
+const CHAPTER_ONE_EXIT_HINT := "Interact  ·  Continue"
 var day: int
 var field := SubViewport.new()
 var level: Node2D
@@ -43,6 +46,10 @@ func _ready() -> void:
 	camera.limit_right = 704
 	camera.limit_bottom = 432
 	player.add_child(camera)
+	if day == 1:
+		camera.make_current()
+		camera.reset_smoothing()
+		camera.force_update_scroll()
 	var display := TextureRect.new()
 	display.texture = field.get_texture()
 	display.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -62,7 +69,7 @@ func _ready() -> void:
 	message.add_theme_constant_override("shadow_outline_size", 4)
 	add_child(message)
 	message.position = Vector2(14,8)
-	message.text = TITLES[day-1]
+	message.text = CHAPTER_ONE_GUIDANCE if day == 1 else TITLES[day-1]
 	var stream := AudioManager.get_chapter_ambience(day)
 	if stream != null:
 		var ambience := AudioStreamPlayer.new()
@@ -97,16 +104,30 @@ func route(event: InputEvent) -> void:
 		if recognized and event.is_action_pressed("Interact"):
 			resolve_objective(&"brumby_recognition")
 		return
+	if day == 1 and event.is_action_pressed("Interact"):
+		resolve_objective(&"somewhere_else_exit")
+		return
 	player.route(event)
 	if day == 5 and event.is_action_pressed("Interact") and _at_door():
 		player.stop()
 		final_approach = true
 
+func _at_chapter_one_exit() -> bool:
+	var destination := level.get_node_or_null("Exit") as Marker2D
+	return destination != null and player.global_position.distance_to(destination.global_position) <= CHAPTER_ONE_EXIT_RADIUS
+
 func _at_door() -> bool:
 	return player.position.distance_to(level.get_node("Entrance").position) <= 21
 
 func _physics_process(delta: float) -> void:
-	if finished or not is_instance_valid(watcher):
+	if finished:
+		return
+	if day == 1:
+		var hint := CHAPTER_ONE_EXIT_HINT if _at_chapter_one_exit() else CHAPTER_ONE_GUIDANCE
+		if message.text != hint:
+			message.text = hint
+		return
+	if not is_instance_valid(watcher):
 		return
 	if day == 4:
 		_pursue(delta)
@@ -139,6 +160,8 @@ func _pursue(delta: float) -> void:
 # Only an authored chapter objective or the final conversation may call this.
 func resolve_objective(objective: StringName) -> bool:
 	if finished or objective != OBJECTIVES[day-1] or (day == 5 and not recognized):
+		return false
+	if day == 1 and (not is_visible_in_tree() or not can_process() or not _at_chapter_one_exit()):
 		return false
 	if not GameState.commit_campaign(GameState.campaign.complete.bind(day)):
 		return false

@@ -2,6 +2,9 @@ extends SceneTree
 var checks := 0
 var failures := 0
 var session: CanvasLayer
+const ChapterOneRoute := preload("res://tests/chapter_one_route.gd")
+var chapter_one_completions := 0
+var chapter_one_cancels := 0
 
 func _initialize() -> void:
 	if not OS.get_environment("APPDATA").contains(".codex-runtime-verify"):
@@ -41,6 +44,17 @@ func run() -> void:
 		check(chapter.field.world_2d != root.world_2d,"isolated world")
 		var p: CharacterBody2D = chapter.player
 		var initial := p.position
+		if day == 1:
+			check(initial.is_equal_approx(Vector2(45, 254)), "Chapter 1 arrival")
+			check(chapter.field.get_camera_2d() != null and chapter.field.size == Vector2i(320, 240), "Chapter 1 camera and logical viewport")
+			check(not gs.campaign.completed and not chapter._at_chapter_one_exit(), "not completed at arrival")
+			check(not chapter.resolve_objective(&"somewhere_else_exit"), "distant direct completion rejected")
+			action("Interact", true)
+			action("Interact", false)
+			check(not gs.campaign.completed, "distant interaction rejected")
+			chapter.completed.connect(func(): chapter_one_completions += 1)
+			chapter.return_requested.connect(func(): chapter_one_cancels += 1)
+			await capture_chapter_one("arrival")
 		action("right",true)
 		for i in 18:
 			await physics_frame
@@ -59,12 +73,8 @@ func run() -> void:
 		check(chapter.field.render_target_update_mode == SubViewport.UPDATE_WHEN_VISIBLE, "resumed rendering enabled")
 		check(not chapter.resolve_objective(&"unrelated"),"wrong objective rejected")
 		if day == 1:
-			p.position = Vector2(7,250)
-			action("left",true)
-			for i in 12:
-				await physics_frame
-			action("left",false)
-			check(p.position.x >= 4.8, "walkable area respects bounds")
+			check(chapter_one_cancels == 1 and chapter_one_completions == 0 and not gs.campaign.completed, "cancel does not complete")
+			await exercise_chapter_one(chapter)
 		if day == 2:
 			p.position = Vector2(160,120)
 			action("right",true)
@@ -90,6 +100,13 @@ func run() -> void:
 				await physics_frame
 			check(chapter.recognized and chapter.message.text == "...Is your last name... Brumby?", "voluntary recognition")
 			action("Interact",true)
+		elif day == 1:
+			check(chapter._at_chapter_one_exit() and chapter.message.text == chapter.CHAPTER_ONE_EXIT_HINT, "exit hint at destination")
+			action("Interact", true)
+			action("Interact", false)
+			check(chapter_one_completions == 1 and chapter.finished and p.velocity == Vector2.ZERO and not p.is_physics_processing(), "one completion stops gameplay")
+			check(not chapter.resolve_objective(&"somewhere_else_exit") and chapter_one_completions == 1, "duplicate completion rejected")
+			await capture_chapter_one("desktop")
 		else:
 			check(chapter.resolve_objective(chapter.OBJECTIVES[day-1]),"fixture authored completion interface")
 		check(session.desktop.chapter == null and gs.campaign.completed,"desktop after completion")
@@ -146,7 +163,10 @@ func run() -> void:
 			session.desktop.open_app("veil")
 			check(session.desktop.chapter == recovered, "no duplicate recovered chapter %d" % day)
 			if day != 5:
-				check(recovered.resolve_objective(recovered.OBJECTIVES[day-1]), "recovered chapter completes %d" % day)
+				if day == 1:
+					check(await ChapterOneRoute.complete(self, recovered), "recovered chapter 1 walked to exit")
+				else:
+					check(recovered.resolve_objective(recovered.OBJECTIVES[day-1]), "recovered chapter completes %d" % day)
 				check(gs.campaign.completed and not gs.campaign.complete(day), "completion remains single-use %d" % day)
 			else:
 				check(not recovered.resolve_objective(&"brumby_recognition"), "recovery cannot bypass final recognition")
@@ -164,3 +184,79 @@ func run() -> void:
 		await process_frame
 	print("RESULT chapters ",checks," checks ",failures," failures")
 	quit(int(failures > 0))
+
+func capture_chapter_one(stage: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var path := OS.get_environment("APPDATA").path_join("chapter1_" + stage + ".png")
+	check(root.get_texture().get_image().save_png(path) == OK, "monitor capture " + stage)
+
+func exercise_chapter_one(chapter: Control) -> void:
+	var p: CharacterBody2D = chapter.player
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(45, 254)), "return to arrival by input")
+	for spec in [[ "right", Vector2.RIGHT, 2 ], [ "left", Vector2.LEFT, 1 ], [ "up", Vector2.UP, 3 ], [ "down", Vector2.DOWN, 0 ]]:
+		var origin := p.position
+		action(spec[0], true)
+		for i in 12:
+			await physics_frame
+		action(spec[0], false)
+		await physics_frame
+		await physics_frame
+		var displacement: Vector2 = p.position - origin
+		var direction: Vector2 = spec[1]
+		check(displacement.dot(direction) > 12.0 and absf(displacement.cross(direction)) < 1.0, "cardinal movement " + spec[0])
+		check(p.sprite.frame == int(spec[2]) * 3 + 1, "idle direction " + spec[0])
+		check(p.velocity == Vector2.ZERO, "release stops " + spec[0])
+	var diagonal_origin := p.position
+	action("right", true)
+	action("up", true)
+	for i in 12:
+		await physics_frame
+	action("right", false)
+	action("up", false)
+	await physics_frame
+	var diagonal: Vector2 = p.position - diagonal_origin
+	check(diagonal.x > 7.0 and diagonal.y < -7.0 and diagonal.length() < 19.5, "normalized diagonal")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(45, 254)), "return after movement checks")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(8, 254)), "left boundary approach")
+	action("left", true)
+	for i in 12:
+		await physics_frame
+	action("left", false)
+	check(p.position.x >= 4.8 and p.position.x < 7.0, "left boundary")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(8, 8)), "north edge reachable")
+	action("up", true)
+	for i in 12:
+		await physics_frame
+	action("up", false)
+	check(p.position.y >= 4.8 and p.position.y < 7.0, "top boundary")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(8, 424)), "south edge reachable")
+	action("down", true)
+	for i in 12:
+		await physics_frame
+	action("down", false)
+	check(p.position.y <= 427.2 and p.position.y > 425.0, "bottom boundary")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(8, 254)), "return through western clearing")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(173, 254)), "approach tree from path")
+	action("up", true)
+	for i in 40:
+		await physics_frame
+	action("up", false)
+	check(p.position.y >= 220.8 and p.position.y <= 224.0, "tree trunk physically blocks movement")
+	await capture_chapter_one("trunk")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(173, 254)), "walk back around trunk")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(296, 254)), "western path traversed")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(296, 136)), "bend traversed")
+	await capture_chapter_one("bend")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(676, 136)), "eastern path reaches exit")
+	check(not chapter.finished, "arrival at exit does not auto-complete")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(696, 136)), "east edge approach")
+	action("right", true)
+	for i in 12:
+		await physics_frame
+	action("right", false)
+	check(p.position.x <= 699.2 and p.position.x > 697.0, "right boundary")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(676, 136)), "return to interaction range")
+	await physics_frame
+	await capture_chapter_one("exit")

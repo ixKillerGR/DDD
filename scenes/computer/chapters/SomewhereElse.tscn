@@ -136,30 +136,30 @@ position = Vector2(710, 216)
 shape = SubResource("b4")
 
 [node name="WesternPath" type="Sprite2D" parent="."]
-position = Vector2(0, 230)
+position = Vector2(0, 224)
 texture = ExtResource("Paving")
 centered = false
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 315, 46)
+region_rect = Rect2(0, 0, 320, 48)
 modulate = Color(0.66, 0.71, 0.65, 1)
 
 [node name="Bend" type="Sprite2D" parent="."]
-position = Vector2(278, 118)
+position = Vector2(272, 160)
 texture = ExtResource("Paving")
 centered = false
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 40, 158)
+region_rect = Rect2(32, 0, 48, 64)
 modulate = Color(0.66, 0.71, 0.65, 1)
 
 [node name="EasternPath" type="Sprite2D" parent="."]
-position = Vector2(318, 118)
+position = Vector2(272, 112)
 texture = ExtResource("Paving")
 centered = false
 texture_repeat = 2
 region_enabled = true
-region_rect = Rect2(0, 0, 346, 40)
+region_rect = Rect2(32, 16, 432, 48)
 modulate = Color(0.66, 0.71, 0.65, 1)
 
 [node name="Tree1" type="Node2D" parent="Actors"]
@@ -187,7 +187,7 @@ position = Vector2(60, 174)
 shape = SubResource("b6")
 
 [node name="Tree3" type="Node2D" parent="Actors"]
-position = Vector2(111, 305)
+position = Vector2(111, 334)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree3"]
 position = Vector2(-15, -56)
@@ -195,7 +195,7 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block7" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(111, 305)
+position = Vector2(111, 334)
 shape = SubResource("b7")
 
 [node name="Tree4" type="Node2D" parent="Actors"]
@@ -223,7 +223,7 @@ position = Vector2(217, 188)
 shape = SubResource("b9")
 
 [node name="Tree6" type="Node2D" parent="Actors"]
-position = Vector2(249, 292)
+position = Vector2(249, 332)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree6"]
 position = Vector2(-15, -56)
@@ -231,11 +231,11 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block10" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(249, 292)
+position = Vector2(249, 332)
 shape = SubResource("b10")
 
 [node name="Tree7" type="Node2D" parent="Actors"]
-position = Vector2(328, 277)
+position = Vector2(350, 277)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree7"]
 position = Vector2(-15, -56)
@@ -243,11 +243,11 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block11" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(328, 277)
+position = Vector2(350, 277)
 shape = SubResource("b11")
 
 [node name="Tree8" type="Node2D" parent="Actors"]
-position = Vector2(361, 208)
+position = Vector2(361, 224)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree8"]
 position = Vector2(-15, -56)
@@ -255,7 +255,7 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block12" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(361, 208)
+position = Vector2(361, 224)
 shape = SubResource("b12")
 
 [node name="Tree9" type="Node2D" parent="Actors"]
@@ -283,7 +283,7 @@ position = Vector2(385, 76)
 shape = SubResource("b14")
 
 [node name="Tree11" type="Node2D" parent="Actors"]
-position = Vector2(416, 186)
+position = Vector2(416, 224)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree11"]
 position = Vector2(-15, -56)
@@ -291,7 +291,7 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block15" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(416, 186)
+position = Vector2(416, 224)
 shape = SubResource("b15")
 
 [node name="Tree12" type="Node2D" parent="Actors"]
@@ -307,7 +307,7 @@ position = Vector2(468, 102)
 shape = SubResource("b16")
 
 [node name="Tree13" type="Node2D" parent="Actors"]
-position = Vector2(482, 188)
+position = Vector2(482, 224)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree13"]
 position = Vector2(-15, -56)
@@ -315,7 +315,7 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block17" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(482, 188)
+position = Vector2(482, 224)
 shape = SubResource("b17")
 
 [node name="Tree14" type="Node2D" parent="Actors"]
@@ -355,7 +355,7 @@ position = Vector2(584, 85)
 shape = SubResource("b20")
 
 [node name="Tree17" type="Node2D" parent="Actors"]
-position = Vector2(603, 179)
+position = Vector2(603, 224)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree17"]
 position = Vector2(-15, -56)
@@ -363,11 +363,11 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block21" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(603, 179)
+position = Vector2(603, 224)
 shape = SubResource("b21")
 
 [node name="Tree18" type="Node2D" parent="Actors"]
-position = Vector2(631, 189)
+position = Vector2(631, 234)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree18"]
 position = Vector2(-15, -56)
@@ -375,7 +375,7 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block22" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(631, 189)
+position = Vector2(631, 234)
 shape = SubResource("b22")
 
 [node name="Tree19" type="Node2D" parent="Actors"]
@@ -391,7 +391,7 @@ position = Vector2(653, 100)
 shape = SubResource("b23")
 
 [node name="Tree20" type="Node2D" parent="Actors"]
-position = Vector2(680, 173)
+position = Vector2(680, 224)
 
 [node name="Crown" type="Sprite2D" parent="Actors/Tree20"]
 position = Vector2(-15, -56)
@@ -399,7 +399,7 @@ texture = ExtResource("WoodlandTree")
 centered = false
 
 [node name="Block24" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(680, 173)
+position = Vector2(680, 224)
 shape = SubResource("b24")
 
 [node name="Tree21" type="Node2D" parent="Actors"]
@@ -497,6 +497,15 @@ centered = false
 [node name="Block32" type="CollisionShape2D" parent="Barriers"]
 position = Vector2(610, 328)
 shape = SubResource("b32")
+
+[node name="ExitDirection" type="Polygon2D" parent="."]
+position = Vector2(687, 136)
+z_index = 1
+color = Color(0.68, 0.69, 0.60, 1)
+polygon = PackedVector2Array(-10, -2, 0, -2, 0, -6, 8, 0, 0, 6, 0, 2, -10, 2)
+
+[node name="Exit" type="Marker2D" parent="."]
+position = Vector2(676, 136)
 
 [node name="Arrival" type="Marker2D" parent="."]
 position = Vector2(45, 254)

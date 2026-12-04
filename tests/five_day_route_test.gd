@@ -1,4 +1,5 @@
 extends SceneTree
+const ChapterOneRoute := preload("res://tests/chapter_one_route.gd")
 # Physical E inputs and real chapter/visitor/bed owners. Pre-positioning, the
 # opening mission, fictional time and the four undecided objectives are fixtures.
 var checks := 0
@@ -75,7 +76,9 @@ func run() -> void:
 			await frames(2)
 			access.session.desktop.open_app("veil")
 			check(chapter == access.session.desktop.chapter,"live chapter survives leaving desk")
-		if day < 5:
+		if day == 1:
+			check(await ChapterOneRoute.complete(self, chapter), "Chapter 1 traversed and completed via input")
+		elif day < 5:
 			check(chapter.resolve_objective(chapter.OBJECTIVES[day-1]),"fixture early objective")
 		else:
 			chapter.player.position = chapter.level.get_node("Entrance").position + Vector2(0,10)
