@@ -1,5 +1,0 @@
-THE VEIL — GitHub synchronization test
-
-This temporary file was created remotely by ChatGPT through the GitHub connection on December 4, 2026.
-If this file appears in C:\horror after pulling main, remote file creation and local synchronization are working.
-This file is not used by Godot and will be removed after verification.
