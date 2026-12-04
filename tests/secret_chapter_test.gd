@@ -105,16 +105,62 @@ func run() -> void:
 		check(record.story_data.campaign.completed and record.story_data.campaign.day == day,"atomic persisted completion")
 		session.free()
 		await process_frame
-	# A saved entry without a live level must not lock the desktop or alter progression.
-	gs.campaign.load_from_data({"day":1, "entered":true, "completed":false, "history_known":true})
-	session = load("res://scripts/computer/ComputerSession.gd").new()
-	root.add_child(session)
-	await process_frame
-	session.desktop.open_app("veil")
-	check(session.chapter_notice.visible and session.desktop.chapter == null, "interrupted notice displayed")
-	action("ui_cancel", true)
-	action("ui_cancel", false)
-	check(not session.chapter_notice.visible and gs.campaign.entered and not gs.campaign.completed, "notice dismisses without changing entry")
-	session.free()
+	# Simulate process loss: destroy the live scene, then reload the durable save.
+	# Every day must be recoverable without resetting any campaign fields.
+	for day in range(1, 6):
+		gs.campaign.load_from_data({"day":day, "history_known":true})
+		session = load("res://scripts/computer/ComputerSession.gd").new()
+		root.add_child(session)
+		await process_frame
+		session.desktop.open_app("veil")
+		check(session.desktop.chapter != null and gs.campaign.entered, "entry before interruption %d" % day)
+		if session.desktop.chapter == null:
+			session.free()
+			continue
+		var saved_campaign: Dictionary = gs.campaign.to_save_data()
+		check(gs.save_game(), "persist entered chapter for recovery %d" % day)
+		session.free()
+		# Also exercise actual primary-file damage on an explicitly isolated profile.
+		if day == 3:
+			var save_path := ProjectSettings.globalize_path(gs.SAVE_PATH)
+			if save_path.contains(".codex-runtime-verify"):
+				var damaged := FileAccess.open(gs.SAVE_PATH, FileAccess.WRITE)
+				check(damaged != null, "isolated primary corruption fixture")
+				if damaged != null:
+					damaged.store_string("incomplete save")
+					damaged.close()
+			else:
+				check(false, "refusing corruption fixture outside isolated profile")
+		gs.load_game()
+		await process_frame
+		check(gs.campaign.to_save_data() == saved_campaign, "reload preserves campaign %d" % day)
+		session = load("res://scripts/computer/ComputerSession.gd").new()
+		root.add_child(session)
+		await process_frame
+		session.desktop.open_app("veil")
+		var recovered: Control = session.desktop.chapter
+		check(recovered != null, "interrupted chapter reopens %d" % day)
+		if recovered != null:
+			check(recovered.day == day and recovered.player.position.is_equal_approx(recovered.level.get_node("Arrival").position), "same chapter restarts at arrival %d" % day)
+			check(gs.campaign.to_save_data() == saved_campaign, "restart does not mutate campaign %d" % day)
+			session.desktop.open_app("veil")
+			check(session.desktop.chapter == recovered, "no duplicate recovered chapter %d" % day)
+			if day != 5:
+				check(recovered.resolve_objective(recovered.OBJECTIVES[day-1]), "recovered chapter completes %d" % day)
+				check(gs.campaign.completed and not gs.campaign.complete(day), "completion remains single-use %d" % day)
+			else:
+				check(not recovered.resolve_objective(&"brumby_recognition"), "recovery cannot bypass final recognition")
+				recovered.player.position = recovered.level.get_node("Entrance").position
+				action("Interact", true)
+				action("Interact", false)
+				for i in 85:
+					await physics_frame
+				check(recovered.recognized, "recovered final recognition")
+				if recovered.recognized:
+					action("Interact", true)
+					action("Interact", false)
+					check(gs.campaign.completed, "recovered final chapter completes")
+		session.free()
+		await process_frame
 	print("RESULT chapters ",checks," checks ",failures," failures")
 	quit(int(failures > 0))

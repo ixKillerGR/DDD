@@ -10,7 +10,6 @@
 size = Vector2(20, 8)
 
 [node name="player" type="CharacterBody2D" unique_id=990821650 groups=["player"]]
-collision_mask = 5
 script = ExtResource("2_oduk6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1609613942]

@@ -18,7 +18,6 @@
   },
   {
     "id": "newspaper_sunless_report",
-    "floor_pickup": true,
     "title": "Newspaper",
     "stem": "Newspaper",
     "room": "LivingRoom",
@@ -53,7 +52,6 @@
   },
   {
     "id": "household_note_phone",
-    "floor_pickup": true,
     "title": "Household Note",
     "stem": "Household_Note",
     "room": "LivingRoom",
@@ -88,7 +86,6 @@
   },
   {
     "id": "folded_letter",
-    "floor_pickup": true,
     "title": "Folded Letter",
     "stem": "Folded_Letter",
     "room": "AlexBedroom",
@@ -106,7 +103,6 @@
   },
   {
     "id": "calendar_page",
-    "floor_pickup": true,
     "title": "Calendar Page",
     "stem": "Calendar_Page",
     "room": "AlexBedroom",
@@ -141,7 +137,6 @@
   },
   {
     "id": "local_notice_clipping",
-    "floor_pickup": true,
     "title": "Local Notice",
     "stem": "Local_Notice",
     "room": "Upstairs",
@@ -159,7 +154,6 @@
   },
   {
     "id": "handwritten_reminder",
-    "floor_pickup": true,
     "title": "Handwritten Reminder",
     "stem": "Handwritten_Reminder",
     "room": "Bathroom",

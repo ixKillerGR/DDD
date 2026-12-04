@@ -499,12 +499,12 @@ The exact Secret Game character/controller implementation must be inspected and 
 
 ## 7.5 Unfinished chapter exit and restoration
 
-Daily entry and completion are mandatory persistent progression facts, but the precise player-facing exit/re-entry policy of an unfinished chapter remains unapproved (Section 18).
+Daily entry and completion are mandatory persistent progression facts. A live unfinished chapter resumes in memory when reopened; if the runtime scene was lost after application exit, crash, or power loss, restart the same incomplete chapter from its authored arrival.
 
 - Record entry only when the current day's Secret Game chapter has successfully entered its playable state; opening the desktop or a failed launch does not count.
-- Preserve the current day/chapter identity and entered/completed facts on exit, pause, interruption, save/load or scene teardown. An unfinished chapter remains incomplete and eligible only according to the approved launch/exit policy.
-- Do not choose between restarting the chapter, resuming from a checkpoint or restoring the exact in-level state without an existing approved contract or explicit user direction.
-- If the existing project already has an approved compatible mechanism, reuse and document it. Otherwise provide a minimal isolated lifecycle/restore hook, preserve the authoritative progression facts, and report the unresolved exit/re-entry behaviour. Do not mark the chapter or this feature fully complete solely because the hook exists.
+- Preserve the current day/chapter identity and entered/completed facts on exit, pause, interruption, save/load or scene teardown. An unfinished chapter remains eligible to reopen until completion.
+- Restore a live suspended chapter when available. If the runtime scene no longer exists, rebuild the current day's incomplete chapter at its authored arrival without resetting entry, advancing the day, or touching other campaign progress. Exact in-level position and transient state are not persisted.
+- Reuse GameState's existing atomic save and backup recovery; do not add a second save or reset a profile to recover an unfinished chapter. A completed or terminal campaign must not relaunch a chapter.
 - Interrupted or rejected launches must not duplicate instances, consume a chapter, lose input focus or advance the day. The normal exit path after successful completion remains mandatory and is not subject to this unresolved decision.
 
 ---
@@ -670,7 +670,7 @@ For this task:
 
 Entering and completing are separate facts. Do not mark a chapter complete just because it was launched.
 
-The intended primary route requires that the day's chapter be completed before advancing to the next day. Do not silently advance to the next day's chapter while the current one is incomplete. Preserve the current day/chapter and its authoritative progression facts through the existing save architecture. Restore playable chapter state only according to an approved exit/re-entry policy (Section 7.5); restart versus checkpoint versus exact-state restoration is not decided here. Do not invent a new alternate ending for an incomplete level; keep this as controlled progression, not a second story route.
+The intended primary route requires that the day's chapter be completed before advancing to the next day. Do not silently advance to the next day's chapter while the current one is incomplete. Preserve the current day/chapter and its authoritative progression facts through the existing save architecture. Restore playable chapter state according to Section 7.5: resume a live chapter, or restart the same unfinished chapter at its authored arrival after runtime loss. Do not invent a new alternate ending for an incomplete level; keep this as controlled progression, not a second story route.
 
 ## 10.2 Human-presence requirement at the start of Day 3
 
@@ -1074,7 +1074,6 @@ The following are not finalized by this README and must not be silently decided 
 - The precise map layouts, room counts, puzzle solutions, and objectives for each Secret Game chapter.
 - The exact Secret Game playable character's final artwork and identity.
 - The detailed nature of the monster's attacks beyond the approved distant appearance and later pursuit.
-- The exact computer-game exit/close behaviour if the player attempts to quit a chapter before completion, including restart versus checkpoint versus exact-state restoration. Follow Section 7.5.
 - Any pending-visitor sleep eligibility policy that is not already established in the actual project, and any legacy-save history recovery policy that cannot be resolved through existing approved migrations. The ordered sleep checks themselves are specified in Section 10.4.
 - Whether the generic Windows XP utilities contain additional story clues; do not add them without approval.
 - The contents of My Computer, Recycle Bin, Notepad documents, or any records not explicitly authored.

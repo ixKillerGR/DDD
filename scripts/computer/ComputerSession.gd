@@ -61,8 +61,13 @@ func _ready() -> void:
 func _launch_chapter() -> void:
 	if desktop.chapter != null or (is_instance_valid(chapter_notice) and chapter_notice.visible):
 		return
+	if not GameState.campaign.endpoint.is_empty():
+		return
 	if GameState.campaign.completed:
 		_notice("Today's chapter is complete.")
+		return
+	if GameState.is_saving_blocked():
+		_notice("The chapter cannot be opened while saving is blocked.")
 		return
 	if suspended_chapter != null:
 		desktop.chapter = suspended_chapter
@@ -71,13 +76,14 @@ func _launch_chapter() -> void:
 		suspended_chapter.show()
 		suspended_chapter = null
 		return
-	if GameState.campaign.entered:
-		_notice("This chapter was interrupted.\nYour daily entry was saved, but this build cannot restore the level.")
-		return
+	# An entered but incomplete chapter may outlive its runtime scene (quit,
+	# crash or power loss). Rebuild the same day's level at its authored arrival.
+	# Do not reset the entry ledger, replay completed days or write a second entry.
 	var chapter := preload("res://scripts/computer/chapters/ChapterSession.gd").new()
 	chapter.day = GameState.campaign.day
 	desktop.add_child(chapter)
-	if not GameState.commit_campaign(GameState.campaign.enter.bind(chapter.day)):
+	if not GameState.campaign.entered and not GameState.commit_campaign(GameState.campaign.enter.bind(chapter.day)):
+		chapter.hide()
 		chapter.queue_free()
 		_notice("The chapter could not be saved. Please try again.")
 		return
