@@ -6,6 +6,8 @@ var held := Vector4.ZERO
 var sprite := Sprite2D.new()
 var stride := 0.0
 var facing := 0
+# Assigned only by Chapter 2; all other chapters retain normal collision behavior.
+var push_callback: Callable
 
 func _ready() -> void:
 	collision_layer = 2
@@ -35,6 +37,9 @@ func _physics_process(delta: float) -> void:
 	var axis := Vector2(held.y-held.x, held.w-held.z).limit_length(1)
 	velocity = axis * 83.0
 	move_and_slide()
+	if push_callback.is_valid() and axis != Vector2.ZERO:
+		for i in get_slide_collision_count():
+			push_callback.call(get_slide_collision(i), axis, delta)
 	if axis != Vector2.ZERO:
 		if absf(axis.x) > absf(axis.y):
 			facing = 1 if axis.x < 0 else 2

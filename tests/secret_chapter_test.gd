@@ -3,6 +3,7 @@ var checks := 0
 var failures := 0
 var session: CanvasLayer
 const ChapterOneRoute := preload("res://tests/chapter_one_route.gd")
+const ChapterTwoRoute := preload("res://tests/chapter_two_route.gd")
 var chapter_one_completions := 0
 var chapter_one_cancels := 0
 
@@ -76,12 +77,17 @@ func run() -> void:
 			check(chapter_one_cancels == 1 and chapter_one_completions == 0 and not gs.campaign.completed, "cancel does not complete")
 			await exercise_chapter_one(chapter)
 		if day == 2:
-			p.position = Vector2(160,120)
-			action("right",true)
-			for i in 22:
-				await physics_frame
-			action("right",false)
-			check(p.position.x < 168, "interior wall collision")
+			check(not chapter.resolve_objective(&"interior_exit"), "unsolved interior cannot complete")
+			await ChapterTwoRoute.reset(self)
+			check(await ChapterOneRoute.walk_to(self, chapter, Vector2(40, 300)), "walk around lower crate")
+			check(await ChapterOneRoute.walk_to(self, chapter, Vector2(40, 259)), "interior gate approach")
+			await ChapterTwoRoute.push(self, "right", 120)
+			check(p.position.x > 160 and p.position.x < 168 and not chapter.interior.solved, "locked gate blocks player")
+			action("Interact", true)
+			action("Interact", false)
+			check(not gs.campaign.completed, "locked gate interaction does not complete")
+			check(await ChapterTwoRoute.solve(self, chapter), "both crates seated and exit reached by input")
+			check(chapter.interior.plate_count() == 2 and not gs.campaign.completed, "puzzle solved without automatic completion")
 		if day == 3:
 			check(chapter.watcher.position == chapter.level.get_node("WatcherStart").position,"distant watcher stays put")
 		if day == 4:
@@ -111,6 +117,10 @@ func run() -> void:
 			check(chapter_one_completions == 1 and chapter.finished and p.velocity == Vector2.ZERO and not p.is_physics_processing(), "one completion stops gameplay")
 			check(not chapter.resolve_objective(&"somewhere_else_exit") and chapter_one_completions == 1, "duplicate completion rejected")
 			await capture_chapter_one("desktop")
+		elif day == 2:
+			action("Interact", true)
+			action("Interact", false)
+			check(gs.campaign.completed and chapter.finished, "interior exit completes through E")
 		else:
 			check(chapter.resolve_objective(chapter.OBJECTIVES[day-1]),"fixture authored completion interface")
 		check(session.desktop.chapter == null and gs.campaign.completed,"desktop after completion")
@@ -169,6 +179,8 @@ func run() -> void:
 			if day != 5:
 				if day == 1:
 					check(await ChapterOneRoute.complete(self, recovered), "recovered chapter 1 walked to exit")
+				elif day == 2:
+					check(await ChapterTwoRoute.complete(self, recovered), "recovered interior puzzle completed by input")
 				else:
 					check(recovered.resolve_objective(recovered.OBJECTIVES[day-1]), "recovered chapter completes %d" % day)
 				check(gs.campaign.completed and not gs.campaign.complete(day), "completion remains single-use %d" % day)

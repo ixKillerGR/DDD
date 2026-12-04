@@ -3,6 +3,7 @@ extends Control
 signal return_requested
 signal completed
 const Player := preload("res://scripts/computer/chapters/ChapterPlayer.gd")
+const InteriorPuzzle := preload("res://scripts/computer/chapters/InteriorPuzzle.gd")
 const LEVELS := [
 	preload("res://scenes/computer/chapters/SomewhereElse.tscn"),
 	preload("res://scenes/computer/chapters/TheInterior.tscn"),
@@ -19,6 +20,8 @@ const CHAPTER_ONE_EXIT_HINT := "Press E to continue"
 var day: int
 var field := SubViewport.new()
 var level: Node2D
+var interior: InteriorPuzzle
+var _interior_save_failed := false
 var player := Player.new()
 var watcher: Sprite2D
 var message := Label.new()
@@ -40,6 +43,9 @@ func _ready() -> void:
 	field.add_child(level)
 	player.position = level.get_node("Arrival").position
 	level.get_node("Actors").add_child(player)
+	if day == 2:
+		interior = level as InteriorPuzzle
+		player.push_callback = interior.push_crate
 	var camera := Camera2D.new()
 	camera.limit_left = 0
 	camera.limit_top = 0
@@ -104,6 +110,15 @@ func route(event: InputEvent) -> void:
 		if recognized and event.is_action_pressed("Interact"):
 			resolve_objective(&"brumby_recognition")
 		return
+	if day == 2:
+		if event is InputEventKey and event.physical_keycode == KEY_R and event.pressed and not event.echo:
+			_interior_save_failed = false
+			interior.reset_puzzle(player)
+			return
+		if event.is_action_pressed("Interact"):
+			if interior.at_exit(player):
+				_interior_save_failed = not resolve_objective(&"interior_exit")
+			return
 	if day == 1 and event.is_action_pressed("Interact"):
 		resolve_objective(&"somewhere_else_exit")
 		return
@@ -129,6 +144,16 @@ func _physics_process(delta: float) -> void:
 		return
 	if day == 1:
 		var hint := CHAPTER_ONE_EXIT_HINT if _at_chapter_one_exit() else CHAPTER_ONE_GUIDANCE
+		if message.text != hint:
+			message.text = hint
+		return
+	if day == 2:
+		var hint: String
+		if interior.at_exit(player):
+			hint = "Could not save. Press E to retry." if _interior_save_failed else "Press E to continue"
+		else:
+			_interior_save_failed = false
+			hint = "Passage open  ·  Find the exit  ·  R: Reset" if interior.solved else "Push crates onto plates  %d/2  ·  R: Reset" % interior.plate_count()
 		if message.text != hint:
 			message.text = hint
 		return
@@ -167,6 +192,8 @@ func resolve_objective(objective: StringName) -> bool:
 	if finished or objective != OBJECTIVES[day-1] or (day == 5 and not recognized):
 		return false
 	if day == 1 and (not is_visible_in_tree() or not can_process() or not _at_chapter_one_exit()):
+		return false
+	if day == 2 and (not is_visible_in_tree() or not can_process() or not interior.at_exit(player)):
 		return false
 	if not GameState.commit_campaign(GameState.campaign.complete.bind(day)):
 		return false

@@ -132,7 +132,7 @@ The following 29 work units include the detailed acceptance cases in their ownin
 | P1.5 | The VEIL icon, chapter launch and post-completion session availability | IMPLEMENTED_UNVERIFIED |
 | P2.1 | Recursive source inspection, region selection and independent character/controller/camera | VERIFIED |
 | P2.2 | Somewhere Else navigation and authored completion hook | IMPLEMENTED_UNVERIFIED |
-| P2.3 | The Interior navigation, obstacle and authored completion hook | BLOCKED |
+| P2.3 | The Interior navigation, obstacle and authored completion hook | IMPLEMENTED_UNVERIFIED |
 | P2.4 | The Streets, distant observation and authored completion hook | BLOCKED |
 | P2.5 | The Residential Area, fair pursuit and authored completion hook | BLOCKED |
 | P2.6 | Home, voluntary approach, encounter and recognition | VERIFIED |
@@ -175,3 +175,6 @@ Source implementation only; **not runtime verified**. Map remains 704 × 432, ar
 
 ### P2.2 follow-up — eastern exit coverage
 Developer screenshot showed a player at the eastern end with the initial guidance still visible. The previous radius-22 test excluded reachable eastern paving corners. Exit eligibility now uses marker-relative half extents (36,29), covering x=640–712, y=107–165, including all reachable terminal paving (x<=699, y=112–160). Directional glyph moved inward to (660,136); proximity prompt explicitly says Press E to continue. Test now walks to both far-edge corners and sends physical E without returning to the marker center. Static containment verified; runtime acceptance remains pending. No changes to completion transaction or other chapters.
+
+### P2.3 — Interior pressure-plate puzzle
+Two pushable crates reuse Crate.png; two visible floor plates latch when seated, opening the first corridor gate. R resets only the live puzzle and player to Arrival; completed chapters remain locked and interrupted chapters follow the established restart/resume policy. The existing eastern route leads to Exit (650,250), where E commits interior_exit only after both plates are occupied. Controlled CharacterBody2D crate motion uses swept collision, rather than uncontrolled rigid-body impulses. ChapterPlayer push callback assigned solely for Day 2. No new assets, save fields, global inputs or managers. Tests updated to walk and push using routed input; Godot execution and graphical verification unavailable, so P2.3 remains IMPLEMENTED_UNVERIFIED.

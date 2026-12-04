@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Textures/SecretGame/InteriorWall.png" id="InteriorWall"]
 
 [ext_resource type="Texture2D" path="res://Assets/Textures/SecretGame/Crate.png" id="Crate"]
+[ext_resource type="Script" path="res://scripts/computer/chapters/InteriorPuzzle.gd" id="Puzzle"]
 
 [sub_resource type="RectangleShape2D" id="b1"]
 size = Vector2(728, 12)
@@ -66,8 +67,12 @@ size = Vector2(28, 22)
 [sub_resource type="RectangleShape2D" id="b20"]
 size = Vector2(28, 22)
 
+[sub_resource type="RectangleShape2D" id="gate_shape"]
+size = Vector2(32, 60)
+
 [node name="TheInterior" type="Node2D"]
 texture_filter = 1
+script = ExtResource("Puzzle")
 
 [node name="Barriers" type="StaticBody2D" parent="."]
 
@@ -231,24 +236,6 @@ region_rect = Rect2(0, 0, 86, 32)
 position = Vector2(573, 198)
 shape = SubResource("b15")
 
-[node name="Crate12" type="Sprite2D" parent="."]
-position = Vector2(110, 119)
-texture = ExtResource("Crate")
-centered = false
-
-[node name="Block16" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(124, 136)
-shape = SubResource("b16")
-
-[node name="Crate13" type="Sprite2D" parent="."]
-position = Vector2(111, 142)
-texture = ExtResource("Crate")
-centered = false
-
-[node name="Block17" type="CollisionShape2D" parent="Barriers"]
-position = Vector2(125, 159)
-shape = SubResource("b17")
-
 [node name="Crate14" type="Sprite2D" parent="."]
 position = Vector2(274, 313)
 texture = ExtResource("Crate")
@@ -275,6 +262,80 @@ centered = false
 [node name="Block20" type="CollisionShape2D" parent="Barriers"]
 position = Vector2(577, 106)
 shape = SubResource("b20")
+
+[node name="PlateA" type="Polygon2D" parent="."]
+position = Vector2(76, 96)
+z_index = 1
+color = Color(0.55, 0.43, 0.25, 1)
+polygon = PackedVector2Array(-18, -15, 18, -15, 18, 15, -18, 15)
+
+[node name="Inset" type="Polygon2D" parent="PlateA"]
+color = Color(0.19, 0.23, 0.23, 1)
+polygon = PackedVector2Array(-14, -11, 14, -11, 14, 11, -14, 11)
+
+[node name="PlateB" type="Polygon2D" parent="."]
+position = Vector2(128, 280)
+z_index = 1
+color = Color(0.55, 0.43, 0.25, 1)
+polygon = PackedVector2Array(-18, -15, 18, -15, 18, 15, -18, 15)
+
+[node name="Inset" type="Polygon2D" parent="PlateB"]
+color = Color(0.19, 0.23, 0.23, 1)
+polygon = PackedVector2Array(-14, -11, 14, -11, 14, 11, -14, 11)
+
+[node name="CrateA" type="CharacterBody2D" parent="Actors"]
+position = Vector2(76, 160)
+collision_layer = 1
+collision_mask = 1
+motion_mode = 1
+
+[node name="Sprite" type="Sprite2D" parent="Actors/CrateA"]
+position = Vector2(-14, -17)
+texture = ExtResource("Crate")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/CrateA"]
+shape = SubResource("b16")
+
+[node name="CrateB" type="CharacterBody2D" parent="Actors"]
+position = Vector2(76, 280)
+collision_layer = 1
+collision_mask = 1
+motion_mode = 1
+
+[node name="Sprite" type="Sprite2D" parent="Actors/CrateB"]
+position = Vector2(-14, -17)
+texture = ExtResource("Crate")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Actors/CrateB"]
+shape = SubResource("b17")
+
+[node name="PuzzleGate" type="StaticBody2D" parent="."]
+position = Vector2(188, 259)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzzleGate"]
+shape = SubResource("gate_shape")
+
+[node name="Artwork" type="Polygon2D" parent="PuzzleGate"]
+z_index = 1
+color = Color(0.32, 0.35, 0.37, 1)
+polygon = PackedVector2Array(-16, -30, 16, -30, 16, 30, -16, 30)
+
+[node name="Bars" type="Polygon2D" parent="PuzzleGate/Artwork"]
+color = Color(0.11, 0.15, 0.16, 1)
+polygon = PackedVector2Array(-12, -26, -8, -26, -8, 26, -4, 26, -4, -26, 0, -26, 0, 26, 4, 26, 4, -26, 8, -26, 8, 26, 12, 26, 12, -26, 16, -26, 16, 30, -16, 30, -16, -26)
+
+[node name="ExitMark" type="Polygon2D" parent="."]
+position = Vector2(650, 250)
+z_index = 1
+color = Color(0.66, 0.71, 0.60, 1)
+polygon = PackedVector2Array(-12, -3, 0, -3, 0, -9, 12, 0, 0, 9, 0, 3, -12, 3)
+
+[node name="Exit" type="Marker2D" parent="."]
+position = Vector2(650, 250)
 
 [node name="Arrival" type="Marker2D" parent="."]
 position = Vector2(58, 300)
