@@ -13,9 +13,9 @@ const LEVELS := [
 const TITLES := ["Somewhere Else", "The Interior", "The Streets", "The Residential Area", "Home"]
 const OBJECTIVES := [&"somewhere_else_exit",&"interior_exit",&"streets_exit",&"residential_exit",&"brumby_recognition"]
 const RECOGNITION := "...Is your last name... Brumby?"
-const CHAPTER_ONE_EXIT_RADIUS := 22.0
+const CHAPTER_ONE_EXIT_HALF_EXTENT := Vector2(36, 29)
 const CHAPTER_ONE_GUIDANCE := "Somewhere Else  ·  Follow the path"
-const CHAPTER_ONE_EXIT_HINT := "Interact  ·  Continue"
+const CHAPTER_ONE_EXIT_HINT := "Press E to continue"
 var day: int
 var field := SubViewport.new()
 var level: Node2D
@@ -114,7 +114,12 @@ func route(event: InputEvent) -> void:
 
 func _at_chapter_one_exit() -> bool:
 	var destination := level.get_node_or_null("Exit") as Marker2D
-	return destination != null and player.global_position.distance_to(destination.global_position) <= CHAPTER_ONE_EXIT_RADIUS
+	if destination == null:
+		return false
+	# Cover the full terminal paving width and the eastern collision boundary.
+	# A radial check left the corners and the far edge outside interaction range.
+	var offset := (player.global_position - destination.global_position).abs()
+	return offset.x <= CHAPTER_ONE_EXIT_HALF_EXTENT.x and offset.y <= CHAPTER_ONE_EXIT_HALF_EXTENT.y
 
 func _at_door() -> bool:
 	return player.position.distance_to(level.get_node("Entrance").position) <= 21

@@ -499,7 +499,7 @@ position = Vector2(610, 328)
 shape = SubResource("b32")
 
 [node name="ExitDirection" type="Polygon2D" parent="."]
-position = Vector2(687, 136)
+position = Vector2(660, 136)
 z_index = 1
 color = Color(0.68, 0.69, 0.60, 1)
 polygon = PackedVector2Array(-10, -2, 0, -2, 0, -6, 8, 0, 0, 6, 0, 2, -10, 2)

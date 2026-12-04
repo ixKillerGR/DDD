@@ -102,8 +102,12 @@ func run() -> void:
 			action("Interact",true)
 		elif day == 1:
 			check(chapter._at_chapter_one_exit() and chapter.message.text == chapter.CHAPTER_ONE_EXIT_HINT, "exit hint at destination")
-			action("Interact", true)
-			action("Interact", false)
+			# Use the physical E key, not a direct completion call.
+			for down: bool in [true, false]:
+				var key := InputEventKey.new()
+				key.physical_keycode = KEY_E
+				key.pressed = down
+				root.push_input(key, true)
 			check(chapter_one_completions == 1 and chapter.finished and p.velocity == Vector2.ZERO and not p.is_physics_processing(), "one completion stops gameplay")
 			check(not chapter.resolve_objective(&"somewhere_else_exit") and chapter_one_completions == 1, "duplicate completion rejected")
 			await capture_chapter_one("desktop")
@@ -257,6 +261,13 @@ func exercise_chapter_one(chapter: Control) -> void:
 		await physics_frame
 	action("right", false)
 	check(p.position.x <= 699.2 and p.position.x > 697.0, "right boundary")
-	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(676, 136)), "return to interaction range")
+	# Reproduce the reported failure: remain at the far boundary, then move
+	# to the lower paving edge. The old circular range rejected this point.
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(699, 156)), "far lower exit edge reachable")
 	await physics_frame
+	check(chapter._at_chapter_one_exit() and chapter.message.text == chapter.CHAPTER_ONE_EXIT_HINT, "prompt remains visible at far lower edge")
+	check(await ChapterOneRoute.walk_to(self, chapter, Vector2(699, 116)), "far upper exit edge reachable")
+	await physics_frame
+	check(chapter._at_chapter_one_exit() and chapter.message.text == chapter.CHAPTER_ONE_EXIT_HINT, "prompt remains visible at far upper edge")
+	check(not chapter.finished, "exit still requires deliberate interaction")
 	await capture_chapter_one("exit")
